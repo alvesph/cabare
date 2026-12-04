@@ -1,1 +1,46 @@
 /SPRITS/
+
+# Pacotes de referência e variações de arte mantidos localmente.
+/assets/SleepingCatFree/
+/assets/kenney-urbano/
+/assets/cenarios-e-atlas/trees-plus/
+/assets/cenarios-e-atlas/areia-orla.webp
+
+/assets/Free Street Animal Pixel Art/*/*.png
+!/assets/Free Street Animal Pixel Art/1 Dog/Walk.png
+!/assets/Free Street Animal Pixel Art/3 Cat/Walk.png
+!/assets/Free Street Animal Pixel Art/7 Bird/Walk.png
+/assets/Free Street Animal Pixel Art/Font.txt
+
+/assets/fachadas/joaquim.png
+/assets/fachadas/ju.png
+/assets/fachadas/juju.png
+/assets/fachadas/vicente.png
+/assets/fachadas/joaquim.webp
+/assets/fachadas/ju.webp
+/assets/fachadas/juju.webp
+/assets/fachadas/vicente.webp
+
+/assets/jogadores/airton.webp
+/assets/jogadores/alan.webp
+/assets/jogadores/aldebaran-sentado.webp
+/assets/jogadores/gabriel.webp
+/assets/jogadores/genis.webp
+/assets/jogadores/jana.webp
+/assets/jogadores/joaquim.webp
+/assets/jogadores/ju.webp
+/assets/jogadores/juju.webp
+/assets/jogadores/lucas.webp
+/assets/jogadores/manu.webp
+/assets/jogadores/ph.webp
+/assets/jogadores/thales.webp
+/assets/jogadores/vicente.webp
+
+/assets/rua/bulldog-manchada.webp
+/assets/rua/bulldog-preta.webp
+/assets/rua/bulldog-preto.webp
+/assets/rua/cao-branca.webp
+/assets/rua/cao-caramelo.webp
+/assets/rua/cao-preto.webp
+/assets/rua/poste.webp
+/assets/rua/vaso.webp
