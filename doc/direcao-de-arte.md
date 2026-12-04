@@ -4,7 +4,7 @@ Nesta etapa criamos o planejamento e as imagens em pixel art 2D. O percurso acom
 
 ## Peças reutilizáveis
 
-Fundos, retratos, corpos, objetos e molduras ficam em camadas independentes. As sete peças desta entrega estão na pasta arte/objetos. As camisas ilustram os uniformes completos. Para o desafio de encaixe, preparar também as bases sem escudo e os três escudos avulsos.
+Fundos, retratos, corpos, objetos e molduras ficam em camadas independentes. As peças disponíveis estão em `assets/objetos/` e `assets/detalhes/`. As camisas ilustram os uniformes completos. Para o desafio de encaixe, preparar também as bases sem escudo e os três escudos avulsos.
 
 ## Oficina do Vicente
 
@@ -17,3 +17,7 @@ Encaixar os escudos de Ceará, Fortaleza e Porto Velho nas camisas correspondent
 ## Prêmio
 
 Cada minigame concede um pin de bronze, prata ou ouro conforme o desempenho. Os critérios serão definidos por desafio. O card para compartilhar no WhatsApp reúne os pins conquistados e a turma em pixel art à mesa do bar, sob o letreiro neon “Feliz 2026”. A votação é secundária.
+
+## Mapa da cidade
+
+A cidade noturna é inspirada em Fortaleza. Céu, mar, ondas, nuvens, prédios, luzes, chão, pedestres e fachadas são camadas independentes; as fachadas representam as entradas dos minigames. Animações são decorativas, leves, sem vídeo, e respeitam movimento reduzido.
