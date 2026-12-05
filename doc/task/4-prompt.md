@@ -5,6 +5,18 @@ Este arquivo é uma **tarefa executável independente**. Leia primeiro `AGENTS.m
 
 **Implemente exclusivamente o cenário do Vicente (Valdivino)** em O CABARÉ. Não execute novamente os prompts 0–3 e não altere desnecessariamente a cena da Juju nem outras cenas. Não refatore o projeto inteiro, não mude a stack HTML/CSS/JS e não altere a seleção dos personagens.
 
+## Skills obrigatórias — carregamento explícito
+
+**Antes de implementar**, abra e leia integralmente estes três arquivos de Skill locais, além de `AGENTS.md` e `doc/task/regras-gerais.md`:
+
+1. `.agents/skills/pixel-art-scenarios/SKILL.md` — aplicar à composição de cenário, camadas, escala, elementos e calçada.
+2. `.agents/skills/character-animation/SKILL.md` — aplicar aos sprites, figurinos, poses, animações e estados dos NPCs e avatares.
+3. `.agents/skills/game-qa/SKILL.md` — aplicar à matriz completa de validação e ao gate de conclusão, incluindo screenshots inspecionadas.
+
+**Não basta citar os nomes:** efetivamente consulte o conteúdo dos três arquivos e aplique os procedimentos pertinentes. Se a interface do Codex permitir invocação explícita de Skills, utilize-a; caso contrário, leia os arquivos pelos caminhos indicados, sem presumir que uma menção ativou a Skill.
+
+No relatório final, inclua uma seção **“Skills utilizadas”** com, para cada uma, o caminho lido, a forma de carregamento/consulta, as atividades concretas em que foi aplicada e eventuais limitações. Não afirme ter usado Skill ou executado testes sem evidências. Falhas de carregamento devem ser informadas claramente.
+
 ## 1. Auditoria de pré-implementação
 1. Localize a definição da parada do Vicente, os elementos de cenário existentes e os sprites atuais de Vicente e Café.
 2. Identifique e reutilize fundos/objetos existentes adequados à oficina; não sobreponha um fundo inteiro com outro fundo incompatível (especialmente mar, horizonte, céu e nuvens).
