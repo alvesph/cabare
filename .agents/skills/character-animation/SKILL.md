@@ -41,3 +41,10 @@ Documente arquivos e sprites usados, quadros adicionados, testes realmente feito
 - **DEVE** inspecionar os assets existentes `assets/jogadores/juju-caminhada.webp` e `assets/jogadores/juju-aceno-v2.webp`, o controlador `game/body-animation.mjs` e a explicação de quadros em `doc/direcao-de-arte.md`. O documento de referência identifica exemplos existentes; não autoriza inventar quadros ou copiar a aparência da Juju.
 - **DEVE** aplicar naturalidade, pés ancorados, estabilidade de escala e transições como critérios de qualidade para TODOS, preservando gestos, roupas, rostos e identidades individuais.
 - **DEVE** registrar quais arquivos da referência consultou, os movimentos verificados e as evidências. Referência ainda não validada visualmente **NÃO** equivale a teste aprovado.
+
+## Gate de fotografias locais obrigatório
+- **ANTES DE QUALQUER INTERVENÇÃO VISUAL NO PERSONAGEM**, **DEVE** ler `.agents/skills/character-animation/references/fotos-locais.md`, consultar localmente `References/manifest.json` e `References/README.md` e identificar a foto daquele personagem, comparando-a com seu sprite aprovado.
+- **DEVE** preservar rosto/cabelo/identidade física com base na foto e preservar roupas/cores/estilo do sprite já aprovado. Fotografias não autorizam inventar figurinos nem acessórios. As exceções valem somente para a mudança explicitamente aprovada.
+- **DEVE** conferir identidade antes de produzir quadros de caminhada, gestos, idle ou qualquer reconstrução. **NÃO PODE** mesclar Ju/Juju ou alan-01/alan-02, nem alterar cabelo/traços do Vicente por aproximação.
+- **NÃO PODE** publicar ou copiar fotos de `References/` para assets, commits, anexos, relatórios ou ferramentas remotas. Use somente caminhos relativos e observações não sensíveis no QA.
+- **SE** as fotos não estiverem acessíveis ao executor, **DEVE** registrar `REFERÊNCIA FOTOGRÁFICA NÃO VERIFICADA`, preservar os sprites existentes e não aprovar reconstruções faciais por inferência.
