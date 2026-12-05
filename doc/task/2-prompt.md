@@ -28,15 +28,13 @@ Preservar a fachada original e a ambientação já aprovada da Juju.
 - Criar os estados: fechada, vibrando e aberta.
 - A porta deve abrir visualmente, preferencialmente com uma animação própria.
 
-### Banco e família
+### Família dançando — sem banco
 
-- Posicionar um banco próximo da geladeira, com espaço suficiente para a movimentação.
-- Pai e mãe da Juju começam sentados juntos.
-- Utilizar o sprite do pai com chapéu.
-- Utilizar os sprites sentados dos dois.
-- Posicionar os cachorros da família próximos ao banco.
-- Preservar as características individuais de cada cachorro.
-- Manter a Janja com sua pose característica, apoiada no assento, caso exista o sprite correspondente.
+- Não colocar banco nesta cena.
+- Pai e mãe da Juju começam dançando juntos; o pai canta *Borbulhas de Amor*.
+- Utilizar o sprite do pai com chapéu e os sprites adequados para dança e abraço; caso faltem, documentar a pendência sem improvisar.
+- Posicionar os cachorros perto do casal, respeitando escala, perspectiva e colisão.
+- Manter as características dos cachorros e a pose própria da Janja, sem depender de banco ou assento.
 
 Não inserir o irmão da Juju nesta etapa.
 
@@ -44,12 +42,11 @@ Não inserir o irmão da Juju nesta etapa.
 
 Implementar a seguinte máquina de estados:
 
-`IDLE → FRIDGE_SHAKE → FATHER_STAND → FATHER_APPROACH → DOOR_OPEN → GHOST_APPEAR → FATHER_SCARED → RUN_TO_MOTHER → HUG → GHOST_FRUSTRATED → GHOST_LEAVE → COMPLETED`
+`IDLE_DANCING → FRIDGE_SHAKE → HANDLE_SEARCH_DIALOG → FATHER_APPROACH → DOOR_OPEN → GHOST_APPEAR → FATHER_SCARED → RUN_TO_MOTHER → HUG → GHOST_FRUSTRATED → GHOST_LEAVE → OPTIONAL_JUJU_HUG → RESUME_DANCING`
 
-### IDLE
+### IDLE_DANCING
 
-- Pai e mãe sentados no banco.
-- Pequenos movimentos naturais de conversa.
+- Pai e mãe dançam juntos; o pai canta *Borbulhas de Amor*.
 - Cachorros descansando.
 - Geladeira fechada.
 - Cavaletes estáticos.
@@ -62,11 +59,9 @@ A vibração deve ser curta e perceptível.
 
 Os cachorros podem reagir discretamente, olhando para a geladeira ou levantando as orelhas.
 
-### FATHER_STAND
+### HANDLE_SEARCH_DIALOG
 
-O pai interrompe a conversa e se levanta.
-
-Usar uma animação de transição entre sentado e em pé, caso o sprite esteja disponível.
+Ao interagir com o pai, a dança é pausada e abre-se uma janela de diálogo. Ele explica que retirou a alça da geladeira e a perdeu. O minijogo acontece inteiramente dentro da janela, com três objetos ilustrados: galinha no ninho (errado, reação de desgosto do pai e −1 ponto); caixa de ferramentas (correto provisório); terceiro objeto a definir com base em outra característica do pai. Não procurar objetos no cenário. Só abrir a geladeira após encontrar a alça.
 
 ### FATHER_APPROACH
 
@@ -100,7 +95,7 @@ Não simular artificialmente a reação com movimentos bruscos do sprite inteiro
 
 ### RUN_TO_MOTHER
 
-O pai corre de volta até o banco, em direção à mãe.
+O pai corre de volta até a mãe, sem banco.
 
 A movimentação deve ser suficientemente rápida para comunicar o susto, mas sem teletransporte.
 
@@ -129,10 +124,11 @@ O fantasma se afasta flutuando e desaparece fora da área visível.
 
 A geladeira permanece aberta.
 
-### COMPLETED
+### OPTIONAL_JUJU_HUG / RESUME_DANCING
 
-- Pai e mãe continuam juntos, sentados ou abraçados conforme os sprites disponíveis.
-- Os corações desaparecem gradualmente.
+- Se a personagem jogável for Juju, ela se aproxima, abraça os dois pais por aproximadamente 6 segundos e depois se afasta.
+- Com qualquer outro personagem, não ocorre o abraço familiar adicional.
+- Em ambos os casos, pai e mãe retomam a dança; os corações desaparecem gradualmente.
 - O fantasma não reaparece.
 - A geladeira permanece aberta.
 - Os cachorros voltam ao comportamento normal.
@@ -140,7 +136,7 @@ A geladeira permanece aberta.
 
 ## 3. Regras de execução
 
-A animação deve acontecer automaticamente apenas uma vez por entrada na cena da Juju.
+A geladeira pode vibrar automaticamente, mas a abertura e a aparição da fantasma só ocorrem após a conclusão do minijogo da alça. A sequência completa acontece uma vez por entrada na cena da Juju.
 
 Não utilizar loops automáticos que reiniciem a sequência indefinidamente.
 
@@ -163,7 +159,7 @@ Reutilizar:
 - Cachorros da família.
 - Janja.
 - Obras de arte.
-- Animações de caminhada, sentar, levantar e gesticular disponíveis.
+- Animações de caminhada, dança, abraço e gestos disponíveis.
 
 Caso faltem sprites necessários, identificar e documentar os recursos pendentes.
 
@@ -191,20 +187,21 @@ A sequência não deve interferir nas animações existentes dos personagens jog
 Verificar:
 
 1. Todos os personagens estão corretamente proporcionados.
-2. Pai e mãe estão sentados no banco.
+2. Não existe banco; pai e mãe começam e terminam dançando.
 3. Cachorros aparecem próximos ao casal.
 4. Cavaletes exibem as obras da Juju.
 5. Geladeira fica à esquerda da casa.
 6. Geladeira vibra antes de abrir.
-7. Pai levanta e caminha naturalmente.
+7. O desafio da alça ocorre na janela de diálogo antes de o pai caminhar e abrir a geladeira.
 8. Fantasma aparece saindo da geladeira.
 9. Pai se assusta e retorna à mãe.
 10. O abraço apresenta corações.
 11. Fantasma demonstra frustração e vai embora.
 12. Geladeira permanece aberta.
 13. A sequência não se repete enquanto o jogador permanece na cena.
-14. A cena continua funcionando normalmente.
-15. Nenhuma outra fachada foi alterada.
+14. Se Juju for a jogadora, ela abraça os dois pais por cerca de 6 segundos após a fantasma; nos demais casos não há abraço extra.
+15. A cena continua funcionando normalmente.
+16. Nenhuma outra fachada foi alterada.
 
 ## 7. Entrega
 
