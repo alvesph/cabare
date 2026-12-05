@@ -78,3 +78,12 @@ Som, música e falas podem acompanhar todas as fases. Pistas, piadas e resultado
 ## Prévia atual do mapa
 
 A cidade está dividida em 13 cenários, com uma parada por trecho. PH fica no fim do percurso, após as demais pessoas. Nesta prévia, a visita é registrada ao chegar à fachada e abrir sua apresentação. Durante os testes, todas as quadras ficam disponíveis por meio dos botões de navegação, independentemente das visitas registradas. O avatar atravessa pela direita e entra na nova quadra pela esquerda. É possível voltar e revisitar paradas. Os minigames e a mecânica do boss entram em etapas futuras.
+
+
+## Partida e piloto narrativo
+
+O progresso fica no navegador. **Continuar partida** recupera a cena e as visitas. **Nova partida** pede confirmação e começa de novo. O episódio provisório da Ju diferencia a visita da própria Ju, de PH e de outro personagem. A decisão altera o desfecho apresentado na hora e nas revisitas. O ronco, a recepção dos bulldogs, os corações e a animação do Aldebaran permanecem disponíveis.
+
+Com Alan, **Lançar orbe** ou Espaço aciona a captura opcional quando um pedestre está ao alcance. Alan prepara o braço, a orbe viaja, captura, balança três vezes e libera o pedestre. A exploração pode continuar sem usar a ação.
+
+Os trechos usam combinações de piso, nuvens, horizonte e cores próprias. A fachada, a perspectiva e a linha da calçada são compartilhadas com o sistema de movimentação e ações existente.

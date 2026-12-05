@@ -1,0 +1,33 @@
+{
+  "scene": "ju",
+  "entries": [
+    { "when": {"choice":{"id":"ju-visit","value":"cafune"}}, "node":"cafune"},
+    { "when": {"choice":{"id":"ju-visit","value":"recado"}}, "node":"recado"},
+    { "when": {"choice":{"id":"ju-visit","value":"esperar"}}, "node":"esperar"},
+    { "when": {"choice":{"id":"ju-visit","value":"sair"}}, "node":"sair"},
+    { "when": {"player":"ju"}, "node":"ju" },
+    { "when": {"player":"ph"}, "node":"ph" },
+    { "node":"outro" }
+  ],
+  "nodes": {
+    "ju": {"speaker":"ju", "text":"Ti ti ti ti ti… Quem quer cafuné?", "next":"ju-opcoes"},
+    "ju-opcoes": {"speaker":"ju", "text":"Um carinho agora ou deixo o recado primeiro?", "choiceKey":"ju-visit", "choices":[
+      {"id":"cafune", "label":"Fazer carinho", "next":"cafune", "commands":["hearts"]},
+      {"id":"recado", "label":"Deixar um recado", "next":"recado"}
+    ]},
+    "ph": {"speaker":"ju", "text":"PH, você chegou! Tem um recado meu na porta.", "next":"ph-opcoes"},
+    "ph-opcoes": {"speaker":"ju", "text":"Você lê agora ou me espera um pouquinho?", "choiceKey":"ju-visit", "choices":[
+      {"id":"recado", "label":"Ler o recado", "next":"recado", "commands":["hearts"]},
+      {"id":"esperar", "label":"Esperar a Ju", "next":"esperar"}
+    ]},
+    "outro": {"speaker":"narrator", "text":"Ju está dormindo nas cadeiras. Há um bilhete perto da janela.", "next":"outro-opcoes"},
+    "outro-opcoes": {"speaker":"narrator", "text":"O que você faz?", "choiceKey":"ju-visit", "choices":[
+      {"id":"recado", "label":"Ler o bilhete", "next":"recado"},
+      {"id":"sair", "label":"Deixar a Ju dormir", "next":"sair"}
+    ]},
+    "cafune": {"speaker":"ju", "text":"Pronto, agora os quatro ganharam carinho."},
+    "recado": {"speaker":"narrator", "text":"O bilhete diz: “Volto já. Façam carinho nos cães por mim!”"},
+    "esperar": {"speaker":"ju", "text":"Obrigada por esperar. Agora posso ler com você."},
+    "sair": {"speaker":"narrator", "text":"O bilhete ficou na janela e Ju continuou sua soneca."}
+  }
+}

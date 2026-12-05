@@ -8,6 +8,7 @@ Leia apenas os arquivos necessários à tarefa:
 - [Características e ações dos personagens](caracteristicas-de-personagem.md) reúne comportamentos, gatilhos e falas.
 - [Fundamentos visuais e acessibilidade](fundamentos.md): estilo e equivalentes visuais para jogar sem som.
 - [Direção de arte](direcao-de-arte.md): composição em camadas e peças reutilizáveis.
+- [Auditoria e arquitetura](auditoria-tecnica.md) reúne regras de extensão, desempenho, escala e testes.
 - [Jogabilidade e mundos](jogabilidade.md): seleção, mapa, minijogos e surpresas; propostas futuras podem estar em aberto.
 - [Prêmios e votação](premios-e-votacao.md): categorias, mecânicas em estudo, pins e card final.
 

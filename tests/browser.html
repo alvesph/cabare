@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<title>Testes de lógica de O CABARÉ</title>
+<pre id="result" role="status">Executando…</pre>
+<script type="module">
+  import { runTests } from './logic.mjs';
+  const result = document.getElementById('result');
+  try {
+    const response = await fetch('../game/ju.json');
+    runTests(await response.json());
+    result.textContent = 'OK';
+    result.dataset.status = 'pass';
+  } catch (error) {
+    result.textContent = error.stack;
+    result.dataset.status = 'fail';
+  }
+</script>
+</html>

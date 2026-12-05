@@ -2,9 +2,21 @@
 
 Prévia jogável da seleção de personagem e do mapa da turma.
 
-Para experimentar, abra `index.html` em um navegador. Também é possível servir a pasta com `python3 -m http.server 8000` e acessar http://localhost:8000. Use toque ou teclado: Tab alcança os controles, as setas percorrem os retratos e Enter ou Espaço ativa o controle em foco. A escolha confirmada fica fixa durante a partida. Recarregue a página para reiniciar e escolher outro personagem.
+## Executar e testar
 
-Após confirmar o personagem, selecione **Ir para o mapa**. Com foco na calçada, Enter visita a fachada. Na prévia, todos os trechos estão abertos para teste. Atravesse pelas bordas do cenário ou use os botões **Trecho anterior** e **Próximo trecho**. Você pode voltar sem perder as visitas da partida.
+Execute `python3 -m http.server 8000` na raiz e acesse [O CABARÉ](http://localhost:8000/). O servidor HTTP é necessário para carregar os módulos ES e os episódios em JSON. Abra [os testes de lógica](http://localhost:8000/tests/browser.html) no mesmo servidor.
+
+Use toque ou teclado. Tab alcança os controles, as setas percorrem os retratos e Enter ou Espaço ativa o controle em foco. Escolha o personagem e selecione **Ir para o mapa**. Com foco na calçada, Enter visita a fachada. Todos os trechos estão abertos para teste.
+
+O jogo guarda personagem, cena, visitas, escolhas, eventos e easter eggs no navegador. Use **Continuar partida** ao voltar. **Nova partida** pede confirmação para reiniciar. Para apagar apenas os dados do jogo durante um teste, use a opção na interface.
+
+### Episódio piloto
+
+Visite a quarta fachada com Ju, PH e outro personagem em partidas separadas. Com Ju, os cães a recebem e ela decide entre fazer carinho ou deixar um recado. Com PH, Ju propõe ler o recado ou esperar. Com outro personagem, Ju dorme nas cadeiras e o jogador pode ler o bilhete ou deixá-la descansar. As falas provisórias têm consequências visíveis. A revisita mostra a consequência salva.
+
+## Publicação
+
+Execute `python3 tools/build.py dist` com um diretório de saída novo. Use essa pasta como raiz estática no Firebase Hosting. O manifesto inclui módulos, dados, assets ativos e licenças. A saída deixa de fora pranchas, PNGs originais e a pasta local `SPRITS`. A arquitetura, as medições e as orientações de extensão estão na [auditoria técnica](doc/auditoria-tecnica.md).
 
 ### Arte incorporada
 
@@ -12,9 +24,9 @@ Após confirmar o personagem, selecione **Ir para o mapa**. Com foco na calçada
 - O retriever usa oito quadros do *Pet Dogs Pack*, disponibilizado sob CC0. Os quadros foram recortados para a escala da calçada. [Licença local](assets/rua/pet-dogs/LICENSE.txt)
 - Os letreiros usam **BoldPixels by YukiPixels**, sem alterações no arquivo WOFF2. [Fonte](https://yukipixels.itch.io/boldpixels) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 
-O mapa tem 13 trechos com uma fachada por cena, alternando entre direita e esquerda. Toque na fachada para descobrir o título do jogo. No trecho do Alan, os três pedestres alternam caminhadas individuais com conversas em frente à fachada.
+O mapa tem 13 trechos com uma fachada por cena, alternando entre direita e esquerda. Toque na fachada para descobrir o título do jogo. No trecho do Alan, os três pedestres alternam caminhadas e conversas. Com Alan, use **Lançar orbe** ou Espaço quando a opção aparecer.
 
-Os cães e o gato que cruzam o mapa correm na areia. O jogador anda pela calçada com as setas ou o mouse. No celular, toque no lado esquerdo ou direito do cenário para caminhar até a saída correspondente.
+Os cães e o gato que cruzam o mapa correm na areia. O jogador anda pela calçada com as setas ou o mouse. No celular, toque na calçada para escolher onde parar, ou no lado esquerdo ou direito do fundo para caminhar até a saída correspondente.
 
 A orla alterna entre dia, entardecer e noite a cada 24 segundos. Clique no horário acima do mapa para adiantar a fase. Com movimento reduzido, use o botão para mudar o horário.
 

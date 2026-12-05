@@ -1,31 +1,23 @@
-const characters = [
-  ['juju', 'Juju', 'Psicóloga criativa, adora desenhar, tatuagem, cachorros e modelar corações de argila.', '25/01/1991'],
-  ['vicente', 'Vicente', 'Artista e restaurador do Cariri, é minucioso, adora uma boa história e uma cerveja.', '26/01/1984'],
-  ['joaquim', 'Joaquim (Joa)', 'Farmacêutico carismático e cheio de energia. Gosta de desafios, anime e Libras.', '19/02/1990'],
-  ['ju', 'Ju', 'Farmacêutica romântica, fã de brega, abraços e dos seus quatro bulldogs.', '08/04/1986'],
-  ['gabriel', 'Gabriel (Gabis)', 'Psicólogo irreverente e sarcástico, gosta de livros, cartas e memes da Patixa Teló.', '08/04/1990'],
-  ['thales', 'Thales', 'Designer gráfico baiano, brincalhão e apaixonado por artes.', '16/05/1994'],
-  ['alan', 'Alan', 'Farmacêutico animado, fã de viagens, happy hours, Taylor Swift e Pokémon.', '20/05/1990'],
-  ['ph', 'PH', 'Comunicativo e irreverente, gosta de natureza, viagens, cerveja, artes e temas nerds.', '05/06/1985'],
-  ['jana', 'Janaína (Jana)', 'Trabalha com radiologia e radioterapia e gosta de viagens e maquiagem.', '01/07/1993'],
-  ['airton', 'Airton', 'Juiz que gosta de conversar sobre os mais variados assuntos.', '03/11/1970'],
-  ['manu', 'Manu', 'Psicóloga sarcástica que ama gatos, viagens, karaokê e funk.', '06/11/1990'],
-  ['genis', 'Genilson (Genis)', 'Farmacêutico competitivo, gosta de esportes, aventuras, viagens e lembrancinhas.', '01/12/1991'],
-  ['lucas', 'Lucas', 'Advogado de Porto Velho, coleciona camisas de futebol e gosta de aquarismo.', '27/12/1997']
-];
+import { createBodyAnimator, jujuWave } from './game/body-animation.mjs';
+import { characters, mapStops, facadeDoors, windowDogs } from './game/world.mjs';
+import { createProgressStore } from './game/progress.mjs';
+import { createNarrative } from './game/narrative.mjs';
+import { createSceneCache } from './game/scene-cache.mjs';
+import { composeScenery, preloadScenery, usesRebuiltScenery } from './game/scenery.mjs?v=42';
+import { createJujuFamily } from './game/juju-family.mjs?v=42';
+import { createCharacterActions } from './character-actions.js';
+
 const $ = id => document.getElementById(id);
 const screens = ['intro', 'selection', 'success', 'map'];
 let selected = 0;
 let confirmed = null;
-const playerKey = 'cabare-personagem';
-// Recarregar a página inicia uma nova partida.
-try { sessionStorage.removeItem(playerKey); } catch (_) { /* O jogo também funciona sem armazenamento. */ }
-const portrait = id => `assets/retratos/${id}${['juju', 'ju', 'joaquim'].includes(id) ? '-editado.png' : '.webp'}`;
+const progress = createProgressStore(characters, mapStops, () => window.localStorage);
+const portrait = id => `assets/retratos/${id}${['juju', 'ju', 'joaquim'].includes(id) ? '-editado' : ''}.webp`;
 const buttons = characters.map(([id, name], index) => {
   const button = document.createElement('button');
   button.type = 'button'; button.className = 'character';
   button.setAttribute('aria-label', name);
-  button.innerHTML = `<img src="${portrait(id)}" alt=""><span class="character-name">${name}</span><span class="marker" aria-hidden="true">▼</span>`;
+  button.innerHTML = `<img loading="lazy" src="${portrait(id)}" alt=""><span class="character-name">${name}</span><span class="marker" aria-hidden="true">▼</span>`;
   button.addEventListener('click', () => select(index));
   button.addEventListener('keydown', event => {
     const columns = getComputedStyle($('roster')).gridTemplateColumns.split(' ').length;
@@ -49,71 +41,33 @@ function select(index) {
   $('profile-number').textContent = String(index + 1).padStart(2, '0');
 }
 function show(screen) { screens.forEach(id => $(id).hidden = id !== screen); }
-$('play').addEventListener('click', () => { show('selection'); buttons[selected].focus(); });
+$('play').addEventListener('click', () => { show('selection'); select(selected); buttons[selected].focus(); });
 $('confirm').addEventListener('click', () => {
   if (confirmed) return;
   confirmed = characters[selected];
   const [id, name] = confirmed;
-  try { sessionStorage.setItem(playerKey, id); } catch (_) { /* A confirmação continua disponível se o armazenamento estiver bloqueado. */ }
+  progress.begin(id);
   $('success-image').src = `${portrait(id)}`;
   $('success-image').alt = `Retrato de ${name}`;
   $('success-name').textContent = name;
   $('success-message').textContent = `${name} está pronto para entrar no cabaré!`;
-  prepareSection(0);
   show('success'); $('open-map').focus();
 });
-select(0);
 
-// As paradas seguem a ordem dos aniversários, com PH no trecho final.
-const mapStops = [
-  {id:'juju', facade:'juju-calcada', world:'Coração de argila', description:'Uma peça de argila em forma de coração espera por você.'},
-  {id:'vicente', facade:'vicente-calcada', world:'O olho do restaurador', description:'Um azulejo recém-restaurado precisa de um olhar atento.'},
-  {id:'joaquim', facade:'joaquim-calcada', world:'Treino do pergaminho', description:'Observe uma sequência de símbolos e encare o desafio.'},
-  {id:'ju', facade:'ju-calcada', world:'Código do recado', description:'Decifre um recado digitado às pressas.'},
-  {id:'gabriel', world:'A carta da Patixa', description:'Patixa dá as boas-vindas à casa de cartas.'},
-  {id:'thales', world:'O cartaz secreto', description:'Uma pista em Libras revela um cartaz.'},
-  {id:'alan', world:'Radar de pretendentes', description:'Entre no palco e investigue as pistas do radar.'},
-  {id:'jana', world:'Nécessaire de viagem', description:'Prepare uma nécessaire para a próxima viagem.'},
-  {id:'airton', world:'Tribunal do Boteco', description:'Examine as provas de um caso misterioso no tribunal do boteco.'},
-  {id:'manu', world:'Qual é o funk?', description:'Descubra qual é a música pelas pistas visuais.'},
-  {id:'genis', world:'Subida no Peru', description:'Encare uma aventura pela Montanha Colorida.'},
-  {id:'lucas', world:'De quem é esse escudo?', description:'Combine escudos e camisas de futebol.'},
-  {id:'ph', world:'Catálogo de espécies', description:'Explore a natureza e descubra novas espécies.'}
-];
+
 const sectionCount = mapStops.length;
-const sections = new Map();
-const visited = new Set();
+const sections = createSceneCache();
+const visited = new Set(progress.read()?.visited ?? []);
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const mapScene = $('map-scene');
+let jujuFamily;
 const streetPlayer = $('street-player');
 const guide = $('street-guide');
 const guideSong = $('guide-song');
 const guideSongs = ['Pan pan pan pão de queijo!', 'Pega o Guanabará e vem!'];
 let lastGuideSong = -1;
 let songTimer;
-const facadeDoors = {
-  juju: [.402, .49, .206, .49, 'ajar', '#2e786a'],
-  vicente: [.671, .548, .196, .435, 'ajar', '#3d6f5d'],
-  joaquim: [.613, .676, .163, .309, 'closed', '#493f45'],
-  ju: [.630, .514, .198, .474, 'closed', '#3b3150'],
-  gabriel: [.416, .686, .164, .3, 'closed', '#4c2639'],
-  thales: [.413, .523, .169, .457, 'closed', '#754c38'],
-  alan: [.426, .723, .152, .264, 'closed', '#4b1c3d'],
-  jana: [.414, .668, .165, .314, 'closed', '#254840'],
-  airton: [.374, .514, .252, .464, 'ajar', '#563926'],
-  manu: [.397, .664, .195, .315, 'closed', '#47224a'],
-  genis: [.414, .605, .193, .378, 'ajar', '#4d3427'],
-  lucas: [.434, .723, .138, .268, 'closed', '#243d58'],
-  ph: [.425, .735, .151, .244, 'closed', '#354330']
-};
-const windowDogs = {
-  juju: [
-    ['cao-branca', 'Cadela branca na janela esquerda', 21, 79],
-    ['cao-caramelo', 'Cadela marrom-clara na janela direita', 81, 79]
-  ],
-  vicente: [['cao-preto', 'Cão preto na janela da oficina', 41, 79]]
-};
-let mapPage = 0;
+let mapPage = Math.max(0, mapStops.findIndex(stop => stop.id === progress.read()?.scene));
 let playerX = 8;
 let playerTarget = 8;
 let walkFrame = 0;
@@ -123,6 +77,20 @@ let manualStart = 0;
 let crossing = false;
 let activeStop = null;
 let facadeDestination = false;
+
+let waveReady = false;
+const avatarAnimation = createBodyAnimator((state, frame, clip) => {
+  streetPlayer.dataset.bodyState = state;
+  streetPlayer.toggleAttribute('data-body-action', Boolean(clip));
+  if (clip) {
+    streetPlayer.style.setProperty('--body-sheet', `url("${clip.source}")`);
+    streetPlayer.style.setProperty('--body-inset', `${(52 - clip.cellWidth) * 50 / 52}%`);
+    streetPlayer.style.setProperty('--body-width', `${clip.cells * 100}%`);
+    streetPlayer.style.setProperty('--body-frame', `${frame * 100 / Math.max(1, clip.cells - 1)}%`);
+  } else {
+    streetPlayer.style.setProperty('--gait', `${frame * 12.5}%`);
+  }
+}, () => reducedMotion.matches);
 
 function positionPlayer(x) {
   playerX = x;
@@ -136,8 +104,34 @@ function stopWalking() {
   playerTarget = playerX;
   facadeDestination = false;
   gaitDistance = 0;
-  streetPlayer.style.setProperty('--gait', '0%');
+  avatarAnimation.locomotion(false);
 }
+
+const familyPlayer = {
+  x: () => playerX,
+  width: () => streetPlayer.offsetWidth,
+  available: () => !facadeDestination && !avatarAnimation.busy(),
+  idle: () => !manualDirection && !facadeDestination && !avatarAnimation.busy() && Math.abs(playerTarget - playerX) < .05,
+  hold() {
+    manualDirection = 0;
+    stopWalking();
+    streetPlayer.dataset.jujuFamilyRole = 'walking';
+  },
+  move(x, behind, direction, frame) {
+    streetPlayer.dataset.jujuFamilyRole = behind > .5 ? 'behind' : 'walking';
+    streetPlayer.style.setProperty('--juju-behind', behind);
+    if (direction) streetPlayer.classList.toggle('facing-left', direction < 0);
+    positionPlayer(x);
+    avatarAnimation.locomotion(Boolean(frame), frame);
+  },
+  hide() { streetPlayer.dataset.jujuFamilyRole = 'hugging'; },
+  show() { streetPlayer.dataset.jujuFamilyRole = 'behind'; },
+  release() {
+    delete streetPlayer.dataset.jujuFamilyRole;
+    streetPlayer.style.removeProperty('--juju-behind');
+    stopWalking();
+  }
+};
 
 function walkTo(x, onArrival) {
   cancelAnimationFrame(walkFrame);
@@ -166,7 +160,7 @@ function walkTo(x, onArrival) {
     latestDistance = moved;
     positionPlayer(start + distance * progress);
     const frame = 1 + Math.floor(gaitDistance / stride * 8) % 8;
-    streetPlayer.style.setProperty('--gait', `${frame * 12.5}%`);
+    avatarAnimation.locomotion(true, frame);
     if (progress < 1) {
       walkFrame = requestAnimationFrame(step);
     } else {
@@ -174,6 +168,7 @@ function walkTo(x, onArrival) {
       onArrival?.();
     }
   }
+  avatarAnimation.locomotion(true);
   walkFrame = requestAnimationFrame(step);
 }
 
@@ -188,7 +183,8 @@ function updateProgress() {
 }
 
 function visitWorld(world, button) {
-  if (crossing || characterActions.busy() || beachBusy()) return;
+  if (crossing || characterActions.busy() || avatarAnimation.busy() || beachBusy()) return;
+  jujuFamily?.interrupt();
   facadeDestination = true;
   manualDirection = 0;
   closeWorld();
@@ -201,12 +197,12 @@ function visitWorld(world, button) {
   const visit = () => {
     characterActions.arrived(world.id);
     visited.add(world.id);
-    button.classList.add('visited');
-    button.querySelector('.visit-marker').textContent = '✓';
-    button.querySelector('.visit-marker').setAttribute('aria-label', 'Visitada');
+    progress.visit(world.id);
+    markVisited(button);
     $('world-name').textContent = world.world;
     $('play-snore').hidden = world.id !== 'ju' || meetingDogs;
     revealGuide(button, meetingDogs ? 'Os quatro bulldogues vieram receber você!' : world.description, true);
+    if (world.id === 'ju') showNarrative();
     updateProgress();
   };
   if (world.id === 'ph' && (beachPhase === beachPhases.playing || beachPhase === beachPhases.running)) {
@@ -215,7 +211,11 @@ function visitWorld(world, button) {
   } else if (meetingDogs) {
     walkTo(x, () => welcomeJu(visit));
   } else {
-    walkTo(x, visit);
+    walkTo(x, () => {
+      if (world.id === 'juju' && confirmed[0] === 'juju' && waveReady &&
+          avatarAnimation.play('wave', jujuWave, performance.now(), visit)) return;
+      visit();
+    });
   }
 }
 
@@ -233,12 +233,12 @@ function placeDoor(world, art, facade, loading) {
     const interior = new Image();
     interior.src = `assets/fachadas/interiores/${world.id}.webp`;
     doorway.style.setProperty('--interior', `url("${interior.src}")`);
-    loading.push(interior.decode());
+    loading.push(interior.decode().catch(() => doorway.remove()));
   } else {
     const fittedDoor = new Image();
     fittedDoor.src = `assets/fachadas/portas/${world.id}.webp`;
     doorSource = fittedDoor.src;
-    loading.push(fittedDoor.decode());
+    loading.push(fittedDoor.decode().catch(() => doorway.remove()));
   }
   for (const side of ['left', 'right']) {
     const leaf = document.createElement('span');
@@ -251,13 +251,15 @@ function placeDoor(world, art, facade, loading) {
 
 function placeWindowDogs(world, art, loading) {
   const dogs = windowDogs[world.id] ?? [];
-  for (const [sprite, description, x, y] of dogs) {
+  for (const [sprite, description, x, y, stillPose] of dogs) {
     const window = document.createElement('span');
     window.className = 'window-dog';
+    window.dataset.dog = sprite;
+    window.toggleAttribute('data-single-pose', Boolean(stillPose));
     window.style.setProperty('--window-x', `${x}%`);
     window.style.setProperty('--window-y', `${y}%`);
     const image = new Image();
-    image.src = `assets/rua/${sprite}-orelhas.webp`;
+    image.src = stillPose ?? `assets/rua/${sprite}-orelhas.webp`;
     const dog = document.createElement('span');
     dog.className = 'window-dog-sprite';
     dog.style.backgroundImage = `url("${image.src}")`;
@@ -265,7 +267,7 @@ function placeWindowDogs(world, art, loading) {
     window.append(dog);
     art.append(window);
     loading.push(image.decode().then(() => {
-      dog.style.setProperty('--dog-ratio', image.naturalWidth / 5 / image.naturalHeight);
+      dog.style.setProperty('--dog-ratio', image.naturalWidth / (stillPose ? 1 : 5) / image.naturalHeight);
     }));
     const button = art.parentElement;
     button.setAttribute('aria-description', [button.getAttribute('aria-description'), description].filter(Boolean).join('. '));
@@ -301,7 +303,17 @@ function placeJuBulldogs(art, loading) {
 function prepareSection(page) {
   if (sections.has(page)) return sections.get(page);
   const world = mapStops[page];
-  const facades = [];
+  const facades = [preloadScenery(world.id)];
+  if (world.id === 'juju') {
+    jujuFamily ??= createJujuFamily({ isJuju: confirmed?.[0] === 'juju', player: familyPlayer });
+    facades.push(jujuFamily.ready);
+  }
+  if (world.id === 'juju' && confirmed?.[0] === 'juju' && !waveReady) {
+    const image = new Image();
+    image.src = jujuWave.source;
+    facades.push(image.decode().then(() => { waveReady = true; }));
+  }
+  if (world.id === 'ju') loadEpisode();
   const button = document.createElement('button');
   button.type = 'button';
   button.className = 'world-object';
@@ -318,6 +330,11 @@ function prepareSection(page) {
   art.className = 'world-art';
   facades.push(facade.decode().then(() => {
     art.style.setProperty('--ratio', facade.naturalWidth / facade.naturalHeight);
+  }).catch(() => {
+    art.classList.add('facade-fallback');
+    const label = document.createElement('span');
+    label.textContent = world.world;
+    facade.replaceWith(label);
   }));
 
   const marker = document.createElement('span');
@@ -420,6 +437,7 @@ function talkToGuide(trigger, line) {
 }
 
 function closeWorld(restoreFocus = false) {
+  closeNarrative();
   hideGuideSong();
   $('map-details').hidden = true;
   mapScene.classList.remove('guide-speaking');
@@ -451,7 +469,7 @@ function stopBark() {
 }
 
 function playWindowBark(now = performance.now()) {
-  const windows = mapScene.querySelectorAll('.window-dog');
+  const windows = mapScene.querySelectorAll('.window-dog:not([data-dog="janja"])');
   if (!windows.length) return;
   stopBark();
   barkingDog = windows[nextBarkDog++ % windows.length];
@@ -469,9 +487,10 @@ function playBarkSound() {
 }
 
 let juBulldogs;
-let juWasWelcomed = false;
+let juWasWelcomed = progress.read()?.events.includes('ju-bulldogs') ?? false;
 let bulldogAudio;
 let nextBulldogCall = Infinity;
+let nextBulldogCheck = 0;
 let bulldogCallUntil = 0;
 let bulldogWhineAt = Infinity;
 
@@ -519,6 +538,7 @@ function welcomeJu(afterGreeting) {
     return;
   }
   juWasWelcomed = true;
+  progress.complete('ju-bulldogs');
   stopBulldogCall();
   nextBulldogCall = Infinity;
   const group = juBulldogs;
@@ -532,11 +552,14 @@ function welcomeJu(afterGreeting) {
 
 function updateBulldogs(now) {
   if (!juBulldogs || juWasWelcomed || crossing) return;
-  const scene = mapScene.getBoundingClientRect();
-  const reach = streetPlayer.offsetWidth * 52 / scene.width;
-  if (!facadeDestination && $('map-details').hidden && Math.abs(playerX - juDogPosition(scene)) <= reach) {
-    welcomeJu();
-    return;
+  if (now >= nextBulldogCheck && !facadeDestination && $('map-details').hidden) {
+    nextBulldogCheck = now + 120;
+    const scene = mapScene.getBoundingClientRect();
+    const reach = streetPlayer.offsetWidth * 52 / scene.width;
+    if (Math.abs(playerX - juDogPosition(scene)) <= reach) {
+      welcomeJu();
+      return;
+    }
   }
   if (bulldogCallUntil && now >= bulldogCallUntil) stopBulldogCall();
   if (dogSoundEnabled && now >= bulldogWhineAt) {
@@ -577,6 +600,7 @@ let beachPhase = beachPhases.playing;
 let beachHugElapsed = 0;
 let pendingBeachVisit = null;
 let beachPlay;
+let guidePosition;
 
 function beachBusy() {
   return beachPhase === beachPhases.hugging || beachPhase === beachPhases.withPH;
@@ -652,6 +676,7 @@ function beginBeachEncounter() {
 
 function endBeachEncounter(nextPhase, pose) {
   setBeachPose(nextPhase, pose);
+  progress.complete('aldebaran-encounter');
   $('guide-song-status').textContent = '';
   updateProgress();
   const visit = pendingBeachVisit;
@@ -764,11 +789,15 @@ function updateScene(now) {
   sceneFrame = requestAnimationFrame(updateScene);
   const delta = Math.min(100, now - previousSceneFrame);
   previousSceneFrame = now;
-  if (document.hidden || mapScene.classList.contains('scene-offscreen')) return;
   if (barkingDog && now >= barkEndsAt) stopBark();
   if (now >= nextBarkAt) playWindowBark(now);
   updateBulldogs(now);
-  characterActions.update(now, delta);
+  avatarAnimation.update(now);
+  if (!crossing) characterActions.update(now, delta);
+  if (mapScene.dataset.stop === 'juju') {
+    if (!crossing && $('map-details').hidden) jujuFamily.update(delta, reducedMotion.matches);
+    else jujuFamily.suspend();
+  }
   if (!reducedMotion.matches && now >= nextAtmosphereChange) nextAtmosphere();
   if (crossing || guide.hidden) return;
   const panelClosed = $('map-details').hidden;
@@ -793,17 +822,23 @@ function resetScene() {
     beachPhase = beachPhases.playing;
     pendingBeachVisit = null;
   }
-  previousSceneFrame = performance.now();
-  sceneFrame = requestAnimationFrame(updateScene);
+  syncSceneLoop();
 }
 
 function renderMap() {
+  avatarAnimation.reset();
   closeWorld();
+  jujuFamily?.leave();
   juBulldogs?.classList.remove('gathering');
   const { id } = mapStops[mapPage];
-  $('map-objects').replaceChildren(prepareSection(mapPage).button);
+  const { button } = prepareSection(mapPage);
+  if (visited.has(id)) markVisited(button);
+  $('map-objects').replaceChildren(button);
+  composeScenery(mapScene, id);
+  progress.move(id);
   mapScene.dataset.stop = id;
   mapScene.dataset.facadeSide = mapPage % 2 === 0 ? 'right' : 'left';
+  if (id === 'juju') jujuFamily.enter(mapScene);
   characterActions.reset(id === 'alan', confirmed[0]);
   stopBark();
   stopBulldogCall();
@@ -818,12 +853,15 @@ function renderMap() {
   $('map-endpoint').textContent = mapPage === 0 ? '🚩 INÍCIO' : mapPage === sectionCount - 1 ? '🏆 CHEGADA' : '✦ CONTINUA';
   updateProgress();
   resetScene();
+  sections.retain(mapPage);
   if (mapPage + 1 < sectionCount) prepareSection(mapPage + 1);
 }
 
 async function changeSection(direction, walkToExit = true) {
   const destination = mapPage + direction;
   if (crossing || beachBusy() || destination < 0 || destination >= sectionCount) return;
+  jujuFamily?.interrupt();
+  avatarAnimation.reset();
   closeWorld();
   manualDirection = 0;
   crossing = true;
@@ -845,7 +883,8 @@ async function changeSection(direction, walkToExit = true) {
 }
 
 function stepPlayer(direction) {
-  if (crossing || characterActions.busy() || beachBusy() || !$('map-details').hidden) return;
+  if (crossing || characterActions.busy() || avatarAnimation.busy() || beachBusy() || !$('map-details').hidden) return;
+  jujuFamily?.interrupt();
   pendingBeachVisit = null;
   facadeDestination = false;
   const step = streetPlayer.offsetWidth * .46 / mapScene.clientWidth * 100;
@@ -859,30 +898,50 @@ function stepPlayer(direction) {
   }
 }
 
-$('open-map').addEventListener('click', async () => {
+async function openMap() {
   if (!confirmed || crossing) return;
   crossing = true;
   const [id, name] = confirmed;
   const avatar = new Image();
-  avatar.src = `assets/jogadores/${id}-andar.webp`;
-  const coastDay = new Image();
-  coastDay.src = 'assets/cenarios-e-atlas/orla-beira-mar-dia.webp';
+  const walkSheet = id === 'juju' ? 'juju-caminhada' : id + '-andar';
+  avatar.src = `assets/jogadores/${walkSheet}.webp`;
   $('open-map').setAttribute('aria-busy', 'true');
-  const initialImages = [prepareSection(0).ready, avatar.decode(), coastDay.decode()];
+  const avatarReady = avatar.decode().then(() => true, () => false);
+  const initialImages = [prepareSection(mapPage).ready, avatarReady];
+  if (!usesRebuiltScenery(mapStops[mapPage].id)) {
+    const coastDay = new Image();
+    coastDay.src = 'assets/cenarios-e-atlas/orla-beira-mar-dia.webp';
+    initialImages.push(coastDay.decode());
+  }
   characterActions.preload(id, initialImages);
   await Promise.allSettled(initialImages);
   $('open-map').removeAttribute('aria-busy');
   $('map-player-name').textContent = name;
   $('map-player-image').src = portrait(id);
-  streetPlayer.style.setProperty('--avatar-sheet', `url("${avatar.src}")`);
-  streetPlayer.classList.toggle('portrait-faces-left', id === 'juju');
+  const avatarLoaded = await avatarReady;
+  streetPlayer.classList.toggle('avatar-fallback', !avatarLoaded);
+  streetPlayer.style.setProperty('--avatar-sheet', `url("${avatarLoaded ? avatar.src : portrait(id)}")`);
+  streetPlayer.classList.toggle('avatar-faces-left', id === 'juju');
   positionPlayer(8);
   crossing = false;
   nextAtmosphereChange = performance.now() + atmosphereDuration;
+  mapScene.toggleAttribute('data-rebuilt-scenery', usesRebuiltScenery(mapStops[mapPage].id));
   show('map');
   renderMap();
   $('map-walkway').focus({ preventScroll: true });
+}
+$('open-map').addEventListener('click', openMap);
+$('continue-game').addEventListener('click', () => {
+  confirmed = characters.find(([id]) => id === progress.read()?.player);
+  if (confirmed) openMap();
 });
+function resetGame() {
+  if (!window.confirm('Começar uma nova partida e apagar o progresso atual?')) return;
+  progress.clear();
+  location.reload();
+}
+$('new-game').addEventListener('click', resetGame);
+$('reset-from-intro').addEventListener('click', resetGame);
 $('map-prev').addEventListener('click', () => changeSection(-1, false));
 $('map-next').addEventListener('click', () => changeSection(1, false));
 $('close-world').addEventListener('click', () => closeWorld(true));
@@ -916,7 +975,8 @@ const coarsePointer = matchMedia('(pointer: coarse)');
 mapScene.addEventListener('click', event => {
   const button = event.target.closest('button');
   if (button && button.id !== 'map-walkway') return;
-  if (crossing || characterActions.busy() || beachBusy()) return;
+  if (crossing || characterActions.busy() || avatarAnimation.busy() || beachBusy()) return;
+  jujuFamily?.interrupt();
   if (button?.id === 'map-walkway' && !event.detail) {
     prepareSection(mapPage).button.click();
     return;
@@ -931,7 +991,7 @@ mapScene.addEventListener('click', event => {
   closeWorld();
   facadeDestination = false;
   manualDirection = 0;
-  if (touch || target < 4 || target > 96) {
+  if ((touch && button?.id !== 'map-walkway') || target < 4 || target > 96) {
     walkTo(direction < 0 ? 4 : 96, () => stepPlayer(direction));
   } else {
     walkTo(target);
@@ -945,7 +1005,8 @@ $('map').addEventListener('keydown', event => {
   if (!['ArrowLeft', 'ArrowRight'].includes(event.key) || !$('map-details').hidden) return;
   event.preventDefault();
   const direction = event.key === 'ArrowLeft' ? -1 : 1;
-  if (crossing || characterActions.busy() || beachBusy() || manualDirection === direction || event.repeat) return;
+  if (crossing || characterActions.busy() || avatarAnimation.busy() || beachBusy() || manualDirection === direction || event.repeat) return;
+  jujuFamily?.interrupt();
   pendingBeachVisit = null;
   facadeDestination = false;
   if (reducedMotion.matches) {
@@ -975,18 +1036,119 @@ window.addEventListener('blur', () => {
 
 let snore;
 $('play-snore').addEventListener('click', () => {
+  progress.discover('ju-snore');
   snore ??= new Audio('assets/rua/ronco.wav');
   snore.currentTime = 0;
   snore.play().catch(() => {});
 });
 
+function syncSceneLoop() {
+  cancelAnimationFrame(sceneFrame);
+  if ($('map').hidden || document.hidden || mapScene.classList.contains('scene-offscreen')) {
+    jujuFamily?.suspend();
+    return;
+  }
+  previousSceneFrame = performance.now();
+  sceneFrame = requestAnimationFrame(updateScene);
+}
+
 // Pausa os detalhes decorativos quando o mapa não está visível.
 if ('IntersectionObserver' in window) {
   new IntersectionObserver(entries => {
     mapScene.classList.toggle('scene-offscreen', !entries[0].isIntersecting);
+    syncSceneLoop();
   }, { threshold: 0 }).observe(mapScene);
 }
 document.addEventListener('visibilitychange', () => {
   document.documentElement.classList.toggle('page-hidden', document.hidden);
-  if (document.hidden) stopBulldogCall();
+  if (document.hidden) { stopBulldogCall(); stopBark(); }
+  syncSceneLoop();
 });
+
+const characterActions = createCharacterActions({
+  $, mapScene, streetPlayer, progress,
+  playerX: () => playerX,
+  canInteract: () => !crossing && !facadeDestination && !beachBusy() && $('map-details').hidden,
+  stopPlayer: () => { manualDirection = 0; stopWalking(); },
+  beachBusy
+});
+const hasSave = Boolean(progress.read());
+$('play').hidden = hasSave;
+$('reset-from-intro').hidden = !hasSave;
+$('continue-game').hidden = !hasSave;
+if (hasSave) $('continue-game').focus();
+
+let episodeRequest;
+let narrativeSession;
+let narrativeVersion = 0;
+
+function loadEpisode() {
+  episodeRequest ??= fetch(new URL('./game/ju.json', import.meta.url))
+    .then(response => {
+      if (!response.ok) throw new Error('Episódio indisponível');
+      return response.json();
+    })
+    .catch(() => { episodeRequest = null; });
+  return episodeRequest;
+}
+
+function closeNarrative() {
+  narrativeVersion++;
+  narrativeSession = null;
+  $('narrative').hidden = true;
+}
+
+async function showNarrative() {
+  const version = ++narrativeVersion;
+  const episode = await loadEpisode();
+  if (!episode || version !== narrativeVersion) return;
+  narrativeSession = createNarrative(episode, {
+    player: confirmed[0],
+    scene: mapStops[mapPage].id,
+    hasEvent: id => progress.read().events.includes(id),
+    choice: id => progress.read().choices[id],
+    choose: (key, value) => {
+      progress.choose(key, value);
+      progress.complete('ju-episode');
+    }
+  }, { hearts: characterActions.reactWithHearts });
+  renderNarrative(false);
+}
+
+function renderNarrative(focus) {
+  const node = narrativeSession?.current();
+  const panel = $('narrative');
+  if (!node) {
+    panel.hidden = true;
+    if (focus) $('close-world').focus({ preventScroll: true });
+    return;
+  }
+  panel.hidden = false;
+  $('narrative-speaker').textContent = characters.find(([id]) => id === node.speaker)?.[1] ?? 'Narrador';
+  $('narrative-line').textContent = node.text;
+  const controls = $('narrative-options');
+  controls.replaceChildren();
+  const add = (label, action) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'map-nav';
+    button.textContent = label;
+    button.addEventListener('click', () => { action(); renderNarrative(true); });
+    controls.append(button);
+  };
+  const options = narrativeSession.options();
+  for (const option of options) add(option.label, () => narrativeSession.choose(option.id));
+  if (!options.length) add(node.next ? 'Continuar' : 'Concluir', () => narrativeSession.next());
+  const seenKey = 'ju-seen-' + narrativeSession.currentId();
+  const seen = progress.read()?.events.includes(seenKey);
+  if (node.next && seen) add('Pular fala', () => narrativeSession.next());
+  if (node.next && !seen) progress.complete(seenKey);
+  if (focus) controls.firstElementChild?.focus({ preventScroll: true });
+}
+
+function markVisited(button) {
+  button.classList.add('visited');
+  const marker = button.querySelector('.visit-marker');
+  marker.textContent = '✓';
+  marker.setAttribute('aria-label', 'Visitada');
+}

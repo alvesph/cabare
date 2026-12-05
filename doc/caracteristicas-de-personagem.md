@@ -5,8 +5,8 @@ Use este documento como referência para escrever falas, criar sprites e impleme
 ## Alan (`alan`)
 
 - O gosto por Pokémon inspira o orbe de captura. Três pedestres originais remetem ao visual do rock brasileiro dos anos 1980. Cada um tem rosto, silhueta e roupa próprios.
-- Os pedestres cruzam apenas o trecho da fachada do Alan. Eles alternam passagens individuais e encontros em que os três param e conversam antes de seguir. Com Alan no controle, a aproximação inicia a tentativa de captura. Dá para lançar o orbe pelo botão ou com Espaço. Se a pessoa esperar, Alan lança sozinho.
-- O pedestre é sugado brevemente pelo orbe e sempre escapa correndo.
+- Os pedestres cruzam apenas o trecho da fachada do Alan. Eles alternam passagens individuais e encontros em que os três param e conversam antes de seguir. Com Alan no controle, a aproximação oferece a opção de captura. O jogador pode lançar a orbe pelo botão ou com Espaço.
+- A orbe captura o pedestre, repousa na calçada e balança três vezes. O pedestre reaparece assustado e escapa correndo.
 
 ## Ju (`ju`)
 

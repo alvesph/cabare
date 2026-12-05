@@ -5,9 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#160b35">
   <title>O CABARÉ</title>
-  <link rel="stylesheet" href="style.css?v=27">
-  <script src="script.js?v=27" defer></script>
-  <script src="character-actions.js?v=27" defer></script>
+  <link rel="stylesheet" href="style.css?v=42">
+  <script type="module" src="script.js?v=42"></script>
 </head>
 <body>
   <main class="cabinet">
@@ -18,6 +17,7 @@
       <h1 id="title"><span>O CABARÉ</span></h1>
       <p class="intro-copy">Um fliperama feito pra nossa turma.</p>
       <button class="primary play" id="play" autofocus>Jogar <span aria-hidden="true">▶</span></button>
+      <button class="secondary" type="button" id="continue-game" hidden>Continuar partida</button><button type="button" class="map-nav" id="reset-from-intro" hidden>Nova partida</button>
       <p class="hint">APERTE ENTER OU TOQUE PARA COMEÇAR</p>
       <div class="intro-bottom" aria-hidden="true">★ &nbsp; BOAS HISTÓRIAS &nbsp; ★ &nbsp; BONS AMIGOS &nbsp; ★</div>
     </section>
@@ -32,7 +32,7 @@
     <section id="success" class="screen success" aria-labelledby="success-title" hidden><p class="eyebrow">PLAYER 01 · TUDO PRONTO</p><div class="success-star" aria-hidden="true">★</div><h2 id="success-title">Personagem confirmado!</h2><div class="success-card"><img id="success-image" alt=""><div><p>VOCÊ ESCOLHEU</p><strong id="success-name"></strong></div></div><p class="success-copy" role="status" id="success-message"></p><div class="success-actions"><button id="open-map" class="primary">Ir para o mapa ▶</button></div></section>
     <section id="map" class="screen map-screen" aria-labelledby="map-title" hidden>
       <header class="map-header"><div><p class="eyebrow">O PERCURSO DA TURMA</p><h2 id="map-title" tabindex="-1">A cidade do cabaré</h2><p class="map-intro">Clique no cenário ou use as setas para andar. No celular, toque no lado para onde quer ir.</p></div><div class="map-player"><img id="map-player-image" alt=""><span>JOGANDO COMO <strong id="map-player-name"></strong></span></div></header>
-      <div class="map-layout"><div class="map-explore"><div class="map-label"><span id="map-chapter"></span><span class="map-settings"><button type="button" class="time-of-day" id="dog-sound" aria-pressed="false" hidden>Latidos: sem som</button><button type="button" class="time-of-day" id="time-of-day" aria-label="Mudar horário do cenário: dia, entardecer ou noite">Dia</button></span></div><div class="map-scene" id="map-scene" data-atmosphere="day"><div class="coast-day" aria-hidden="true"></div><div class="coast-celestial" aria-hidden="true"><span class="coast-sun"></span><span class="coast-moon"></span></div><div class="coast-clouds" aria-hidden="true"></div><div class="coast-waves" aria-hidden="true"></div><div class="map-street" aria-hidden="true"></div><button type="button" class="map-walkway" id="map-walkway" aria-label="Calçada. Use as setas para andar, Enter para visitar a fachada."></button><div class="street-animals" aria-hidden="true"><span class="bird-route"><span class="animal city-bird"></span></span><span class="animal-route dog-route-one"><span class="animal dog-one"></span></span><span class="animal-route dog-route-two"><span class="animal dog-two"></span></span><span class="animal-route cat-route"><span class="animal cat-one"></span></span></div><div id="map-objects" class="map-objects"></div><div class="character-npcs" id="character-npcs"></div><span class="street-player" id="street-player" aria-hidden="true"><span class="street-player-image"></span></span><button type="button" id="street-guide" class="street-guide" hidden aria-label="Pedir dica ao Aldebaran" aria-controls="map-details" aria-expanded="false"><span class="street-guide-sprite" aria-hidden="true"></span><span class="guide-song" id="guide-song" aria-hidden="true" hidden></span></button><span class="hug-hearts" aria-hidden="true"><i>♥</i><i>♥</i><i>♥</i></span><div class="character-effects" id="character-effects" aria-hidden="true">
+      <div class="map-layout"><div class="map-explore"><div class="map-label"><span id="map-chapter"></span><span class="map-settings"><button type="button" class="time-of-day" id="new-game">Nova partida</button><button type="button" class="time-of-day" id="dog-sound" aria-pressed="false" hidden>Latidos: sem som</button><button type="button" class="time-of-day" id="time-of-day" aria-label="Mudar horário do cenário: dia, entardecer ou noite">Dia</button></span></div><div class="map-scene" id="map-scene" data-atmosphere="day"><div class="coast-day" aria-hidden="true"></div><div class="coast-celestial" aria-hidden="true"><span class="coast-sun"></span><span class="coast-moon"></span></div><div class="coast-clouds" aria-hidden="true"></div><div class="coast-waves" aria-hidden="true"></div><div class="scene-horizon" aria-hidden="true"></div><div class="map-street" aria-hidden="true"></div><button type="button" class="map-walkway" id="map-walkway" aria-label="Calçada. Use as setas para andar, Enter para visitar a fachada."></button><div class="street-animals" aria-hidden="true"><span class="bird-route"><span class="animal city-bird"></span></span><span class="animal-route dog-route-one"><span class="animal dog-one"></span></span><span class="animal-route dog-route-two"><span class="animal dog-two"></span></span><span class="animal-route cat-route"><span class="animal cat-one"></span></span></div><div id="map-objects" class="map-objects"></div><div class="character-npcs" id="character-npcs"></div><span class="street-player" id="street-player" aria-hidden="true"><span class="street-player-image"></span></span><button type="button" id="street-guide" class="street-guide" hidden aria-label="Pedir dica ao Aldebaran" aria-controls="map-details" aria-expanded="false"><span class="street-guide-sprite" aria-hidden="true"></span><span class="guide-song" id="guide-song" aria-hidden="true" hidden></span></button><span class="hug-hearts" aria-hidden="true"><i>♥</i><i>♥</i><i>♥</i></span><div class="character-effects" id="character-effects" aria-hidden="true">
           <span class="character-hearts"><i></i><i></i><i></i><i></i></span>
           <span class="capture-orb"></span>
         </div>
@@ -41,7 +41,7 @@
           <button type="button" id="stop-story" aria-label="Encerrar história" hidden>✕</button>
         </div>
         <div class="heart-meter" id="heart-meter" role="meter" aria-label="Afeto" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><span></span></div>
-        <span id="map-endpoint" class="map-endpoint" aria-hidden="true"></span></div><span id="guide-song-status" class="sr-only" role="status"></span><p id="map-progress" class="map-progress" role="status"></p><div class="character-actions" id="character-actions" aria-label="Ações do personagem" hidden>
+        <span id="map-endpoint" class="map-endpoint" aria-hidden="true"></span></div><span id="orb-status" class="sr-only" role="status"></span><span id="guide-song-status" class="sr-only" role="status"></span><p id="map-progress" class="map-progress" role="status"></p><div class="character-actions" id="character-actions" aria-label="Ações do personagem" hidden>
         <button type="button" class="map-nav" id="throw-orb" hidden>Lançar orbe</button>
         <button type="button" class="map-nav" id="vicente-story" hidden>Contar história</button>
         <button type="button" class="map-nav" id="vicente-glove" hidden>Pegar luva</button>
@@ -56,6 +56,14 @@
         <div id="world-info" hidden>
           <h3 id="world-name"></h3>
           <button type="button" id="play-snore" class="map-nav" hidden>Ouvir o ronco</button>
+          <section id="narrative" class="narrative" aria-label="Episódio da Ju" hidden>
+            <p class="narrative-draft">Diálogo provisório</p>
+            <div aria-live="polite" aria-atomic="true">
+              <strong id="narrative-speaker"></strong>
+              <p id="narrative-line"></p>
+            </div>
+            <div id="narrative-options"></div>
+          </section>
         </div>
       </aside></div>
     </section>
