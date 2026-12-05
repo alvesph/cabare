@@ -24,3 +24,9 @@ As Skills especializadas estão em `.agents/skills/`, cada uma com `SKILL.md`:
 - `game-qa`: **usar obrigatoriamente antes de declarar concluída** qualquer tarefa que altere cenários, personagens, minigames, navegação ou progressão.
 
 A ordem atual é **finalizar e validar a Juju pelo `doc/task/3a-prompt.md`** antes de implementar Vicente com `doc/task/4-prompt.md`. Skills são métodos reutilizáveis, não tarefas novas e não autorizam mudanças fora do prompt. Apresente evidências reais e sinalize `NÃO VERIFICADO` para testes não executados.
+
+## Regras mandatórias para qualquer implementação de personagem
+- **DEVE** identificar e reutilizar o sprite oficial em `assets/jogadores/`; **NÃO PODE** substituir por personagem criado por aproximação. Registrar origem e arquivo renderizado.
+- **DEVE** preservar rosto, cabelo, marcas faciais, silhueta, cores, acessórios e roupas aprovadas. **NÃO PODE** adicionar pinta à Juju. Alteração de roupa, como calça por bermuda, **SÓ** quando expressamente aprovada e apenas no elemento autorizado.
+- **DEVE** aplicar `.agents/skills/character-animation/SKILL.md` em **todos** os avatares e NPCs que forem tocados, inclusive para movimentos naturais, gestos, caminhada e transições. **NÃO PODE** inventar quadros, deformar sprites ou padronizar movimentos artificiais.
+- **DEVE** executar `.agents/skills/game-qa/SKILL.md` e apresentar confronto visual com o sprite original e testes de movimento, indicando arquivos e evidências. Sem verificação, status **NÃO VERIFICADO**. Com falha obrigatória, **NÃO PODE** declarar conclusão.
