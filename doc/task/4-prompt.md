@@ -73,3 +73,11 @@ Ao terminar, apresentar:
 - Observação explícita: **minigames do Vicente continuam indefinidos** e nenhum deles deve ser implementado nesta tarefa.
 
 **Fonte de verdade para as decisões cênicas: `doc/planejamento-personagens/vicente.md`. Em caso de conflito com textos antigos que já detalham um minigame de azulejo, priorize a decisão atual: construir primeiro o cenário, deixar os minigames para depois.**
+
+## Gate explícito adicional — identidade e movimento do Vicente
+- **DEVE** localizar o sprite oficial de Vicente em `assets/jogadores/`, documentar o caminho e usar esse personagem, não uma nova interpretação. **NÃO PODE** criar um Vicente diferente.
+- **DEVE** preservar rosto, cabelo, corpo, cores, acessórios e roupa originais, exceto a substituição expressamente aprovada de calça por bermuda. Não alterar mais nenhuma característica sem autorização.
+- **DEVE** usar `character-animation` para gestos naturais e individuais, caminhada com pés apoiados, poses reais, transições e interrupções corretas. **NÃO PODE** deformar bitmap para simular membros ou criar frames não aprovados; registrar pendência se faltarem.
+- **DEVE** preservar Café estritamente conforme a exceção já definida: sprite original atrás da caixa, apenas animação de orelhas existente.
+- **DEVE** usar `game-qa` para comparar o Vicente renderizado ao sprite original e testar visualmente os movimentos. Registrar caminhos, imagens e resultados; **NÃO VERIFICADO** não conta como aprovação.
+- **NÃO PODE** iniciar a implementação do Vicente antes de a Juju estar aprovada.
