@@ -44,3 +44,10 @@
 /assets/rua/cao-preto.webp
 /assets/rua/poste.webp
 /assets/rua/vaso.webp
+
+# Referências fotográficas privadas (case-sensitive) e saída de publicação.
+/References/
+/dist/
+/.firebase/
+/.env
+/.env.*
