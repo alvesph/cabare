@@ -51,3 +51,10 @@ Só classifique uma tarefa como **aprovada** quando os requisitos mandatórios d
 ## Comparação explícita com o piloto Juju
 - **DEVE** consultar `.agents/skills/character-animation/references/juju-movimento.md` em toda validação de animação de personagem e comparar tecnicamente os critérios de naturalidade: pés ancorados, alternância dos braços, estabilidade da silhueta, transição entre repouso/caminhada/gestos, interrupção e movimento reduzido.
 - **NÃO PODE** interpretar a documentação da Juju como captura de teste feita ou aprovação visual da cena; registrar evidências da execução real e resultado PASSOU/FALHOU/NÃO VERIFICADO.
+
+## Gate adicional — confronto com fotografias locais privadas
+- **DEVE** ler `.agents/skills/character-animation/references/fotos-locais.md` e, em ambiente local autorizado, consultar `References/manifest.json`, `References/README.md` e a foto correspondente para toda mudança de aparência de avatar/NPC.
+- **DEVE** confrontar: (1) traços físicos com foto local, (2) roupa/cores/estilo com sprite aprovado, (3) movimento natural com a referência técnica da Juju e (4) toda exceção com autorização explícita.
+- **DEVE** identificar trocas de identidade, cabelo inventado, pinta indevida, novas roupas e acessórios não autorizados como **FALHOU**.
+- **NÃO PODE** anexar foto real, miniatura, base64 ou material sensível às evidências no GitHub. Registrar apenas caminho relativo, resultado e observações não identificadoras.
+- **SEM ACESSO LOCAL À FOTO**, registrar `REFERÊNCIA FOTOGRÁFICA NÃO VERIFICADA`; **NÃO PODE** marcar validação de identidade como PASSOU nem considerar uma reconstrução facial concluída.
