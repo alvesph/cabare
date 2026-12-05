@@ -20,3 +20,18 @@ Leia `AGENTS.md`, `doc/task/regras-gerais.md`, o prompt específico e `doc/direc
 
 ## Saída
 Documente arquivos e sprites usados, quadros adicionados, testes realmente feitos, capturas inspecionadas e itens **NÃO VERIFICADO**. Não classifique tarefa como concluída se um requisito obrigatório falhar.
+
+## Regras obrigatórias de identidade, figurino e fonte de assets
+1. **DEVE** localizar o asset aprovado do personagem em `assets/jogadores/` e registrar o caminho exato antes de implementar. Conferir os arquivos efetivamente existentes e o mapeamento usado pelo runtime; não adivinhar nomes nem escolher outro personagem por semelhança.
+2. **DEVE** preservar identidade, rosto, cabelo, marcas faciais, silhueta, cores, roupas e acessórios do sprite aprovado. **É PROIBIDO** inventar pintas, tatuagens, peças de roupa, acessórios ou substituir o personagem por arte genérica. **Juju não tem pinta no rosto**; qualquer pinta acrescentada indevidamente deve ser removida.
+3. **SÓ PODE** alterar um detalhe visual com autorização explícita no planejamento vigente; a alteração vale exclusivamente para o detalhe autorizado (por exemplo, trocar calça por bermuda), mantendo todas as demais características. Não interpretar animação como licença para redesenhar.
+4. **DEVE** reutilizar o asset aprovado sem regenerá-lo quando possível. Para novos frames, preservar a mesma identidade e figurino. Se o asset correto ou frames suficientes faltarem, **DEVE** registrar pendência e usar estado estático coerente quando permitido; **NÃO PODE** inventar um substituto.
+5. **DEVE** registrar no relatório: personagem/ID, sprite(s) originais localizados, quadros efetivamente usados, mudanças autorizadas e diferenças visuais verificadas. Se não conseguir comprovar a correspondência, **NÃO PODE** declarar aprovação.
+
+## Padrão obrigatório de movimento natural — todos os personagens
+1. **DEVE** aplicar animação natural tanto a avatares quanto a NPCs, inclusive Juju e Vicente, respeitando o movimento e a personalidade de cada pessoa. A Juju é referência de qualidade, **NÃO** um molde de gestos idênticos.
+2. **DEVE** usar poses e quadros desenhados de verdade com silhueta estável, pés firmes e ponto de apoio consistente. **NÃO PODE** simular articulação com deformação do bitmap inteiro, esticar membros, deslizar os pés nem deslocar o corpo sem caminhada.
+3. **DEVE** usar ciclos adequados de idle, caminhada, gestos e ações contextuais, com entrada e saída legíveis, transições suaves entre estados e sem saltos de posição, giros abruptos ou gestos travados. Gestos de braços/mãos precisam ter começo, ação e retorno, sem repetição mecânica excessiva.
+4. **DEVE** ajustar ritmo, duração e amplitude ao gesto e ao personagem; usar pequenas pausas quando naturais e evitar loops contínuos sem motivo. **NÃO PODE** inserir novos movimentos sem quadros existentes/aprovados. Reutilizar um controlador de estados não autoriza uniformizar as animações.
+5. **DEVE** preservar colisões, direção, profundidade e ponto de apoio durante todo o percurso; cancelar movimentos corretamente em interrupções, saída/reentrada, taps repetidos e mudanças de avatar. Respeitar `prefers-reduced-motion`.
+6. **DEVE** validar em navegador com os testes de `game-qa`: inspecionar visualmente idle, caminhar, gesticular, transições, finalização e interrupção. Se não houver frames ou teste visual disponível, marcar **NÃO VERIFICADO/PENDENTE**, jamais aprovar por inferência.
