@@ -79,3 +79,8 @@ No relatório final, inclua uma seção **“Skills utilizadas”** com, para ca
 - **DEVE** usar a Skill `character-animation` para movimento natural de Juju, pais, NPCs e avatares dentro do escopo: caminhada com pés apoiados, gestos de braços/mãos com frames reais, transições e interrupções coerentes, sem deformar bitmaps ou inventar quadros.
 - **DEVE** usar `game-qa` para comparação visual com os sprites oficiais e avaliação real da naturalidade das animações, indicando captura/resultado por personagem. Se não puder verificar, registrar **NÃO VERIFICADO**; falha impede aprovação.
 - **NÃO DEVE** iniciar o Vicente nem descartar arquivos locais da implementação interrompida; auditar e aproveitar apenas o que cumprir estas regras.
+
+## Referência de animação obrigatória da Juju
+- **DEVE** consultar `.agents/skills/character-animation/references/juju-movimento.md` e inspecionar `assets/jogadores/juju-caminhada.webp`, `assets/jogadores/juju-aceno-v2.webp` e `game/body-animation.mjs` antes de alterar animações.
+- **DEVE** usar os princípios de naturalidade da referência sem mudar rosto, marca facial, roupas ou proporções aprovadas da Juju. **NÃO PODE** adicionar pinta.
+- **DEVE** relatar conformidade e evidências visuais reais na Skill `game-qa`; referência documentada não é QA aprovado.
