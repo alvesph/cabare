@@ -10,6 +10,9 @@ Leia apenas os arquivos necessários à tarefa:
 - [Direção de arte](direcao-de-arte.md): composição em camadas e peças reutilizáveis.
 - [Auditoria e arquitetura](auditoria-tecnica.md) reúne regras de extensão, desempenho, escala e testes.
 - [Jogabilidade e mundos](jogabilidade.md): seleção, mapa, minijogos e surpresas; propostas futuras podem estar em aberto.
+- [Tipos de paradas e recompensas](jogabilidade-tipos-de-paradas.md): variedade entre minijogo, compra, troca, serviço, exploração e encontro narrativo; itens e progressão ainda indefinidos.
+- [Planejamento de Joaquim](planejamento-personagens/joaquim.md): loja maluca única, multitarefa e videochamada em Libras.
+- [Planejamento de Thales](planejamento-personagens/thales.md): estúdio de design, Libras natural e possibilidades de serviço ou descoberta visual.
 - [Prêmios e votação](premios-e-votacao.md): categorias, mecânicas em estudo, pins e card final.
 
 Os documentos preservam as propostas originais, inclusive alternativas ainda não decididas. Em caso de divergência, siga o pedido atual de PH e as instruções de AGENTS.md.
