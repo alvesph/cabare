@@ -21,6 +21,7 @@ Antes de executar um prompt, consulte `doc/task/README.md` e `doc/task/regras-ge
 As Skills especializadas estão em `.agents/skills/`, cada uma com `SKILL.md`:
 - `pixel-art-scenarios`: **usar** para criar ou corrigir composição visual, fundos, camadas, fachadas e layout/caminhos de cenário.
 - `character-animation`: **usar** para spritesheets, roupas, proporções, NPCs, caminhada, gestos e transições de animações.
+- `game-viewport-ui`: **usar** para escala do mundo, responsividade em TV e celular, HUD, toque, input do mouse, coordenadas e oclusão; consultar `doc/task/ux-01-viewport-hud-controles.md` quando essa tarefa for solicitada.
 - `game-qa`: **usar obrigatoriamente antes de declarar concluída** qualquer tarefa que altere cenários, personagens, minigames, navegação ou progressão.
 
 A ordem atual é **finalizar e validar a Juju pelo `doc/task/3a-prompt.md`** antes de implementar Vicente com `doc/task/4-prompt.md`. Skills são métodos reutilizáveis, não tarefas novas e não autorizam mudanças fora do prompt. Apresente evidências reais e sinalize `NÃO VERIFICADO` para testes não executados.
