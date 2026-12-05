@@ -8,6 +8,7 @@
 | `1-prompt.md` | Sistema de animações corporais | Histórico, não reexecutar automaticamente |
 | `2-prompt.md` | Primeira implementação da Juju | Histórico; partes foram substituídas por decisões posteriores |
 | `3-prompt.md` | Ajustes da Juju | Histórico; **desatualizado em certas regras** |
+| `ux-01-viewport-hud-controles.md` | Fundação transversal: HUD arcade, TV, celular, input e layers | **PLANEJADO; executar só quando solicitado; não significa aprovação da Juju** |
 | **`3a-prompt.md`** | **PRÓXIMA TAREFA: finalizar e validar a Juju** | **PRIORIDADE — executar antes do Vicente** |
 | `4-prompt.md` | Construir cenário do Vicente **sem minigames** | **AGUARDANDO aprovação/QA da Juju** |
 
@@ -28,6 +29,7 @@ Ao concluir uma tarefa, informar arquivos alterados e estado: **aprovado / pende
 As regras permanentes estão em `doc/task/regras-gerais.md`. Os procedimentos reutilizáveis ficam em:
 - `.agents/skills/pixel-art-scenarios/SKILL.md` — composição de ambientes
 - `.agents/skills/character-animation/SKILL.md` — sprites e animações
+- `.agents/skills/game-viewport-ui/SKILL.md` — viewport, HUD e controles, incluindo celular
 - `.agents/skills/game-qa/SKILL.md` — matriz de testes e evidências (obrigatória nas entregas)
 
 O prompt da Juju (`3a-prompt.md`) usa as Skills pertinentes para cenário, animação e QA. O prompt do Vicente (`4-prompt.md`) só fica liberado após a Juju passar pela validação. **As Skills não são novos prompts numerados nem tarefas para executar sozinhas.**
