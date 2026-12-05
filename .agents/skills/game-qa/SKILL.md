@@ -47,3 +47,7 @@ Só classifique uma tarefa como **aprovada** quando os requisitos mandatórios d
 - **DEVE** observar em capturas e execução real os ciclos de idle, caminhada, gestos, transições e interrupções; testar pés fixos ao solo, ritmo natural, braços/mãos, ausência de deformações, deslizamento e movimentos repetitivos artificiais.
 - **DEVE** registrar por personagem: referência oficial, diferença encontrada, autorização para a diferença, evidência visual, resultado e correção. Ausência de comparação visual real = **NÃO VERIFICADO**, nunca aprovado.
 - **NÃO PODE** aprovar conclusão do 3A ou iniciar o 4 enquanto houver divergência obrigatória de identidade, figurino ou animação da Juju.
+
+## Comparação explícita com o piloto Juju
+- **DEVE** consultar `.agents/skills/character-animation/references/juju-movimento.md` em toda validação de animação de personagem e comparar tecnicamente os critérios de naturalidade: pés ancorados, alternância dos braços, estabilidade da silhueta, transição entre repouso/caminhada/gestos, interrupção e movimento reduzido.
+- **NÃO PODE** interpretar a documentação da Juju como captura de teste feita ou aprovação visual da cena; registrar evidências da execução real e resultado PASSOU/FALHOU/NÃO VERIFICADO.
