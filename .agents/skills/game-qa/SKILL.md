@@ -1,0 +1,42 @@
+---
+name: game-qa
+description: Use obrigatoriamente antes de concluir mudanças em cenas, minigames, animações, controles ou progressão de O CABARÉ. Executa e documenta QA funcional, visual em mobile landscape, colisões, transições, acessibilidade e performance com evidências verificáveis.
+---
+
+# QA com evidências — O CABARÉ
+
+Esta skill é **etapa de entrega**, não uma lista cosmética. Consulte `AGENTS.md`, `doc/task/regras-gerais.md` e o checklist da tarefa. Não marque pronto se uma verificação obrigatória falhar.
+
+## 1. Preparar cenário e baseline
+- Confira scripts e testes existentes (`tests/browser.html` e outros testes identificados no repositório); sirva o projeto via HTTP conforme instruções de `AGENTS.md`.
+- Registre commit/estado testado, ambiente, navegador, viewport e quais assets foram realmente carregados. Não invente execução de navegador ou existência de screenshots.
+- Se recursos automatizados forem insuficientes, adicione testes pertinentes sem substituir inspeção visual. Não introduza dependência desnecessária.
+
+## 2. Matriz de testes por categoria
+**Funcional**
+- Execute cada ação e ramificação disponível: seleção de avatar, diálogos, escolhas certas e erradas, pontuação quando existir, pin, desbloqueio, persistência/recarregamento, múltiplos cliques, revisitas e saída durante sequência.
+- Cubra avatares especiais e comuns, não apenas o caso feliz. Para Juju: seis rodadas de nomes, erros da alça, galinha correta, pin 1–9, e diferença de NPC/avatares; só testar recursos implementados, registrando ausências.
+
+**Visual**
+- Use navegador com captura de **tela real** em viewport de smartphone **horizontal** (indique resolução) e inspecione visualmente cada imagem, não apenas gere o arquivo.
+- Conferir fundo único coerente, camadas, ausência de poluição, proporção, poses, sprites, fontes e interação no limite do viewport; salve evidências com caminhos/links reais.
+
+**Movimentação/colisões**
+- Teste calçada dos dois lados e pontos próximos a parede, objetos, bancada, pedras, caixas, animais e NPCs. Os pés não podem subir paredes, atravessar animais/obstáculos ou flutuar. Verifique percurso das cutscenes também.
+
+**Animações/estado**
+- Teste início/fim, transições, pausas, saídas, reentradas, toques rápidos e ações concorrentes. Sem personagens duplicados, eventos únicos reiniciando sozinhos ou animações ativas fora da cena.
+
+**Acessibilidade e desempenho**
+- Teste teclado/mouse/toque, texto equivalente a sons, legendas, orientação landscape, feedback de escolha, respeito a movimento reduzido, carregamento de cena e ausência de loops ineficientes.
+
+## 3. Evidências e reporte
+Entregue tabela com `Requisito | Passou/Falhou/NÃO VERIFICADO | Evidência | Correção/pendência`.
+- Inclua comandos executados e suas saídas resumidas, lista de testes automáticos e manuais, capturas **efetivamente inspecionadas**, ambiente e arquivos alterados.
+- **Falhou:** corrija e rode novamente; se persistir, declare bloqueio.
+- **NÃO VERIFICADO:** indique motivo concreto; nunca infira sucesso.
+- **Passou:** somente com execução observada e resultado consistente.
+- Falta de ferramenta de navegador não autoriza declarar a inspeção visual aprovada.
+
+## 4. Gate de conclusão
+Só classifique uma tarefa como **aprovada** quando os requisitos mandatórios do prompt estiverem verificados e sem falhas. Caso contrário informe **pendente/bloqueada**, o que falta e como reproduzir. Aprovação de testes automatizados não substitui aprovação visual.
