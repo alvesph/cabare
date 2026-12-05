@@ -24,15 +24,10 @@ Reposicionar a geladeira para ficar **encostada na lateral esquerda da casa**, e
 - A abertura da porta deve favorecer a saída da fantasma.
 - A geladeira continua sendo um ponto visual importante da cena.
 
-### Banco
-O banco atualmente parece estar muito recuado, quase em cima da mureta/fundo.
-
-Ajustar o banco para ficar **mais à frente no calçadão**, com melhor integração ao plano onde estão os personagens.
-
-### Regras para o banco
-- Trazer o banco visualmente para frente.
-- Melhorar a proporção dele em relação aos personagens.
-- Garantir que pai e mãe da Juju pareçam sentados no calçadão, não apoiados na mureta do fundo.
+### Pais dançando — sem banco
+- Remover o banco da cena; ele não faz parte da versão atual.
+- Pai e mãe começam dançando juntos, com o pai cantando *Borbulhas de Amor*.
+- Preservar escala, contato com o chão e espaço de movimentação, sem colisões com animais ou objetos.
 
 ### Cavaletes
 Como a geladeira vai encostar na lateral da casa, isso afeta o espaço do cavalete do coração.
@@ -71,12 +66,12 @@ Refinar a sequência já implementada.
 
 ### Fluxo desejado
 
-`IDLE → FRIDGE_SHAKE → FATHER_APPROACH → FRIDGE_OPEN → GHOST_EMERGE → SCARE → FATHER_RUNS_BACK → HUG → GHOST_COMPLAINS → GHOST_FLIES_TO_CAMERA → COMPLETED`
+`IDLE_DANCING → FRIDGE_SHAKE → HANDLE_SEARCH_DIALOG → FATHER_APPROACH → FRIDGE_OPEN → GHOST_EMERGE → SCARE → FATHER_RUNS_BACK → HUG → GHOST_COMPLAINS → GHOST_FLIES_TO_CAMERA → OPTIONAL_JUJU_HUG → RESUME_DANCING`
 
 ### Etapas
 
-#### IDLE
-- Pai e mãe da Juju sentados no banco.
+#### IDLE_DANCING
+- Pai e mãe da Juju dançam juntos; o pai canta *Borbulhas de Amor*.
 - Cachorros posicionados próximos.
 - Janja presente na cena.
 - Geladeira fechada.
@@ -86,9 +81,13 @@ Refinar a sequência já implementada.
 - A geladeira vibra.
 - Vibração perceptível, mas não exagerada.
 
+#### HANDLE_SEARCH_DIALOG
+- Ao interagir com o pai, a dança é pausada e abre-se uma caixa de diálogo com o minijogo da alça desaparecida da geladeira.
+- O jogador escolhe entre três objetos ilustrados **dentro da caixa de diálogo**, sem busca pelo cenário: galinha no ninho (escolha errada, o pai faz cara feia e perde-se 1 ponto); caixa de ferramentas (resposta correta provisória); terceiro objeto ainda a definir a partir de uma referência pessoal.
+- O pai só abre a geladeira depois que o jogador encontrar a alça.
+
 #### FATHER_APPROACH
-- O pai da Juju levanta.
-- Vai até a geladeira.
+- O pai deixa a dança e caminha até a geladeira após receber a alça.
 
 #### FRIDGE_OPEN
 - O pai abre a geladeira.
@@ -128,10 +127,11 @@ A ideia é parecer que ela está voando na nossa direção e saindo pela “fren
 
 Essa animação deve ser cômica e chamativa.
 
-#### COMPLETED
-- A geladeira permanece aberta.
-- A fantasma não volta.
-- O casal permanece junto.
+#### OPTIONAL_JUJU_HUG / RESUME_DANCING
+- A geladeira permanece aberta e a fantasma não volta.
+- Se a personagem jogável for Juju, ela se aproxima e abraça os dois pais por cerca de 6 segundos, depois se afasta.
+- Para qualquer outro personagem, não há abraço familiar adicional.
+- Nos dois casos, pai e mãe retomam a dança juntos.
 - A cena não reinicia automaticamente enquanto o jogador continuar ali.
 
 ---
@@ -144,20 +144,12 @@ Adicionar uma interação especial quando a personagem jogável for **Juju**.
 Essa ação deve acontecer **somente quando a personagem selecionada for a Juju**.
 
 ### Sequência
-Depois que os pais se abraçarem:
-
-1. Eles se acomodam e **sentam juntos novamente**.
-2. Em seguida, ficam **de mãos dadas**.
-3. A Juju vai para trás do banco.
-4. A Juju abraça os dois por trás.
-5. Essa pose permanece por cerca de **6 segundos**.
-6. Depois a cena entra no estado final.
+Após a saída da fantasma, se a personagem jogável for Juju, ela se aproxima dos pais e abraça os dois por aproximadamente **6 segundos**. Depois se afasta e os pais voltam a dançar. Para os demais personagens, os pais voltam diretamente à dança.
 
 ### Regras
-- A posição da Juju atrás do banco deve ficar legível.
-- O abraço precisa parecer afetuoso.
-- Não exagerar no tempo da animação.
-- A ação é um complemento da cena e deve acontecer de forma suave.
+- Não há banco nem interação de sentar.
+- Manter o abraço afetuoso, proporcional e sem teletransporte.
+- Fazer a transição de volta à dança com suavidade.
 
 ---
 
@@ -202,7 +194,7 @@ Criar várias falas curtas inspiradas nesse estilo:
 ## 6. Comportamento geral da cena
 
 ### Regras gerais
-- A cena principal da fantasma deve acontecer uma vez por entrada na cena.
+- A geladeira pode vibrar antes da interação, mas a fantasma só aparece depois da conclusão do desafio da alça; não repetir a sequência durante a mesma entrada.
 - Não repetir automaticamente em loop contínuo.
 - A Janja pode continuar com falas ocasionais mesmo após o evento principal.
 - A cena precisa continuar leve e funcional.
@@ -239,14 +231,14 @@ A tarefa só estará concluída quando:
 - A geladeira estiver encostada na lateral da casa.
 - A abertura da geladeira estiver visualmente melhor.
 - A fantasma sair de dentro da geladeira de forma convincente.
-- O pai se assuste e corra para a mãe.
+- O desafio da alça seja resolvido na caixa de diálogo antes de abrir a geladeira; o pai se assuste e corra para a mãe.
 - O abraço e os corações funcionem bem.
 - A fantasma diga “Ah, qual é?” e voe em direção ao jogador, aumentando de tamanho até desaparecer.
-- O banco esteja melhor posicionado.
+- Não exista banco; pai e mãe comecem e terminem dançando.
 - O cavalete do coração esteja reposicionado.
 - A Janja esteja um pouco maior e mais proporcional.
 - A Janja tenha falas variadas reclamando da casa cheia.
-- Quando a personagem for Juju, ela abrace os pais por trás depois da cena.
+- Quando a personagem for Juju, ela abrace os pais por cerca de 6 segundos após a saída da fantasma.
 - Os animais genéricos correndo tenham sido removidos desta cena.
 - A ave no céu possa permanecer.
 - Nenhum outro cenário tenha sido alterado.
