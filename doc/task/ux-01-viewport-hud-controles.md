@@ -32,6 +32,15 @@ Captura feita em TV widescreen: muito espaço de cabeçalho ("FLIPERAMA DA TURMA
 - Tratar cabeçalho/rodapé e safe area sem rolagem vertical/horizontal acidental durante gameplay. Texto de HUD permanece legível, não fica deformado pela escala da cena.
 - Em celular: **landscape prioritário**, em retrato mostrar aviso acessível para girar e alternativa navegável; nunca obrigar fullscreen ou bloquear navegador incompatível.
 
+### Fase B2 — Celular é plataforma de primeira classe (critério obrigatório)
+- Planejar experiência mobile **antes** da implementação de cada fase, sem assumir que TV/desktop resolve mobile. Verificar `meta viewport`, notch/safe areas (`env(safe-area-inset-*)`), barras dinâmicas do navegador, altura útil de `visualViewport` quando apropriado, zoom e orientação.
+- **Landscape prioritário**: preservar mundo inteiro, personagens legíveis e HUD sem cobrir ação ou diálogos; evitar conteúdo interativo atrás do notch e cantos arredondados. **Portrait**: oferecer aviso claro "Gire o celular" e alternativa acessível de navegação/retorno; não deixar usuário preso em tela impossível de fechar.
+- Controles de toque dimensionados para dedos (referência mínima **44×44 CSS px** para alvos essenciais, com espaçamento), sem depender de `:hover`, cursor ou click-to-walk inacessível. Se o fluxo exigir deslocamento contínuo, estudar botões direcionais sobrepostos ou D-pad discreto **apenas após auditar controles existentes**, sem bloquear visão.
+- `pointerdown`/`pointerup`/`pointercancel` e touch devem evitar movimento fantasma, clique duplo e controle preso quando dedo sai da região ou chega uma notificação. Definir `touch-action` localmente, não bloquear scroll do documento fora do gameplay.
+- Balões/menus: tipografia e contraste legíveis em telas pequenas, quebra de linha, áreas de toque, foco e botão de fechar visível, sem cair atrás de teclado virtual, navbar móvel ou HUD.
+- Performance: evitar resize/layout thrashing e imagens desnecessárias; verificar escala nítida, carga inicial, interação e animações em hardware mobile real quando disponível.
+- Matriz adicional: 360×640 e 390×844 em retrato; 640×360, 844×390 e 915×412 em paisagem; testar também ao girar o aparelho durante cutscene, com painel de diálogo aberto e em modo de economia/movimento reduzido. Se apenas emulador, informar explicitamente que aparelho real NÃO VERIFICADO.
+
 ### Fase C — HUD enxuta, com cara de jogo
 - No trecho, priorizar 1) identificação discreta do jogo "O CABARÉ"; 2) personagem ativo; 3) vidas/progresso quando disponíveis e semanticamente válidos; 4) acesso a pausa/configurações; 5) mudança de trecho quando permitida. Exemplo: barra compacta "O CABARÉ | ♥ | TRECHO 01/13 | JUJU".
 - Título grande "A CIDADE DO CABARÉ" aparece **na entrada/transição**, não como bloco persistente ocupando área do cenário; não remover narrativa/identificação necessária.
