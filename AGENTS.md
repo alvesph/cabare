@@ -36,3 +36,9 @@ A ordem atual é **finalizar e validar a Juju pelo `doc/task/3a-prompt.md`** ant
 - **DEVE** usar `References/` apenas no computador local; consultar `References/manifest.json` e `References/README.md`, localizar a foto do personagem e confrontá-la com o sprite aprovado. Foto real define traços físicos; sprite aprovado define roupa, cores, proporções e estilo, salvo exceção expressamente autorizada.
 - **NÃO PODE** subir fotografias, miniaturas ou dados pessoais de `References/` ao GitHub, a `assets/`, a logs ou relatórios públicos. A pasta já está no `.gitignore`; preserve isso.
 - **SE** a pasta não estiver acessível, **DEVE** marcar `REFERÊNCIA FOTOGRÁFICA NÃO VERIFICADA` e **NÃO PODE** afirmar fidelidade facial nem concluir reconstrução de aparência sem validação local.
+
+## Firebase Hosting e deploy (obrigatório)
+- **DEVE** ler `doc/deploy-firebase.md` e `.agents/skills/firebase-hosting/SKILL.md` antes de alterar infraestrutura, hosting, domínio, DNS ou CI.
+- **DEVE** usar `python3 tools/build.py dist` para construir apenas os arquivos públicos. `References/`, `references/`, `SPRITS/` e segredos nunca podem ser enviados ao GitHub Actions nem ao Firebase.
+- **NÃO PODE** executar deploy automático por push, habilitar serviços pagos ou alterar DNS do homelab sem autorização. O deploy para produção é manual no workflow `.github/workflows/firebase-hosting-production.yml`.
+- Domínio planejado: `cabare.bloomstack.com.br`. Registros DNS e Project ID devem ser obtidos das interfaces oficiais, nunca deduzidos.
