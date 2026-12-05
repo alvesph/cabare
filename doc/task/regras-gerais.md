@@ -36,6 +36,8 @@
 - Acesso via navegador/link, sem instalação obrigatória. **Celular horizontal** como orientação principal; em retrato exibir indicação clara para girar. Se suportado, fullscreen/lock de orientação pode ser solicitado sem comprometer navegadores incompatíveis.
 - Cena deve apresentar título automaticamente ao entrar; porta não precisa ser clicada para carregar uma fase.
 - Todas as interações devem ser acessíveis sem ouvir sons. Pontuação/bronze/prata/ouro **somente quando definidos no planejamento da respectiva cena**.
+- **Variedade de paradas (planejamento transversal):** leia `doc/jogabilidade-tipos-de-paradas.md`. Nem toda parada exige minijogo: compras fictícias, trocas, serviços, explorações e encontros narrativos são possíveis. Não criar pontos/pins, inventário, moedas ou condições de progressão sem decisão explícita da cena; preservar desafios e regras já aprovados da Juju. O contrato geral de progressão sem minijogo permanece pendente de definição, e **esta regra não altera o runtime automaticamente**.
+- **Libras autêntica:** nenhuma animação ou tradução improvisada deve ser apresentada como Libras correta. No planejamento de Joaquim e Thales, a surpresa é preservada; não contatar os homenageados sem autorização. A representação futura exige fontes licenciadas e validação linguística externa com sinalizantes fluentes, preferencialmente pessoas surdas, mais alternativas acessíveis.
 - Botão de **pular cena** é exclusivamente para ambiente de desenvolvimento/teste, não concede pontuação, pin nem progresso. Em produção, avançar quando os desafios obrigatórios estiverem concluídos e o pin concedido. Evitar bloquear o usuário por erros de resposta.
 
 ## 6. QA obrigatória — gate real de conclusão
