@@ -81,3 +81,8 @@ Ao terminar, apresentar:
 - **DEVE** preservar Café estritamente conforme a exceção já definida: sprite original atrás da caixa, apenas animação de orelhas existente.
 - **DEVE** usar `game-qa` para comparar o Vicente renderizado ao sprite original e testar visualmente os movimentos. Registrar caminhos, imagens e resultados; **NÃO VERIFICADO** não conta como aprovação.
 - **NÃO PODE** iniciar a implementação do Vicente antes de a Juju estar aprovada.
+
+## Referência de movimento obrigatória — Juju como padrão técnico
+- **DEVE** consultar `.agents/skills/character-animation/references/juju-movimento.md`, inspecionar os sprites `assets/jogadores/juju-caminhada.webp` e `assets/jogadores/juju-aceno-v2.webp` e o controlador `game/body-animation.mjs` antes de animar Vicente.
+- **DEVE** reproduzir os princípios de naturalidade, não a aparência, figurino ou gesto particular da Juju. **NÃO PODE** substituir o sprite oficial do Vicente por arte inventada.
+- **DEVE** testar em `game-qa` os movimentos e documentar evidências; **NÃO PODE** iniciar esta tarefa antes da aprovação da Juju.
