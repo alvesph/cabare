@@ -28,6 +28,12 @@ Leia `AGENTS.md`, `doc/task/regras-gerais.md`, prompt em execução e `.agents/s
 - Preservar relação de aspecto, leitura dos balões e visibilidade dos personagens sem zoom/scroll involuntários; relatar desempenho em dispositivo real versus emulador.
 - Cenas e HUD não podem obstruir controles móveis; avaliar botões direcionais ou D-pad só após auditoria da entrada já existente.
 
+## Orientação de tela ao iniciar o jogo
+- A ação do usuário em **Jogar** é o único momento para tentar fullscreen e, após isso, `screen.orientation.lock('landscape')` quando APIs e permissões permitirem. Nunca fazer bloqueio obrigatório ao carregar; tratar `Promise` rejeitada e falta de suporte.
+- Se continuar em retrato, orientar a girar o aparelho fisicamente com tela acessível, botão de voltar e estado preservado; retomar ao detectar paisagem.
+- Não usar rotação visual automática via CSS de 90° como padrão. Apenas experimento separado e aprovado, validando toque, eixos, leitura e screen safe area.
+- Testar Android e iOS em dispositivos reais quando possível, fullscreen permitido/negado, mudança de orientação durante diálogo/cutscene, saída de fullscreen e retorno ao jogo. Marcar NÃO VERIFICADO se não houver aparelho.
+
 ## Erros frequentes proibidos
 - Aplicar `width:100%; height:100%` a sprite com razão intrínseca diferente ou usar `scaleX != scaleY` para ocupar 100% da TV.
 - Calcular `x/y` de input em tela sem descontar letterboxing, zoom e origem do stage.
