@@ -40,3 +40,10 @@ Entregue tabela com `Requisito | Passou/Falhou/NÃO VERIFICADO | Evidência | Co
 
 ## 4. Gate de conclusão
 Só classifique uma tarefa como **aprovada** quando os requisitos mandatórios do prompt estiverem verificados e sem falhas. Caso contrário informe **pendente/bloqueada**, o que falta e como reproduzir. Aprovação de testes automatizados não substitui aprovação visual.
+
+## Gate obrigatório de fidelidade e naturalidade dos personagens
+- **DEVE** comparar cada personagem implementado com o sprite oficial localizado em `assets/jogadores/`, registrando o caminho original e os arquivos efetivamente renderizados. Verificar rosto, cabelo, marcas faciais, silhueta, cores, acessórios e roupas. **É PROIBIDO** aprovar personagens redesenhados sem autorização, incluindo pinta inventada na Juju ou Vicente substituído.
+- **DEVE** conferir que toda modificação visual corresponde a uma exceção expressamente aprovada e afeta somente o item autorizado (ex.: calça por bermuda).
+- **DEVE** observar em capturas e execução real os ciclos de idle, caminhada, gestos, transições e interrupções; testar pés fixos ao solo, ritmo natural, braços/mãos, ausência de deformações, deslizamento e movimentos repetitivos artificiais.
+- **DEVE** registrar por personagem: referência oficial, diferença encontrada, autorização para a diferença, evidência visual, resultado e correção. Ausência de comparação visual real = **NÃO VERIFICADO**, nunca aprovado.
+- **NÃO PODE** aprovar conclusão do 3A ou iniciar o 4 enquanto houver divergência obrigatória de identidade, figurino ou animação da Juju.
