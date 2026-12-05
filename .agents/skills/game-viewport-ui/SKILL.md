@@ -21,6 +21,13 @@ Leia `AGENTS.md`, `doc/task/regras-gerais.md`, prompt em execução e `.agents/s
 7. **Preservar produto.** Não alterar nome, identidade dos 13, desafios, pins, saves, política de fotos privadas, workflow manual, assets ou DNS. Não adicionar framework só por conveniência.
 8. **Entregar com QA real.** Usar `game-qa` com inspeção de screenshots em TV/desktop, tablet, mobile horizontal e retrato; testar redimensionamento, mouse-hover, clicks, touch, teclado, z-order, cães, fantasma e regressão. Sem execução real, status NÃO VERIFICADO.
 
+## Contrato obrigatório de celular
+- Validar os dois modos de orientação, priorizando experiência horizontal; retrato deve orientar e permitir sair/navegar sem travar.
+- Alvos touch essenciais com área mínima de referência 44×44 CSS px e separação adequada; nada que dependa exclusivamente de hover.
+- Tratar notch/safe area, barra dinâmica, teclado virtual, toques cancelados e rotação durante animações ou diálogos.
+- Preservar relação de aspecto, leitura dos balões e visibilidade dos personagens sem zoom/scroll involuntários; relatar desempenho em dispositivo real versus emulador.
+- Cenas e HUD não podem obstruir controles móveis; avaliar botões direcionais ou D-pad só após auditoria da entrada já existente.
+
 ## Erros frequentes proibidos
 - Aplicar `width:100%; height:100%` a sprite com razão intrínseca diferente ou usar `scaleX != scaleY` para ocupar 100% da TV.
 - Calcular `x/y` de input em tela sem descontar letterboxing, zoom e origem do stage.
