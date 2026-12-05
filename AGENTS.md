@@ -30,3 +30,9 @@ A ordem atual é **finalizar e validar a Juju pelo `doc/task/3a-prompt.md`** ant
 - **DEVE** preservar rosto, cabelo, marcas faciais, silhueta, cores, acessórios e roupas aprovadas. **NÃO PODE** adicionar pinta à Juju. Alteração de roupa, como calça por bermuda, **SÓ** quando expressamente aprovada e apenas no elemento autorizado.
 - **DEVE** aplicar `.agents/skills/character-animation/SKILL.md` em **todos** os avatares e NPCs que forem tocados, inclusive para movimentos naturais, gestos, caminhada e transições. **NÃO PODE** inventar quadros, deformar sprites ou padronizar movimentos artificiais.
 - **DEVE** executar `.agents/skills/game-qa/SKILL.md` e apresentar confronto visual com o sprite original e testes de movimento, indicando arquivos e evidências. Sem verificação, status **NÃO VERIFICADO**. Com falha obrigatória, **NÃO PODE** declarar conclusão.
+
+## Referências fotográficas privadas (obrigatório)
+- **DEVE** consultar `.agents/skills/character-animation/references/fotos-locais.md` antes de criar, reconstruir, editar ou validar qualquer personagem, avatar, NPC ou animação que altere sua aparência.
+- **DEVE** usar `References/` apenas no computador local; consultar `References/manifest.json` e `References/README.md`, localizar a foto do personagem e confrontá-la com o sprite aprovado. Foto real define traços físicos; sprite aprovado define roupa, cores, proporções e estilo, salvo exceção expressamente autorizada.
+- **NÃO PODE** subir fotografias, miniaturas ou dados pessoais de `References/` ao GitHub, a `assets/`, a logs ou relatórios públicos. A pasta já está no `.gitignore`; preserve isso.
+- **SE** a pasta não estiver acessível, **DEVE** marcar `REFERÊNCIA FOTOGRÁFICA NÃO VERIFICADA` e **NÃO PODE** afirmar fidelidade facial nem concluir reconstrução de aparência sem validação local.
