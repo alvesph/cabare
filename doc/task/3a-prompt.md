@@ -5,6 +5,18 @@ Leia, nesta ordem: `AGENTS.md`, `doc/task/regras-gerais.md`, `doc/task/2-prompt.
 
 Antes de mudar código, compare comportamento atual contra a lista abaixo. Preserve tudo que já funciona, corrija o que falta, não reinvente sprites aprovados. Fazer execução completa com evidências e sem autodeclarar testes inexistentes.
 
+## Skills obrigatórias — carregamento explícito
+
+**Antes de implementar**, abra e leia integralmente estes três arquivos de Skill locais, além de `AGENTS.md` e `doc/task/regras-gerais.md`:
+
+1. `.agents/skills/pixel-art-scenarios/SKILL.md` — aplicar à composição de cenário, camadas, escala, elementos e calçada.
+2. `.agents/skills/character-animation/SKILL.md` — aplicar aos sprites, figurinos, poses, animações e estados dos NPCs e avatares.
+3. `.agents/skills/game-qa/SKILL.md` — aplicar à matriz completa de validação e ao gate de conclusão, incluindo screenshots inspecionadas.
+
+**Não basta citar os nomes:** efetivamente consulte o conteúdo dos três arquivos e aplique os procedimentos pertinentes. Se a interface do Codex permitir invocação explícita de Skills, utilize-a; caso contrário, leia os arquivos pelos caminhos indicados, sem presumir que uma menção ativou a Skill.
+
+No relatório final, inclua uma seção **“Skills utilizadas”** com, para cada uma, o caminho lido, a forma de carregamento/consulta, as atividades concretas em que foi aplicada e eventuais limitações. Não afirme ter usado Skill ou executado testes sem evidências. Falhas de carregamento devem ser informadas claramente.
+
 ## 1. Cenário e NPCs — versão aprovada
 - Fachada/ateliê exterior da Juju com proporções e pixel art 2D coerentes. **Sem banco**. Não obrigar o jogador a entrar por porta: mostrar título de cena ao chegar; porta permanece decorativa/easter egg opcional.
 - Pai e mãe **começam dançando juntos** e retomam dança no final; pai canta *Borbulhas de Amor* em balões, sem gravação musical protegida. Pai com chapéu, mãe e cães usam sprites existentes; cachorro sem correr aleatoriamente por cima da rua. Garantir percurso do pai **pela calçada**, jamais sobre parede.
