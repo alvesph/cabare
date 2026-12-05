@@ -4,6 +4,7 @@ on:
 
 permissions:
   contents: read
+  id-token: write
 
 concurrency:
   group: firebase-hosting-production
@@ -17,17 +18,22 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
       - name: Configurar Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+
       - name: Verificar configuração
         env:
           FIREBASE_PROJECT_ID: ${{ vars.FIREBASE_PROJECT_ID }}
-          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          GCP_WORKLOAD_IDENTITY_PROVIDER: ${{ secrets.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          GCP_SERVICE_ACCOUNT_EMAIL: ${{ vars.GCP_SERVICE_ACCOUNT_EMAIL }}
         run: |
-          test -n "$FIREBASE_PROJECT_ID" || { echo "::error::Configure a variável FIREBASE_PROJECT_ID no GitHub."; exit 1; }
-          test -n "$FIREBASE_SERVICE_ACCOUNT" || { echo "::error::Configure o segredo FIREBASE_SERVICE_ACCOUNT no GitHub."; exit 1; }
+          test -n "$FIREBASE_PROJECT_ID" || { echo "::error::Configure FIREBASE_PROJECT_ID nas variáveis do GitHub."; exit 1; }
+          test -n "$GCP_WORKLOAD_IDENTITY_PROVIDER" || { echo "::error::Configure GCP_WORKLOAD_IDENTITY_PROVIDER nos secrets do GitHub."; exit 1; }
+          test -n "$GCP_SERVICE_ACCOUNT_EMAIL" || { echo "::error::Configure GCP_SERVICE_ACCOUNT_EMAIL nas variáveis do GitHub."; exit 1; }
+
       - name: Validar sintaxe e construir site
         run: |
           python3 -m py_compile tools/build.py
@@ -37,10 +43,16 @@ jobs:
           test ! -e dist/references
           test ! -e dist/SPRITS
           find dist -type f | grep -q .
-      - name: Publicar no Firebase Hosting
-        uses: FirebaseExtended/action-hosting-deploy@v0
+
+      - name: Autenticar no Google Cloud sem chave privada
+        uses: google-github-actions/auth@v3
         with:
-          repoToken: ${{ secrets.GITHUB_TOKEN }}
-          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
-          projectId: ${{ vars.FIREBASE_PROJECT_ID }}
-          channelId: live
+          workload_identity_provider: ${{ secrets.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT_EMAIL }}
+          create_credentials_file: true
+          export_environment_variables: true
+
+      - name: Publicar no Firebase Hosting
+        env:
+          FIREBASE_PROJECT_ID: ${{ vars.FIREBASE_PROJECT_ID }}
+        run: npx --yes firebase-tools@latest deploy --only hosting --project "$FIREBASE_PROJECT_ID" --non-interactive
