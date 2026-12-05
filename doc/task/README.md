@@ -23,3 +23,11 @@ Peça ao Codex: **"Leia `AGENTS.md`, `doc/task/regras-gerais.md` e execute `doc/
 Toda tarefa exige evidência de testes reais, inspeção de screenshots, colisões, animações e acessibilidade conforme `regras-gerais.md`. Uma QA obrigatória sem executar deve constar como **NÃO VERIFICADO**; não marcar trabalho pronto se obrigatório falhar. Se faltarem assets, registrar a pendência, sem improvisar arte ruim.
 
 Ao concluir uma tarefa, informar arquivos alterados e estado: **aprovado / pendente / bloqueado**. Uma futura tarefa é liberada somente depois da validação da tarefa anterior.
+
+## Skills Codex usadas por essas tarefas
+As regras permanentes estão em `doc/task/regras-gerais.md`. Os procedimentos reutilizáveis ficam em:
+- `.agents/skills/pixel-art-scenarios/SKILL.md` — composição de ambientes
+- `.agents/skills/character-animation/SKILL.md` — sprites e animações
+- `.agents/skills/game-qa/SKILL.md` — matriz de testes e evidências (obrigatória nas entregas)
+
+O prompt da Juju (`3a-prompt.md`) usa as Skills pertinentes para cenário, animação e QA. O prompt do Vicente (`4-prompt.md`) só fica liberado após a Juju passar pela validação. **As Skills não são novos prompts numerados nem tarefas para executar sozinhas.**
