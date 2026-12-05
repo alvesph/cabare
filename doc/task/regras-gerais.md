@@ -47,3 +47,11 @@ Cada tarefa de implementação deve produzir **evidências** de:
 5. **Acessibilidade/performance:** texto para cues de áudio, interação por teclado/toque, movimento reduzido, carregamento e responsividade.
 - Registrar **comandos de teste, resultados reais, arquivos alterados, screenshots e checklist por requisito**. Não mascarar itens não executados: escrever **NÃO VERIFICADO**.
 - Teste unitário/browser aprovado não prova qualidade visual. Falha em qualquer item obrigatório **bloqueia marcar como pronto** até correção ou registro de bloqueio.
+
+## 7. Contrato explícito de identidade e movimento para TODO o elenco
+- **DEVE** localizar e utilizar os arquivos oficiais do personagem em `assets/jogadores/` antes de criar ou animar avatares e NPCs. Registrar o caminho usado. Se não localizar o sprite aprovado, **NÃO PODE** inventar substituto: registrar bloqueio.
+- **DEVE** preservar rosto, cabelo, marcas faciais, silhueta, figurino, cores e acessórios do sprite original; **NÃO PODE** acrescentar pintas, tatuagens ou roupas não aprovadas. **Juju não tem pinta no rosto.**
+- **DEVE** aplicar exclusivamente as alterações expressamente autorizadas por tarefa, como calça por bermuda, sem modificar o restante.
+- **DEVE** produzir movimento natural para TODOS os personagens: gestos individuais, braços/mãos com poses reais, ciclos de caminhada sem deslizar pés, transições e interrupções consistentes. **NÃO PODE** deformar o bitmap para fingir articulação ou reutilizar poses idênticas sem respeitar cada personagem.
+- **DEVE** usar `character-animation` para construção e `game-qa` para conferir fidelidade visual e movimento em navegador real. O resultado da comparação e os caminhos dos assets **DEVEM** constar do relatório; sem verificação real, indicar **NÃO VERIFICADO**.
+- Os prompts 3A e 4 **DEVEM** aplicar este contrato diretamente, não apenas mencioná-lo por referência. A cena do Vicente **NÃO PODE** começar antes da aprovação da Juju.
