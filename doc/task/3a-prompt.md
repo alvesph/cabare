@@ -72,3 +72,10 @@ No relatório final, inclua uma seção **“Skills utilizadas”** com, para ca
 5. Status claro: **Juju aprovada para seguir ao Vicente? sim/não com justificativa**.
 
 **Somente após a cena da Juju ser aprovada, o `doc/task/4-prompt.md` do Vicente poderá ser executado.**
+
+## Gate explícito adicional — identidade e movimento da Juju
+- **DEVE** localizar primeiro os sprites oficiais em `assets/jogadores/`, registrar caminhos e conferir os arquivos renderizados. **NÃO PODE** inventar personagens ou substituir Juju, Vicente ou outros avatares por arte genérica.
+- **DEVE** preservar rosto, cabelo, silhueta, roupa, cores e acessórios do sprite aprovado. **Juju não tem pinta no rosto; remover qualquer pinta inventada.** Só mudar roupas quando expressamente autorizado.
+- **DEVE** usar a Skill `character-animation` para movimento natural de Juju, pais, NPCs e avatares dentro do escopo: caminhada com pés apoiados, gestos de braços/mãos com frames reais, transições e interrupções coerentes, sem deformar bitmaps ou inventar quadros.
+- **DEVE** usar `game-qa` para comparação visual com os sprites oficiais e avaliação real da naturalidade das animações, indicando captura/resultado por personagem. Se não puder verificar, registrar **NÃO VERIFICADO**; falha impede aprovação.
+- **NÃO DEVE** iniciar o Vicente nem descartar arquivos locais da implementação interrompida; auditar e aproveitar apenas o que cumprir estas regras.
