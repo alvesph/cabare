@@ -35,3 +35,9 @@ Documente arquivos e sprites usados, quadros adicionados, testes realmente feito
 4. **DEVE** ajustar ritmo, duração e amplitude ao gesto e ao personagem; usar pequenas pausas quando naturais e evitar loops contínuos sem motivo. **NÃO PODE** inserir novos movimentos sem quadros existentes/aprovados. Reutilizar um controlador de estados não autoriza uniformizar as animações.
 5. **DEVE** preservar colisões, direção, profundidade e ponto de apoio durante todo o percurso; cancelar movimentos corretamente em interrupções, saída/reentrada, taps repetidos e mudanças de avatar. Respeitar `prefers-reduced-motion`.
 6. **DEVE** validar em navegador com os testes de `game-qa`: inspecionar visualmente idle, caminhar, gesticular, transições, finalização e interrupção. Se não houver frames ou teste visual disponível, marcar **NÃO VERIFICADO/PENDENTE**, jamais aprovar por inferência.
+
+## Referência técnica obrigatória — piloto Juju
+- **DEVE** ler integralmente `.agents/skills/character-animation/references/juju-movimento.md` antes de criar, alterar ou validar animações de qualquer avatar/NPC.
+- **DEVE** inspecionar os assets existentes `assets/jogadores/juju-caminhada.webp` e `assets/jogadores/juju-aceno-v2.webp`, o controlador `game/body-animation.mjs` e a explicação de quadros em `doc/direcao-de-arte.md`. O documento de referência identifica exemplos existentes; não autoriza inventar quadros ou copiar a aparência da Juju.
+- **DEVE** aplicar naturalidade, pés ancorados, estabilidade de escala e transições como critérios de qualidade para TODOS, preservando gestos, roupas, rostos e identidades individuais.
+- **DEVE** registrar quais arquivos da referência consultou, os movimentos verificados e as evidências. Referência ainda não validada visualmente **NÃO** equivale a teste aprovado.
