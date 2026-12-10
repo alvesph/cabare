@@ -1,6 +1,6 @@
-# O CABARÉ — índice da documentação
+# CABARÉ — índice da documentação
 
-“Troféu da Galera” é o nome usado no planejamento anterior. O projeto é um fliperama da turma. Trabalhe somente a etapa solicitada por PH; ideias futuras não autorizam implementação.
+A marca oficial atual é **CABARÉ**, sem artigo. “O CABARÉ” e “Troféu da Galera” são denominações anteriores preservadas em documentos históricos. O projeto é um fliperama da turma. Trabalhe somente a etapa solicitada por PH; ideias futuras não autorizam implementação.
 
 Leia apenas os arquivos necessários à tarefa:
 
@@ -10,6 +10,7 @@ Leia apenas os arquivos necessários à tarefa:
 - [Direção de arte](direcao-de-arte.md): composição em camadas e peças reutilizáveis.
 - [Auditoria e arquitetura](auditoria-tecnica.md) reúne regras de extensão, desempenho, escala e testes.
 - [Jogabilidade e mundos](jogabilidade.md): seleção, mapa, minijogos e surpresas; propostas futuras podem estar em aberto.
+- [Redesign da tela inicial](task/ux-02-tela-inicial.md): attract screen arcade, logo CABARÉ e experiência limpa em TV/celular; ainda não implementado.
 - [Tipos de paradas e recompensas](jogabilidade-tipos-de-paradas.md): variedade entre minijogo, compra, troca, serviço, exploração e encontro narrativo; itens e progressão ainda indefinidos.
 - [Planejamento de Joaquim](planejamento-personagens/joaquim.md): loja maluca única, multitarefa e videochamada em Libras.
 - [Planejamento de Thales](planejamento-personagens/thales.md): estúdio de design, Libras natural e possibilidades de serviço ou descoberta visual.
