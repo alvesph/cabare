@@ -1,4 +1,4 @@
-# O CABARÉ — Ordem de tarefas para Codex
+# CABARÉ — Ordem de tarefas para Codex
 
 **IMPORTANTE:** leia `AGENTS.md` e `doc/task/regras-gerais.md` antes de executar **qualquer** prompt. Execute apenas a tarefa indicada pelo usuário; **numeração de arquivo não significa que tarefas anteriores foram concluídas**.
 
@@ -8,6 +8,7 @@
 | `1-prompt.md` | Sistema de animações corporais | Histórico, não reexecutar automaticamente |
 | `2-prompt.md` | Primeira implementação da Juju | Histórico; partes foram substituídas por decisões posteriores |
 | `3-prompt.md` | Ajustes da Juju | Histórico; **desatualizado em certas regras** |
+| `ux-02-tela-inicial.md` | Nova abertura arcade e padronização da marca CABARÉ | **PLANEJADO; somente na dev quando autorizado** |
 | `ux-01-viewport-hud-controles.md` | Fundação transversal: HUD arcade, TV, celular, input e layers | **PLANEJADO; executar só quando solicitado; não significa aprovação da Juju** |
 | **`3a-prompt.md`** | **PRÓXIMA TAREFA: finalizar e validar a Juju** | **PRIORIDADE — executar antes do Vicente** |
 | `4-prompt.md` | Construir cenário do Vicente **sem minigames** | **AGUARDANDO aprovação/QA da Juju** |
@@ -16,6 +17,8 @@
 Peça ao Codex: **"Leia `AGENTS.md`, `doc/task/regras-gerais.md` e execute `doc/task/3a-prompt.md`. Não inicie a cena do Vicente."**
 
 ## Fonte de verdade e conflitos
+- `AGENTS.md` e `ux-02-tela-inicial.md`: marca atual é **CABARÉ**, sem artigo; referências ao nome antigo em textos históricos não são instrução para retroceder.
+
 - `doc/task/regras-gerais.md`: padrões transversais de composição, sprite, proporção, controles, acessibilidade e QA.
 - `doc/task/3a-prompt.md`: decisões atuais de finalização da Juju, **sobrepõe pontos conflitantes** nos prompts 2 e 3. Em especial: **galinha chocando ovos é a resposta certa** da alça; caixa de ferramentas é errada.
 - `doc/planejamento-personagens/vicente.md`: cenário aprovado do Vicente, sem minigames definidos. `4-prompt.md` é o trabalho futuro para construir esse cenário.
