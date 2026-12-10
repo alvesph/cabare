@@ -50,10 +50,10 @@ Captura feita em TV widescreen: muito espaço de cabeçalho ("FLIPERAMA DA TURMA
 - QA obrigatório: Android Chrome e iPhone Safari em aparelho real **se disponíveis**, nos dois sentidos de rotação; permissões negadas, API ausente, fullscreen negado, app em aba comum e na tela inicial/PWA se aplicável. Separar em relatório **recurso suportado**, **solicitação aceita** e **fallback testado**; o emulador não comprova suporte real.
 
 ### Fase C — HUD enxuta, com cara de jogo
-- No trecho, priorizar 1) identificação discreta do jogo "O CABARÉ"; 2) personagem ativo; 3) vidas/progresso quando disponíveis e semanticamente válidos; 4) acesso a pausa/configurações; 5) mudança de trecho quando permitida. Exemplo: barra compacta "O CABARÉ | ♥ | TRECHO 01/13 | JUJU".
+- No trecho, priorizar 1) identificação discreta do jogo "O CABARÉ"; 2) personagem ativo; 3) vidas/progresso quando disponíveis e semanticamente válidos; 4) acesso a pausa/configurações; 5) navegação de teste provisória, futuramente removida da produção. **Sem contador de trechos.** **Decisão mais recente (UX-04): não exibir contador de trechos ou nome “JUJU” isolado. Preservar o quadradinho de retrato oficial do avatar na HUD; deixar o percurso ser descoberto naturalmente.**
 - Título grande "A CIDADE DO CABARÉ" aparece **na entrada/transição**, não como bloco persistente ocupando área do cenário; não remover narrativa/identificação necessária.
 - Agrupar "Nova partida", "Latidos: sem som" e "Entardecer" em menu/painel secundário acessível, **mantendo controles disponíveis, rotulados e funcionais**, sem retirar o indicador textual do áudio. Não ocultar controles essenciais apenas por tamanho de tela.
-- Rodapé/navegação minimizados; mostrar "Anterior/Próximo" apenas se autorizado pelo estado de jogo. **Não liberar progresso, pular desafios, pins ou bypass de requisitos** para limpar layout. Se um botão é dev-only, não expor em produção.
+- Rodapé de site removido; **manter Anterior/Próximo temporariamente para QA**, conforme UX-04, sem tratar isso como navegação definitiva. **Não liberar progresso, pular desafios, pins ou bypass de requisitos** para limpar layout. Se um botão é dev-only, não expor em produção.
 - Conservar o visual pixel art, paleta, tipografia legível e acessibilidade: foco visível, teclado, toque, aria-label e contraste. Evitar textos minúsculos em TV vista à distância.
 
 ### Fase D — Semântica de entrada e limites de movimento
