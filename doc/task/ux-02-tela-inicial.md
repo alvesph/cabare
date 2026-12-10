@@ -65,6 +65,10 @@ A tela inicial atual tem aparência de **slide / landing page**, em vez de abert
 - As quatro imagens enviadas são **inspiração para estrutura e direção de arte** (título sobre fundo, botões integrados, atmosfera); não copiar elementos protegidos, mascotes, lettering, ilustrações ou layouts exatos. A cena dos 13 amigos no bar é o diferencial autoral do CABARÉ.
 - A imagem final não está aprovada nem criada por este documento: **planejamento apenas**. Antes de gerar arte, auditar assets aprovados, definir composição e obter autorização específica de implementação.
 
+## Confirmação de NOVO JOGO dentro do jogo (decisão mais recente)
+- Se houver partida salva, mostrar **modal arcade interno**, com confirmação de exclusão do progresso e ações Cancelar/Confirmar; **não usar `window.confirm()` nem diálogo nativo do navegador**. Sem save existente, pode iniciar seleção diretamente.
+- O componente de confirmação é compartilhado com o menu de gameplay e descrito em `doc/task/ux-04-gameplay-hud-modal.md`. Preservar foco, teclado, touch e comportamento de Continuar.
+
 ## Restrições de implementação
 - Preservar a base HTML/CSS/JS, a seleção e o progresso. Não refatorar outros trechos, não mexer nas histórias, falas, personagens, sprites ou minigames. Sem framework novo e sem alterar a arquitetura sem justificativa.
 - Reutilizar assets e recursos existentes; não regenerar retratos privados. `References/`, `references/`, `SPRITS/` e credenciais nunca entram em GitHub/Hosting.
