@@ -8,6 +8,8 @@
 | `1-prompt.md` | Sistema de animações corporais | Histórico, não reexecutar automaticamente |
 | `2-prompt.md` | Primeira implementação da Juju | Histórico; partes foram substituídas por decisões posteriores |
 | `3-prompt.md` | Ajustes da Juju | Histórico; **desatualizado em certas regras** |
+| `ux-03-selecao-personagens.md` | Seletor fullscreen, avatar de corpo inteiro transparente com idle, caixa única de perfil | **PLANEJADO** |
+| `ux-04-gameplay-hud-modal.md` | Gameplay fullscreen, HUD com retrato, navegação provisória de teste e confirmação in-game | **PLANEJADO** |
 | `ux-02-tela-inicial.md` | Nova abertura arcade e padronização da marca CABARÉ | **PLANEJADO; somente na dev quando autorizado** |
 | `ux-01-viewport-hud-controles.md` | Fundação transversal: HUD arcade, TV, celular, input e layers | **PLANEJADO; executar só quando solicitado; não significa aprovação da Juju** |
 | **`3a-prompt.md`** | **PRÓXIMA TAREFA: finalizar e validar a Juju** | **PRIORIDADE — executar antes do Vicente** |
