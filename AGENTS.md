@@ -1,6 +1,9 @@
-# O CABARÉ
+# CABARÉ
 
-Estas instruções valem para todo o repositório. Use **O CABARÉ**, com acento, na interface. “Troféu da Galera” é o nome dos documentos anteriores. Consulte o [índice](doc/Trofeu-da-Galera.md), os [perfis do elenco](doc/elenco.md) e a [direção de arte](doc/direcao-de-arte.md) conforme a etapa solicitada.
+Estas instruções valem para todo o repositório. **Nome oficial da marca e título visível: CABARÉ**, com acento, SEM artigo. Não usar “O CABARÉ” em logo, abertura, HUD, card final ou título do navegador. O nome anterior permanece apenas como referência histórica em documentos legados; não renomear IDs técnicos, repositório, projeto Firebase, caminhos e saves. “Troféu da Galera” é o nome dos documentos anteriores. Consulte o [índice](doc/Trofeu-da-Galera.md), os [perfis do elenco](doc/elenco.md) e a [direção de arte](doc/direcao-de-arte.md) conforme a etapa solicitada.
+
+## Abertura arcade (planejamento)
+- Consulte `doc/task/ux-02-tela-inicial.md` antes de modificar a tela de entrada; ela deve ter aparência de jogo retrô, fundo animado discreto, poucos botões funcionais e suporte a TV/celular. Documento planejado, não autoriza implementação ou deploy sem pedido.
 
 ## Evolução do jogo
 
