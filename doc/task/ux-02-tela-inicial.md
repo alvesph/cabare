@@ -16,42 +16,54 @@ A tela inicial atual tem aparência de **slide / landing page**, em vez de abert
 - Atualização técnica de textos/sprites visuais deve ser feita como tarefa de implementação quando autorizada, preservando IDs do HTML, nomes de arquivos, projeto Firebase, domínio, URLs, identificadores de progresso, nomes de pacotes e demais valores técnicos. **Não renomear repositório nem projeto Firebase.**
 - Documentos históricos podem conservar o nome anterior como contexto; a decisão presente prevalece como marca. Não executar replace global que modifique citações ou quebre links.
 
-## Direção criativa aprovada — arcade attract screen
-- **Logo CABARÉ** grande e legível como foco visual, com identidade tipográfica pixel art e brilho/neon discreto, evitando imagem pesada ou efeitos excessivos.
-- **Um único cenário de cidade pixel art** ao fundo, evocando o universo do mapa existente. Preferir reutilizar camadas/recursos públicos disponíveis; não criar outra cidade visualmente desconexa ou duplicar mar, céu e fachada.
-- Atmosfera de fliperama anos 1990: pequenos pontos de luz nas janelas, estrelas ou brilho controlado, movimento ambiental lento e esporádico. Não mostrar spoilers das cenas nem deixar a tela visualmente carregada.
-- A composição deve ter hierarquia clara: 1) título; 2) atmosfera/cenário; 3) ação principal **Jogar**; 4) opção **Continuar** somente quando o progresso salvo permitir; 5) opção secundária de configurações/áudio **se existente ou autorizada**.
-- Máximo sugerido: **3 ações primárias visíveis**. Não introduzir créditos, menu de opções ou botões falsos sem funcionalidade real. O botão **Nova partida** deve preservar confirmação de reset se estiver disponível; não apagar saves ao entrar.
-- Texto de apoio opcional, **uma frase curta por vez**, por exemplo "13 amigos. 13 paradas." / "Escolha seu personagem." / "Descubra os segredos da turma.". Estes são textos candidatos, não obrigação de alterná-los. Evitar slogans empilhados, blocos explicativos e texto técnico.
-- Remover/reduzir a apresentação de cabeçalhos genéricos ("FLIPERAMA DA TURMA", "01 PLAYER"), rodapé decorativo redundante, linhas explicativas repetitivas e molduras múltiplas na abertura. Não retirar instruções necessárias para acessibilidade; podem ser acessíveis por controles/contexto.
-- **Não** colocar slideshow ou carrossel automático de cartões; preferir uma cena ambiente estática com microanimações leves e sem pressa, com versão estática no movimento reduzido.
-- Não incluir música protegida nem depender de sons: áudio opcional, não automático, com equivalentes visuais.
+## Direção criativa DEFINITIVA — aprovada após referências visuais
 
-## Composição / layout de referência (não implementar como HTML literal)
+**Esta seção substitui expressamente as composições antigas que sugeriam cidade em quadro central, banner separado, subtítulo fixo, botão Jogar, configurações ou terceira opção. Não misturar layouts.** As quatro referências enviadas (Tetris, Caveboy Escape, Hollowvale e The Epic Journey) orientam hierarquia visual e atmosfera, mas **não** devem ser copiadas ou usadas como assets: criar identidade própria em pixel art consistente com CABARÉ.
+
+### Composição obrigatória
+- **Imagem ilustrativa em background de tela inteira, atrás do título e do menu** — não uma imagem, quadro, card ou retângulo separado no centro.
+- **Assunto do background:** uma mesa de bar com **todos os 13 personagens adultos do elenco** reunidos, conversando e se divertindo. Clima caloroso de amizade e confraternização, divertido e afetivo, com detalhes de um bar brasileiro. Não adicionar mascote como décimo quarto adulto; a participação de Aldebaran fica para sua cena no percurso.
+- Preservar os rostos, roupas e identidades dos sprites **oficiais existentes**, distinguindo **Ju de Juju**; não inventar aparências nem usar fotos reais privadas em arquivos publicados. A cena é uma **ilustração única de conjunto**, não treze miniaturas de fotos coladas. Para a criação e conferência de arte de personagens, aplicar `character-animation`, referências locais somente quando disponíveis e consentidas, e QA de identidade. Se não houver forma de conferir fidelidade visual, marcar **REFERÊNCIA FOTOGRÁFICA NÃO VERIFICADA** e não alegar correspondência perfeita.
+- O background deve ter **opacidade perceptivelmente reduzida ou overlay escurecido** e contraste suficiente para ler logo e botões sem bordas pesadas. Escurecer/desfocar o fundo com critério, mantendo a mesa e os 13 personagens reconhecíveis; evitar imagem inteira simplesmente esmaecida até perder a identidade.
+- Criar atmosfera de arcade retrô 2D; movimento ambiental **sutil e pontual** — luz do bar piscando suavemente, letreiro, reflexos e pequenos gestos APENAS se existirem frames coerentes/aprovados. Preferir imagem base estática com 1–3 camadas animadas discretas. Não simular anatomia deformando bitmaps nem criar vídeos longos pesados.
+- **Logo textual “CABARÉ”** (sem “O”) sobreposto diretamente ao background, destacado e legível; pode estar no topo ou ter posicionamento ajustado à arte, mas **nunca** isolado em faixa de cabeçalho de site. Usar tratamento de título retro-arcade compatível com a pixel art (sombra/contorno/brilho discreto).
+- **Menu com exatamente duas ações visíveis:** **NOVO JOGO** e **CONTINUAR**. Não mostrar Jogar, Opções, Configurações, Créditos, Sair, Ranking ou subtítulo explicativo na composição aprovada. Sem terceira ação decorativa. Ações grandes, legíveis e com estados de hover, foco e touch.
+- **CONTINUAR** só deve estar interativo quando existir save válido: quando não existir, definir tratamento discreto/estado desabilitado ou oculto **depois de auditar lógica e teste UX**; nunca permitir botão que não faz nada. Preservar recuperação de partida e confirmação de reinício se houver progresso anterior.
+- **NOVO JOGO** deve iniciar o fluxo de nova partida / seleção de personagem. Se houver partida salva, solicitar confirmação antes de apagar/substituir estado existente, reaproveitando fluxo atual se possível. Não mudar modelo de saves.
+- Sem cabeçalho `FLIPERAMA DA TURMA / 01 PLAYER`, faixa acima da arte, card central de imagem, slogans rotativos, rodapé decorativo redundante, listas de recursos, notificações técnicas ou interface de landing page.
+- A imagem de bar é o **palco inteiro** com o texto e botões dentro: o usuário deve sentir que está diante do menu de um jogo, e não de uma apresentação.
+
+### Wireframe de composição (apenas geometria de interface)
 ```text
-┌───────────────────────── PALCO 16:9 ──────────────────────────┐
-│                                                               │
-│                         CABARÉ                                │
-│                  [ pequeno destaque neon ]                    │
-│                                                               │
-│               cenário urbano pixel art discreto               │
-│                                                               │
-│                         ▶ JOGAR                               │
-│                    CONTINUAR (se houver save)                  │
-│                  CONFIGURAÇÕES (se houver)                     │
-│                                                               │
-└───────────────────────────────────────────────────────────────┘
+┌────────────────────────────────────────────────────────────┐
+│                                                            │
+│                      C A B A R É                           │
+│                                                            │
+│      [FUNDO ÚNICO EM TELA INTEIRA: TURMA SENTADA NUM BAR]  │
+│          [a mesa e os personagens continuam visíveis]      │
+│                                                            │
+│                     ▶ NOVO JOGO                            │
+│                       CONTINUAR                            │
+│                                                            │
+└────────────────────────────────────────────────────────────┘
 ```
-- O logo deve ficar dentro da área segura; cenário ocupa boa parte da área disponível, sem parecer slide. Não alterar proporções de sprites: escala uniforme e layout responsivo, conforme UX-01.
-- Em TV 16:9: centro visível a distância, poucos elementos, botão Jogar em destaque. No desktop/notebook: mesmo senso de palco. No celular horizontal: logo e botões visíveis sem scroll; áreas de toque confortáveis (referência ≥44×44 CSS px). Em retrato: cumprir estratégia de orientação definida na UX-01, mantendo retorno/navegação acessíveis.
-- Safe areas/notch, barras dinâmicas, zoom, fullscreen opcional e rotação não podem esconder ações. O título é texto acessível (não apenas imagem).
+**Importante:** a mesa não deve ficar escondida sob os botões, e nem os botões devem ficar ilegíveis sobre rostos. Ajustar a composição visual do background para reservar espaço negativo natural para o menu; não recortar a turma na TV ou no celular.
 
-## Interações e animações
-- Botão **Jogar** deve manter a transição existente para seleção dos 13 personagens (estilo fliperama/luta). **Continuar** deve retomar corretamente a partida salva, quando existente; evitar exibir opção inválida.
-- Entrada: fade simples ou revelação suave do logo e da cidade (duradouro o suficiente para perceber, não prolongado). `prefers-reduced-motion`: sem efeitos ou com composição estática.
-- Microanimações podem incluir janela acendendo, 1–2 estrelas e um brilho leve no título, com ciclos discretos que não distraiam; não adicionar personagens em movimento por default nem criar eventos que reexecutam ao voltar de outra tela.
-- Sem captura de movimento do mouse para mover personagens/cenário de maneira involuntária; hover/foco apenas indicam estado do botão.
-- Inputs: Enter/Space quando foco está no botão, navegação por Tab com foco visível, touch no celular. Não incluir avisos que indiquem teclas não implementadas. Diálogos e reset devem ser acessíveis e não gerar múltiplos disparos.
+### Responsividade específica desta arte de fundo
+- Layout nativo para TV/desktop em paisagem, mantendo proporção dos personagens e tipografia legível à distância.
+- Em celular horizontal, preservar os **13 personagens ou composição equivalente aprovada** sem achatar, distorcer ou cortar rostos; avaliar reenquadramento por arte em camadas, versões responsivas derivadas do mesmo master ou letterboxing intencional. **Não** impor `background-size: cover` cegamente se cortar participantes. Guardar áreas seguras de toque (referência ≥44×44 CSS px) e notch.
+- Em retrato, seguir a UX-01: tentar orientação paisagem no gesto explícito quando suportado e oferecer fallback acessível para girar o aparelho; não girar a imagem 90° em CSS como padrão. Nunca bloquear acesso aos botões sem alternativa.
+- Não usar três telas diferentes de apresentação; preservar a mesma identidade e composição em todos os tamanhos. A decisão sobre enquadramento efetivo requer screenshots reais e inspeção.
+
+### Comportamento e animação
+- A abertura é a tela de atração: os personagens no bar compõem atmosfera e **não** executam as histórias/diálogos dos cenários. Manter loop de baixo custo e sem distrações.
+- Se o usuário não interagir, a cena pode ter microanimações discretas contínuas, **sem** slides, câmera girando, zoom dramático ou alternância de personagens. `prefers-reduced-motion` deve oferecer fundo estático.
+- Som opcional e desligável, sem autoplay obrigatório; não usar música de terceiros sem licença. A experiência funciona com som desligado.
+- Teclado (Tab, Enter, Space), toque e clique devem acionar a escolha correta com feedback; respeitar foco visível e evitar execução duplicada. Movimento do cursor sozinho não move personagens.
+
+### Restrições de referência
+- As quatro imagens enviadas são **inspiração para estrutura e direção de arte** (título sobre fundo, botões integrados, atmosfera); não copiar elementos protegidos, mascotes, lettering, ilustrações ou layouts exatos. A cena dos 13 amigos no bar é o diferencial autoral do CABARÉ.
+- A imagem final não está aprovada nem criada por este documento: **planejamento apenas**. Antes de gerar arte, auditar assets aprovados, definir composição e obter autorização específica de implementação.
 
 ## Restrições de implementação
 - Preservar a base HTML/CSS/JS, a seleção e o progresso. Não refatorar outros trechos, não mexer nas histórias, falas, personagens, sprites ou minigames. Sem framework novo e sem alterar a arquitetura sem justificativa.
@@ -60,13 +72,13 @@ A tela inicial atual tem aparência de **slide / landing page**, em vez de abert
 - Compatibilidade com a UX-01: a tarefa do viewport e HUD do gameplay segue separada; o redesign da abertura **não** substitui nem declara UX-01 concluída. Planejamento da Juju e demais personagens mantém seu próprio estado.
 
 ## Critérios de aceite / QA
-1. A tela de abertura mostra **CABARÉ** e não "O CABARÉ"; title do navegador e marca nas demais telas, quando parte da implementação de naming, ficam consistentes.
-2. A abertura transmite atmosfera de jogo 2D arcade, com poucos elementos e sem aparência de slide; antes/depois capturados e realmente inspecionados.
-3. Botão Jogar inicia seleção; Continuar só aparece com save e retoma; Nova partida, se disponível, pede confirmação antes de resetar. Foco e toque funcionam.
-4. Nenhum botão decorativo/inativo; não aparecem spoilers da história; loops de animação discretos, sem memória vazando ao trocar telas.
-5. Sem distorções nem barra de rolagem acidental em TV 1920×1080, desktop 1366×768, tablet, celular paisagem 844×390 e retrato 390×844; testar rotação e safe areas, marcando dispositivo real NÃO VERIFICADO se apenas simulador.
-6. Acessível sem áudio; textos legíveis, contraste, foco e `prefers-reduced-motion` funcionando; botões touch usáveis.
-7. Testar `tests/browser.html` e build estático `python3 tools/build.py dist`, checando exclusão de `References/` e `SPRITS/`. Relatar status PASSOU/FALHOU/NÃO VERIFICADO com evidências.
+1. Logo visível **CABARÉ**, sem artigo. A abertura não contém os textos anteriores de site ou slide.
+2. **Um background contínuo de tela inteira** mostra todos os 13 adultos reunidos em mesa de bar, sem duplicações ou substituições de identidade e sem quadro central separado; luz/opacidade preservam leitura de personagens e menu.
+3. **Somente NOVO JOGO e CONTINUAR** como ações. Novo Jogo respeita confirmação de reset de save existente; Continuar retoma save válido e tem comportamento coerente quando não há save. Nenhum botão decorativo/inativo.
+4. Animações mínimas, fluidas, de baixo custo e respeitando movimento reduzido. Nada de carrossel, slide, zoom cinematográfico ou spoilers de minijogos.
+5. QA visual REAL com comparação antes/depois em TV 1920×1080, desktop 1366×768, tablet, celular paisagem 844×390 e retrato 390×844; verificar escala uniforme, ausência de recortes de rostos, áreas seguras, toque, legibilidade e ausência de scroll acidental. Dispositivos não testados: **NÃO VERIFICADO**.
+6. Testes de teclado, touch, clique, fluxo de seleção, salvamento, continuar, confirmação de nova partida e volta à abertura. Nenhuma alteração de identidade dos 13 nem quebra de progresso.
+7. Conferir `tests/browser.html`, build `python3 tools/build.py dist`, arquivos públicos carregados e exclusão de `References/` e `SPRITS/` do pacote. Registrar PASSOU/FALHOU/NÃO VERIFICADO e imagens inspecionadas.
 
 ## Entrega esperada quando implementada
 - Diagnóstico e screenshot antes/depois, inventário de assets reutilizados, arquivos alterados, evidências de testes e problemas pendentes.
