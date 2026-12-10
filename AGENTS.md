@@ -5,6 +5,10 @@ Estas instruções valem para todo o repositório. **Nome oficial da marca e tí
 ## Abertura arcade (planejamento)
 - Consulte `doc/task/ux-02-tela-inicial.md` antes de modificar a entrada: **título CABARÉ sobre imagem única em background de tela inteira, com os 13 adultos sentados à mesa de um bar**, arte retro-arcade suavizada/escurecida e microanimações discretas. **Exatamente dois botões: NOVO JOGO e CONTINUAR** (conforme save). **Proibidos quadro central separado, menu de Opções, subtítulos obrigatórios e aparência de slide/site.** Validar TV, desktop e celular. O documento é planejamento, não autoriza implementação ou deploy sem pedido.
 
+## Seleção e gameplay arcade (planejamento)
+- Consultar `doc/task/ux-03-selecao-personagens.md`: um avatar de corpo inteiro por vez, sem fundo/cartão próprio, integrado ao ambiente e com idle leve usando frames aprovados; nome e breve perfil em uma única caixa, sem scroll no celular.
+- Consultar `doc/task/ux-04-gameplay-hud-modal.md`: cenário ocupa o palco, HUD discreta **dentro do jogo** com **quadradinho do retrato oficial do avatar**. Não mostrar contador “Trecho 01/13” ao jogador; manter setas anterior/próximo apenas por ora para testes, com remoção futura planejada. Confirmar Nova partida com modal acessível dentro do jogo, não `window.confirm()`. Documentos não autorizam implementação/deploy sem solicitação.
+
 ## Evolução do jogo
 
 - Implemente mudanças incrementais em HTML, CSS e JavaScript com módulos ES. Preserve componentes estáveis, controles, sprites e interações existentes.
