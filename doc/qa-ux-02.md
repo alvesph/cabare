@@ -1,5 +1,7 @@
 # CABARÉ — Abertura arcade e QA
 
+> **STATUS HISTÓRICO — REPROVADO VISUALMENTE PELO USUÁRIO EM 10/12/2026.** Testes funcionais documentados abaixo não significam que a arte foi aprovada. A composição com sprites de pé mascarados para parecerem sentados, mesas grandes e cômodo desproporcional está sendo substituída pela task `doc/task/ux-05-intro-boteco-compacto.md`. Novas evidências de qualidade devem ir para `doc/qa-ux-05.md`; preservar este arquivo como histórico das implementações e limitações detectadas.
+
 ## Revisão de profundidade dos personagens
 
 Alterados somente os fundos `assets/cenarios-e-atlas/turma-no-boteco.webp` e `assets/cenarios-e-atlas/turma-no-boteco-retrato.webp` e este registro. A recomposição partiu das mesmas imagens-base do bar. As máscaras seguem o tampo, os copos e a parte dianteira dos braços e assentos das cadeiras. A altura de cada quadro foi recalibrada para mostrar mais do tronco e do antebraço onde o mobiliário permite. Nas primeiras cadeiras, a composição usa também os pixels do quadril que existem na célula original.
