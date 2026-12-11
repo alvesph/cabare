@@ -1,6 +1,6 @@
 # Prompt UX-02 — Tela de abertura / attract screen do CABARÉ
 
-> **Status: PLANEJADO, NÃO IMPLEMENTADO.** Nome oficial aprovado: **CABARÉ**, sem artigo "O". Esta tarefa documenta o redesign da abertura, não autoriza automaticamente alterar o jogo ou publicar no Firebase.
+> **ATENÇÃO — DIREÇÃO VISUAL SUPERADA EM 10/12/2026:** a intro já foi implementada, mas sua COMPOSIÇÃO FOI REPROVADA por proporção incorreta. A tarefa **`doc/task/ux-05-intro-boteco-compacto.md` prevalece sobre qualquer indicação abaixo de personagens sentados, U de cadeiras ou mesa grande**. Nova composição: **13 adultos DE PÉ, juntos, cenário de boteco compacto que preenche 100% da tela em paisagem e retrato, mesa(s) plástica(s) proporcional(is)**. NÃO basta reduzir móveis. Preservar nesta UX-02 apenas regras compatíveis (logo rosa, menu overlay, saves, modal, animação discreta, QA). Status correto: **IMPLEMENTADA TECNICAMENTE, REPROVADA VISUALMENTE — AGUARDANDO UX-05**. Consulte `doc/qa-ux-02.md` para histórico e limitações da Juju frontal.
 
 ## Objetivo e motivação
 A tela inicial atual tem aparência de **slide / landing page**, em vez de abertura de videogame. Transformá-la numa tela de atração ("attract screen") de fliperama 2D pixel art: visualmente marcante e divertida, **limpa, focada e sem excesso de painéis ou textos**. O jogo é um presente-surpresa para a turma; revelar a atmosfera sem entregar as histórias de todos os personagens.
