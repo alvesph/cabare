@@ -4,12 +4,26 @@ import { createSceneCache } from '../game/scene-cache.mjs';
 import { ORB_STAGES, orbStage } from '../game/orb.mjs';
 import { characters, mapStops } from '../game/world.mjs';
 import { createBodyAnimator, jujuWave } from '../game/body-animation.mjs';
+import { answerPuppy, chooseHandle, jujuResult, puppies, puppyOptions } from '../game/juju-challenges.mjs';
+import { fitWorld, stopBeforeObstacle, toWorld, walkwayX } from '../game/viewport.mjs';
 
 function check(condition, message) {
   if (!condition) throw new Error(message);
 }
 
 export function runTests(episode) {
+  const camera = fitWorld(840, 300);
+  check(camera.scale === .5 && camera.left === 100 && camera.top === 0, 'Escala única e barras laterais');
+  const mockWorld = { getBoundingClientRect: () => ({ left: 100, top: 24, width: 640, height: 300 }) };
+  const walkway = { left: 0, right: 1280, top: 456, bottom: 537 };
+  check(walkwayX(toWorld(mockWorld, 420, 274), walkway) === 50, 'Conversão de toque com escala e deslocamento');
+  check(walkwayX(toWorld(mockWorld, 90, 274), walkway) === null, 'Barra fora da área interativa');
+  check(walkwayX(toWorld(mockWorld, 420, 120), walkway) === null, 'Clique acima da calçada descartado');
+  const solid = [{ left: 220, right: 250, top: 490, bottom: 505 }];
+  check(stopBeforeObstacle(100, 320, 497, 10, solid) === 210, 'Destino interrompido antes da base sólida');
+  check(stopBeforeObstacle(320, 100, 497, 10, solid) === 260, 'Barreira funciona nos dois sentidos');
+  check(stopBeforeObstacle(100, 320, 530, 10, solid) === 320, 'Faixas de profundidade independentes');
+
   let visual;
   let reduce = false;
   let finished = 0;
@@ -57,6 +71,36 @@ export function runTests(episode) {
   check(blocked.read().player === 'ph', 'Fallback em memória');
   save.clear();
   check(open().read() === null, 'Nova partida');
+
+  const handleRoutes = [
+    ['galinha'], ['ferramentas', 'galinha'], ['santa', 'galinha'],
+    ['ferramentas', 'santa', 'galinha'], ['santa', 'ferramentas', 'galinha']
+  ];
+  for (const route of handleRoutes) {
+    for (let right = 0; right <= puppies.length; right++) {
+      const game = open();
+      game.begin('juju');
+      for (let round = 0; round < puppies.length; round++) {
+        const choices = puppyOptions(round);
+        check(new Set(choices.map(([id]) => id)).size === 3, 'Três opções por filhote');
+        const [id] = choices.find(([choice]) => (choice === puppies[round][0]) === (round < right));
+        check(!answerPuppy(game, round + 1, id), 'Não permite adiantar uma rodada');
+        check(answerPuppy(game, round, id)?.correct === (round < right), 'Primeira resposta define os pontos da rodada');
+        check(!answerPuppy(game, round, id), 'Não pontua ao repetir a resposta');
+      }
+      check(!jujuResult(game.read().choices).pin, 'Só os filhotes não liberam o pin');
+      check(!chooseHandle(game, 'invalida'), 'Objeto desconhecido é ignorado');
+      for (const id of route) {
+        const response = chooseHandle(game, id);
+        check(response === (id === 'galinha' ? 'found' : id), 'Só a galinha entrega a alça');
+        check(!chooseHandle(game, id), 'Um objeto não desconta pontos duas vezes');
+      }
+      const total = right + 4 - route.length;
+      const restored = jujuResult(open().read().choices);
+      check(restored.total === total, 'Total preservado no save da Juju');
+      check(restored.pin === (total >= 7 ? 'ouro' : total >= 4 ? 'prata' : 'bronze'), 'Faixas do pin da Juju');
+    }
+  }
 
   const variants = [
     ['ju', 'cafune', 'Pronto', 1],

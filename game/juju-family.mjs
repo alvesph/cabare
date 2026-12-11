@@ -1,3 +1,8 @@
+import { jujuResult } from './juju-challenges.mjs';
+import { createJujuDialogue, jujuChoiceImages } from './juju-dialogue.mjs';
+import { createJujuAtelier } from './juju-atelier.mjs';
+import { worldBounds } from './viewport.mjs';
+
 const folder = 'assets/npcs/juju-family/';
 const sideWalk = [1, 2, 3, 4].map(frame => `pai-juju-passo-${frame}`);
 const fatherSteps = {
@@ -15,16 +20,17 @@ const ghostPoses = {
   drifting: 'ghost/fantasma-lencol-ondulando'
 };
 const restingDogs = [
-  ['01', 'deitado', 'sentado', 7, -.27, .78],
-  ['02', 'sentado', 'em-pe', 12.4, -.34, .79],
-  ['03', 'deitado', 'sentado', 16, -.29, .79],
-  ['04', 'deitado', 'sentado', 8.8, -.56, .82],
-  ['05', 'sentado', 'em-pe', 14.6, -.61, .77],
-  ['06', 'deitado', 'sentado', 17.5, -.55, .68]
+  ['01', 'deitado', 0, -.21, .63],
+  ['02', 'sentado', 1, -.21, .64],
+  ['03', 'deitado', 2, -.21, .58],
+  ['04', 'deitado', .25, -.41, .62],
+  ['05', 'sentado', 1.25, -.41, .59],
+  ['06', 'deitado', 2.25, -.41, .55]
 ];
 const mainTimeline = [
   ['IDLE', 9200],
-  ['FRIDGE_SHAKE', 1700, 'A geladeira vibrou e os cachorros ergueram as cabeças.'],
+  ['FRIDGE_SHAKE', 1700, 'A geladeira vibrou.'],
+  ['HANDLE_SEARCH_DIALOG', Infinity, 'O pai perdeu a alça. Fale com ele para procurar.'],
   ['FATHER_APPROACH', 3200, 'O pai da Juju para de dançar e vai olhar a geladeira.'],
   ['FRIDGE_OPEN', 1950],
   ['GHOST_EMERGE', 3900, 'A fantasma de lençol sai da geladeira.'],
@@ -51,8 +57,8 @@ const janjaLines = [
 const scriptedStates = ['JUJU_APPROACH', 'FAMILY_HUG', 'JUJU_RETURNS'];
 
 const danceLift = -.55;
-const rearLane = .16;
-const ghostHoverLift = 1.24;
+const rearLane = -.035;
+const maxGhostHoverLift = 1.24;
 const curve = t => t * t * (3 - 2 * t);
 const between = (from, to, progress) => from + (to - from) * progress;
 const part = (progress, start, end) => Math.max(0, Math.min(1, (progress - start) / (end - start)));
@@ -65,7 +71,7 @@ function locate(element, x, lift, offset = 0) {
 function moveFather(element, [fromX, fromOffset, fromLift], [toX, toOffset, toLift], progress) {
   const lift = between(fromLift, toLift, progress);
   locate(element, between(fromX, toX, progress), lift, between(fromOffset, toOffset, progress));
-  element.toggleAttribute('data-family-rear', lift >= .06);
+  element.toggleAttribute('data-family-rear', lift >= rearLane - .001);
 }
 
 function measureFatherPath(points, sceneWidth, familyWidth) {
@@ -85,16 +91,28 @@ function measureFatherPath(points, sceneWidth, familyWidth) {
   return { legs, distance };
 }
 
-export function createJujuFamily({ isJuju, player }) {
-  const timeline = [...mainTimeline, ...(isJuju ? familyHugTimeline : []), ['COMPLETED', Infinity]];
+export function createJujuFamily({ avatar, player, progress, onChange, onTalk, onWheel, onSkip, allowSkip }) {
+  const isJuju = avatar === 'juju';
+  const timeline = [...mainTimeline, ...(isJuju ? familyHugTimeline : []), ['RESUME_DANCING', Infinity]];
   const waitForJuju = timeline.findIndex(([state]) => state === 'WAIT_FOR_JUJU');
   const completed = timeline.length - 1;
   const stage = document.createElement('div');
   stage.className = 'juju-family';
   stage.innerHTML = `
+    <section class="juju-hud" aria-labelledby="juju-hud-title">
+      <h3 class="sr-only" id="juju-hud-title">Coração de argila</h3>
+      <div class="juju-hud-actions">
+        <button type="button" class="map-nav juju-talk-janja" aria-haspopup="dialog">Janja · nomes</button>
+        <button type="button" class="map-nav juju-talk-father" aria-haspopup="dialog" disabled>Pai · alça</button>
+        <button type="button" class="map-nav juju-make-pot" hidden>Modelar juntos</button>
+        <button type="button" class="map-nav juju-skip" hidden>Pular trecho (QA)</button>
+      </div>
+      <p class="juju-challenge-status" role="status"></p>
+    </section>
     <div class="juju-fridge" aria-hidden="true">
       <img class="juju-fridge-door" src="${folder}props/geladeira-porta.webp" alt="">
       <img class="juju-fridge-side" src="${folder}props/geladeira-perfil.webp" alt="">
+      <i class="juju-fridge-handle" hidden></i>
     </div>
     <img class="juju-father" alt=""><img class="juju-mother" alt="">
     <img class="juju-embrace" alt="" hidden>
@@ -129,31 +147,106 @@ export function createJujuFamily({ isJuju, player }) {
   const status = stage.lastElementChild;
   const remark = stage.querySelector('.juju-janja-remark');
   const voice = stage.querySelector('.juju-janja-voice');
+  const hud = stage.querySelector('.juju-hud');
+  const janjaButton = stage.querySelector('.juju-talk-janja');
+  const fatherButton = stage.querySelector('.juju-talk-father');
+  const wheelButton = stage.querySelector('.juju-make-pot');
+  const skipButton = stage.querySelector('.juju-skip');
+  const scoreStatus = stage.querySelector('.juju-challenge-status');
+  const handle = stage.querySelector('.juju-fridge-handle');
   const images = new Map();
+  const atelier = createJujuAtelier(stage, avatar);
+  const startedGhost = 'juju-fantasma-vista';
+  const romance = 'juju-roda-vicente';
+  let wheelElapsed = 0;
+  let pendingWheel = false;
+  let originalJanja;
 
   let scene, facade, janja;
-  let danceX, fridgeX, ghostDoorX, ghostHoverX;
+  let danceX, fridgeX, ghostDoorX, ghostHoverX, ghostHoverLift;
   let startingPoint, handlePoint, recoilPoint, approachPath, returnPath;
   let flightTarget = 50;
   let closeupDismissed = false;
   let eventPath;
 
+  const result = () => jujuResult(progress.read()?.choices);
+  const hasEvent = id => progress.read()?.events.includes(id);
+
+  function refresh() {
+    const { dogsDone, dogScore, handleDone, handleScore, pin, total } = result();
+    janjaButton.textContent = dogsDone ? 'Janja · ✓' : 'Janja · nomes';
+    fatherButton.textContent = handleDone ? 'Pai · ✓' : 'Pai · alça';
+    fatherButton.disabled = step < shakeEnd && !handleDone;
+    scoreStatus.dataset.pin = pin ?? '';
+    scoreStatus.textContent = pin ? `Pin de ${pin} · ${total}/9`
+      : `Nomes: ${dogScore}/6${dogsDone ? ' ✓' : ''} · Alça: ${handleScore}/3${handleDone ? ' ✓' : ''}`;
+    wheelButton.hidden = avatar !== 'vicente' || pendingWheel || wheelElapsed > 0 || progress.read()?.eggs.includes(romance);
+    wheelButton.disabled = !['IDLE', 'HANDLE_SEARCH_DIALOG', 'RESUME_DANCING'].includes(timeline[step][0]);
+    skipButton.hidden = !allowSkip;
+  }
+  const dialogue = createJujuDialogue({
+    progress,
+    onChange() { refresh(); onChange(); },
+    onVisibility(kind, open) {
+      if (kind === 'janja') {
+        const sprite = janja.querySelector('.window-dog-sprite');
+        sprite.style.backgroundImage = open ? `url("${jujuChoiceImages.at(-1)}")` : originalJanja;
+        janja.toggleAttribute('data-dressed', open);
+      }
+      if (open) {
+        showRemark();
+        suspend();
+      }
+    }
+  });
+
+  function talk(kind, button) {
+    if (dialogue.opened || pendingWheel || wheelElapsed || button.disabled) return;
+    onTalk();
+    interrupt();
+    dialogue.open(kind, button);
+  }
+  janjaButton.addEventListener('click', () => talk('janja', janjaButton));
+  fatherButton.addEventListener('click', () => talk('pai', fatherButton));
+  skipButton.addEventListener('click', onSkip);
+  wheelButton.addEventListener('click', () => {
+    if (pendingWheel || wheelElapsed || wheelButton.disabled) return;
+    pendingWheel = true;
+    const begin = () => {
+      if (!pendingWheel || !stage.isConnected) return;
+      pendingWheel = false;
+      player.hold();
+      player.hide();
+      wheelElapsed = 1;
+      progress.discover(romance);
+      atelier.setPot('romance');
+      status.textContent = 'Juju e Vicente modelam juntos. O pote entorta e o barro respinga!';
+      refresh();
+    };
+    if (!onWheel(atelier.wheelX(), begin)) pendingWheel = false;
+    refresh();
+  });
+
   function alignProps() {
-    const area = stage.getBoundingClientRect();
+    const area = worldBounds(scene);
     if (!area.width || !area.height) return;
-    const house = facade.getBoundingClientRect();
+    const house = worldBounds(scene, facade);
     const fridgeWidth = fridge.offsetWidth;
     const familyWidth = fridgeWidth / .89;
-    const dog = janja.getBoundingClientRect();
-    const compact = area.width < 630;
-    danceX = compact ? 22 : 31;
+    const dog = worldBounds(scene, janja);
+    danceX = 32;
     const sideWall = house.left + house.width * .028;
     fridgeX = (sideWall - area.left - fridgeWidth * .38) * 100 / area.width;
     ghostDoorX = fridgeX - fridgeWidth * .63 * 100 / area.width;
-    ghostHoverX = fridgeX - fridgeWidth * .52 * 100 / area.width;
+    // Leave headroom for the apparition and its speech bubble in short stages.
+    const ground = house.bottom - area.top;
+    const ghostWidth = Math.min(familyWidth * 1.4, Math.max(familyWidth * .9, (ground - familyWidth * .44 - 28) * 64 / 84));
+    ghost.style.width = `${ghostWidth}px`;
+    ghostHoverLift = Math.min(maxGhostHoverLift, (ground - ghostWidth * 84 / 64 - 28) / familyWidth);
+    ghostHoverX = fridgeX - fridgeWidth * (ghostHoverLift < .8 ? .20 : .52) * 100 / area.width;
     startingPoint = [danceX, -.29, danceLift];
-    handlePoint = [fridgeX, compact ? -.70 : -.87, -.06];
-    recoilPoint = [fridgeX, compact ? -.96 : -1.28, -.19];
+    handlePoint = [fridgeX, -.87, -.095];
+    recoilPoint = [fridgeX, -1.28, -.19];
     const danceBack = [danceX, startingPoint[1], rearLane];
     const returnLeft = [danceX, -.98, rearLane];
     const returnFront = [danceX, -.98, danceLift];
@@ -164,9 +257,10 @@ export function createJujuFamily({ isJuju, player }) {
     approachPath = measureFatherPath(approach, area.width, familyWidth);
     returnPath = measureFatherPath(returning, area.width, familyWidth);
     const state = timeline[step][0];
-    if (['IDLE', 'FRIDGE_SHAKE'].includes(state)) {
+    if (['IDLE', 'FRIDGE_SHAKE', 'HANDLE_SEARCH_DIALOG'].includes(state)) {
       moveFather(father, startingPoint, startingPoint, 0);
     }
+    if (['FRIDGE_OPEN', 'GHOST_EMERGE', 'GHOST_QUESTION'].includes(state)) moveFather(father, handlePoint, handlePoint, 0);
     locate(mother, danceX, danceLift, .32);
     locate(dancers, danceX, danceLift);
     locate(familyHug, danceX, danceLift);
@@ -175,6 +269,12 @@ export function createJujuFamily({ isJuju, player }) {
     locate(song, danceX, danceLift + 1.35, startingPoint[1]);
     song.style.left = `max(84px, ${song.style.left})`;
     locate(fridge, fridgeX, 0);
+    const familyPercent = familyWidth * 100 / area.width;
+    const besideHouse = (house.right - area.left) * 100 / area.width + familyPercent * (isJuju ? .50 : 1.12);
+    const dogAnchor = besideHouse + familyPercent * 1.16 < 100
+      ? besideHouse : Math.max(15.5, danceX - familyPercent * 2.65);
+    for (const { image, column, lift } of dogs) locate(image, dogAnchor, lift, column * .40);
+    atelier.align(area, house, familyWidth);
     locate(reaction, fridgeX, 1.15, recoilPoint[1]);
     remark.style.left = `${(dog.left + dog.width / 2 - area.left) * 100 / area.width}%`;
     remark.style.top = `${(dog.top - area.top + dog.height * .14) * 100 / area.height}%`;
@@ -203,30 +303,32 @@ export function createJujuFamily({ isJuju, player }) {
     loading.push(preload('juju-abraco-pais-em-pe'));
     pose(familyHug, 'juju-abraco-pais-em-pe');
   }
-  const dogs = restingDogs.map(([id, rest, alert, x, lift, size]) => {
+  const dogs = restingDogs.map(([id, rest, column, lift, size]) => {
     const image = new Image();
     image.alt = '';
     image.className = 'juju-family-dog';
     image.style.setProperty('--dog-size', size);
-    locate(image, x, lift);
     stage.append(image);
-    const quiet = `dogs/cao-familia-${id}-${rest}`;
-    const attentive = `dogs/cao-familia-${id}-${alert}`;
-    loading.push(preload(quiet), preload(attentive));
-    return { image, quiet, attentive };
+    const name = `dogs/cao-familia-${id}-${rest}`;
+    loading.push(preload(name));
+    pose(image, name);
+    return { image, column, lift };
   });
   for (const image of fridge.querySelectorAll('img')) loading.push(image.decode());
   loading.push(closeup.decode());
   const heart = new Image();
   heart.src = 'assets/interface/coracao.png';
   loading.push(heart.decode());
+  for (const source of jujuChoiceImages) {
+    const image = new Image();
+    image.src = source;
+    loading.push(image.decode());
+  }
+  loading.push(atelier.ready);
   pose(embrace, 'pais-juju-abraco');
 
-  function reactDogs(alert) {
-    for (const { image, quiet, attentive } of dogs) pose(image, alert ? attentive : quiet);
-  }
-
   let step = 0;
+  const shakeEnd = timeline.findIndex(([state]) => state === 'HANDLE_SEARCH_DIALOG');
   let elapsed = 0;
   let heartAge = 0;
   let janjaTimer = 0;
@@ -246,7 +348,7 @@ export function createJujuFamily({ isJuju, player }) {
     const x = player.x();
     playerIdleFor = x === lastPlayerX ? playerIdleFor + delta : 0;
     lastPlayerX = x;
-    if (state !== 'IDLE' && state !== 'COMPLETED') {
+    if (!['IDLE', 'HANDLE_SEARCH_DIALOG', 'RESUME_DANCING'].includes(state)) {
       if (!remark.hidden) showRemark();
       return;
     }
@@ -305,6 +407,7 @@ export function createJujuFamily({ isJuju, player }) {
         status.textContent = '';
         delete stage.dataset.fatherFacing;
         fridge.dataset.door = 'closed';
+        handle.hidden = true;
         fridge.style.setProperty('--door-open', 0);
         fridge.style.setProperty('--fridge-shake', '0px');
         father.hidden = mother.hidden = embrace.hidden = familyHug.hidden = ghost.hidden = speech.hidden = reaction.hidden = hearts.hidden = true;
@@ -312,7 +415,6 @@ export function createJujuFamily({ isJuju, player }) {
         pose(dancers, danceFrames[0]);
         showSong();
         moveFather(father, startingPoint, startingPoint, 0);
-        reactDogs(false);
         heartAge = 0;
         break;
       case 'FRIDGE_SHAKE':
@@ -323,26 +425,33 @@ export function createJujuFamily({ isJuju, player }) {
         stage.dataset.fatherFacing = 'right';
         pose(father, 'pai-juju-neutro');
         pose(mother, 'mae-juju-neutra-olhos-verdes');
-        reactDogs(true);
+        break;
+      case 'HANDLE_SEARCH_DIALOG':
+        fridge.dataset.door = 'closed';
+        fridge.style.setProperty('--fridge-shake', '0px');
         break;
       case 'FATHER_APPROACH':
         fridge.dataset.door = 'closed';
         fridge.style.setProperty('--fridge-shake', '0px');
         break;
       case 'FRIDGE_OPEN':
+        handle.hidden = false;
         fridge.dataset.door = 'opening';
         stage.dataset.fatherFacing = 'right';
         pose(father, 'pai-juju-abrindo');
         moveFather(father, handlePoint, handlePoint, 0);
         break;
       case 'GHOST_EMERGE':
+        progress.complete(startedGhost);
         fridge.dataset.door = 'open';
         fridge.style.setProperty('--door-open', 1);
         ghost.hidden = false;
+        delete ghost.dataset.emerged;
         speech.hidden = true;
         pose(ghostSprite, ghostPoses.leaning);
         break;
       case 'GHOST_QUESTION':
+        ghost.dataset.emerged = '';
         pose(father, 'pai-juju-neutro');
         pose(ghostSprite, ghostPoses.floating);
         speech.textContent = 'Lembra de mim?';
@@ -394,18 +503,26 @@ export function createJujuFamily({ isJuju, player }) {
         dancers.hidden = false;
         player.show();
         break;
-      case 'COMPLETED':
+      case 'RESUME_DANCING':
         restorePlayer();
-        hearts.hidden = true;
+        dancers.hidden = false;
+        father.hidden = mother.hidden = embrace.hidden = hearts.hidden = true;
+        handle.hidden = false;
+        pose(dancers, danceFrames[0]);
+        fridge.dataset.door = 'open';
+        fridge.style.setProperty('--door-open', 1);
+        fridge.style.setProperty('--fridge-shake', '0px');
         janjaTimer = 4600;
         janjaShownFor = 0;
-        reactDogs(false);
+        atelier.setPot('work');
         break;
     }
+    refresh();
   }
 
   function endGhostFlight() {
     ghost.hidden = hearts.hidden = true;
+    delete ghost.dataset.emerged;
     ghost.classList.remove('flying');
     if (ghost.parentElement !== stage) stage.append(ghost);
     closeup.hidden = true;
@@ -415,6 +532,31 @@ export function createJujuFamily({ isJuju, player }) {
   function dismissCloseup() {
     closeupDismissed = true;
     closeup.hidden = true;
+  }
+
+  function suspend() {
+    if (closeup.isConnected) dismissCloseup();
+  }
+
+  function stopWheel() {
+    pendingWheel = false;
+    if (!wheelElapsed) return;
+    wheelElapsed = 0;
+    player.release();
+    atelier.setPot('work');
+  }
+
+  function interrupt() {
+    if (!stage.isConnected) return;
+    stopWheel();
+    refresh();
+    suspend();
+    const state = timeline[step][0];
+    if (!scriptedStates.includes(state)) return;
+    restorePlayer();
+    step = state === 'JUJU_APPROACH' ? waitForJuju : completed;
+    elapsed = 0;
+    enterState();
   }
 
   function restorePlayer() {
@@ -446,9 +588,12 @@ export function createJujuFamily({ isJuju, player }) {
     const bob = reduced ? 0 : Math.sin(elapsed / 220) * .04;
     switch (state) {
       case 'IDLE':
-        pose(dancers, danceFrames[reduced ? 0 : danceSteps[Math.floor(elapsed / 265) % danceSteps.length]]);
-        showSong(elapsed >= 650 && elapsed < 3880 ? refrain[0] : elapsed >= 4400 && elapsed < 8800 ? refrain[1] : '');
+      case 'RESUME_DANCING': {
+        const beat = elapsed % 9200;
+        pose(dancers, danceFrames[reduced ? 0 : danceSteps[Math.floor(beat / 265) % danceSteps.length]]);
+        showSong(beat >= 650 && beat < 3880 ? refrain[0] : beat >= 4400 && beat < 8800 ? refrain[1] : '');
         break;
+      }
       case 'FRIDGE_SHAKE':
         fridge.style.setProperty('--fridge-shake', `${reduced ? 0 : Math.sin(elapsed / 40) * Math.sin(progress * Math.PI * 2) ** 2 * 3.2}px`);
         break;
@@ -466,7 +611,13 @@ export function createJujuFamily({ isJuju, player }) {
         floatGhost(between(ghostDoorX, ghostHoverX, glide), lift, {
           clip: between(between(88, 42, peek), 0, glide), opacity: peek, scale
         });
+        if (glide >= .84) ghost.dataset.emerged = '';
         pose(ghostSprite, progress >= .72 ? ghostPoses.floating : ghostPoses.leaning);
+        if (progress >= .66 && speech.hidden) {
+          speech.textContent = 'BUUU!';
+          speech.hidden = false;
+          status.textContent = 'A fantasma grita: BUUU!';
+        }
         if (progress >= .43) pose(father, 'pai-juju-neutro');
         break;
       }
@@ -515,47 +666,56 @@ export function createJujuFamily({ isJuju, player }) {
 
   return {
     ready: Promise.allSettled(loading),
+    get opened() { return dialogue.opened; },
+    talkToJanja() { talk('janja', janjaButton); },
     enter(mapScene) {
       scene = mapScene;
       facade = scene.querySelector('.world-art');
       janja = facade.querySelector('[data-dog="janja"]');
-      step = elapsed = 0;
+      originalJanja = janja.querySelector('.window-dog-sprite').style.backgroundImage;
+      step = hasEvent(startedGhost) ? completed : 0;
+      elapsed = 0;
       janjaTimer = 4200;
       janjaShownFor = playerIdleFor = 0;
       lastPlayerX = player.x();
       showRemark();
+      scene.parentElement.querySelector('#map-scene-actions').append(hud);
       scene.append(stage);
+      atelier.enter();
       alignProps();
       observer.observe(scene);
       observer.observe(facade);
       enterState();
     },
     leave() {
+      dialogue.close(false);
       observer.disconnect();
+      stopWheel();
       restorePlayer();
       endGhostFlight();
+      atelier.leave();
       stage.remove();
+      hud.remove();
     },
-    suspend() { if (closeup.isConnected) dismissCloseup(); },
-    interrupt() {
-      if (!stage.isConnected) return;
-      if (closeup.isConnected) dismissCloseup();
-      const state = timeline[step][0];
-      if (!scriptedStates.includes(state)) return;
-      restorePlayer();
-      step = state === 'JUJU_APPROACH' ? waitForJuju : completed;
-      elapsed = 0;
-      enterState();
-    },
+    suspend,
+    interrupt,
     update(delta, reduced) {
-      if (!stage.isConnected || delta <= 0) return;
+      if (!stage.isConnected || dialogue.opened || delta <= 0) return;
+      if (wheelElapsed) {
+        wheelElapsed += delta;
+        if (wheelElapsed >= 4000) { stopWheel(); refresh(); }
+        return;
+      }
       const current = timeline[step][0];
       updateJanja(current, delta);
-      if (current === 'COMPLETED') return;
+      atelier.update(current, elapsed, delta, reduced);
       elapsed += delta;
       const waiting = current === 'WAIT_FOR_JUJU';
-      if (waiting ? elapsed >= 400 && (player.idle() || (elapsed >= 1650 && player.available())) : elapsed >= timeline[step][1]) {
-        elapsed = waiting ? 0 : elapsed - timeline[step][1];
+      const looking = current === 'HANDLE_SEARCH_DIALOG';
+      const advance = waiting ? elapsed >= 400 && (player.idle() || (elapsed >= 1650 && player.available()))
+        : looking ? result().handleDone && !pendingWheel : elapsed >= timeline[step][1];
+      if (advance) {
+        elapsed = waiting || looking ? 0 : elapsed - timeline[step][1];
         if (current === 'GHOST_FLIES_TO_CAMERA') endGhostFlight();
         if (current === 'JUJU_RETURNS') restorePlayer();
         step++;

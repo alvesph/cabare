@@ -27,6 +27,9 @@ assets/cenarios-e-atlas/craftpix/nuvens.png
 assets/cenarios-e-atlas/craftpix/reflexos.png
 assets/cenarios-e-atlas/orla-beira-mar-dia.webp
 assets/cenarios-e-atlas/orla-beira-mar.webp
+assets/cenarios-e-atlas/palco.webp
+assets/cenarios-e-atlas/turma-no-boteco-retrato.webp
+assets/cenarios-e-atlas/turma-no-boteco.webp
 assets/fachadas/airton.webp
 assets/fachadas/alan.webp
 assets/fachadas/gabriel.webp
@@ -89,6 +92,7 @@ assets/npcs/juju-family/dogs/cao-familia-05-em-pe.webp
 assets/npcs/juju-family/dogs/cao-familia-05-sentado.webp
 assets/npcs/juju-family/dogs/cao-familia-06-deitado.webp
 assets/npcs/juju-family/dogs/cao-familia-06-sentado.webp
+assets/npcs/juju-family/dogs/janja-roupinha.webp
 assets/npcs/juju-family/dogs/janja-sentada-banco.webp
 assets/npcs/juju-family/ghost/fantasma-lencol-inclinado.webp
 assets/npcs/juju-family/ghost/fantasma-lencol-neutro.webp
@@ -114,8 +118,17 @@ assets/npcs/juju-family/pais-juju-danca-1.webp
 assets/npcs/juju-family/pais-juju-danca-2.webp
 assets/npcs/juju-family/pais-juju-danca-3.webp
 assets/npcs/juju-family/pais-juju-danca-4.webp
+assets/npcs/juju-family/props/aparecida.webp
+assets/npcs/juju-family/props/caixa.webp
+assets/npcs/juju-family/props/galinha-alca.webp
+assets/npcs/juju-family/props/galinha.webp
 assets/npcs/juju-family/props/geladeira-perfil.webp
 assets/npcs/juju-family/props/geladeira-porta.webp
+assets/npcs/juju-family/props/oleiro-1.webp
+assets/npcs/juju-family/props/oleiro-2.webp
+assets/npcs/juju-family/props/oleiro-ombros.webp
+assets/npcs/juju-family/props/oleiro-susto.webp
+assets/npcs/juju-family/props/oleiro-vicente.webp
 assets/npcs/pedestre-1-andar.webp
 assets/npcs/pedestre-2-andar.webp
 assets/npcs/pedestre-3-andar.webp

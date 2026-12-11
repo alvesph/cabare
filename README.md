@@ -1,12 +1,12 @@
-# O CABARÉ
+# CABARÉ
 
 Prévia jogável da seleção de personagem e do mapa da turma.
 
 ## Executar e testar
 
-Execute `python3 -m http.server 8000` na raiz e acesse [O CABARÉ](http://localhost:8000/). O servidor HTTP é necessário para carregar os módulos ES e os episódios em JSON. Abra [os testes de lógica](http://localhost:8000/tests/browser.html) no mesmo servidor.
+Execute `python3 -m http.server 8000` na raiz e acesse [CABARÉ](http://localhost:8000/). O servidor HTTP é necessário para carregar os módulos ES e os episódios em JSON. Abra [os testes de lógica](http://localhost:8000/tests/browser.html) no mesmo servidor.
 
-Use toque ou teclado. Tab alcança os controles, as setas percorrem os retratos e Enter ou Espaço ativa o controle em foco. Escolha o personagem e selecione **Ir para o mapa**. Com foco na calçada, Enter visita a fachada. Todos os trechos estão abertos para teste.
+Use toque ou teclado. Tab alcança os controles, as setas percorrem os retratos e Enter ou Espaço ativa o controle em foco. Escolha o personagem e selecione **Ir para o mapa**. Com foco na calçada, Enter visita a fachada. Em **Coração de argila**, conclua os desafios da Janja e do pai para receber o pin e abrir o próximo trecho.
 
 O jogo guarda personagem, cena, visitas, escolhas, eventos e easter eggs no navegador. Use **Continuar partida** ao voltar. **Nova partida** pede confirmação para reiniciar. Para apagar apenas os dados do jogo durante um teste, use a opção na interface.
 

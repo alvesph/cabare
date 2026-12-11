@@ -2,37 +2,47 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#160b35">
-  <title>O CABARÉ</title>
-  <link rel="stylesheet" href="style.css?v=42">
-  <script type="module" src="script.js?v=42"></script>
+  <title>CABARÉ</title>
+  <link rel="stylesheet" href="style.css?v=49">
+  <script type="module" src="script.js?v=49"></script>
 </head>
 <body>
   <main class="cabinet">
     <div class="topline"><span>✦ FLIPERAMA DA TURMA ✦</span><span>01 PLAYER</span></div>
     <section id="intro" class="screen intro" aria-labelledby="title">
-      <div class="spark spark-one">✦</div><div class="spark spark-two">✳</div>
-      <p class="eyebrow">A TURMA ESTÁ REUNIDA</p>
-      <h1 id="title"><span>O CABARÉ</span></h1>
-      <p class="intro-copy">Um fliperama feito pra nossa turma.</p>
-      <button class="primary play" id="play" autofocus>Jogar <span aria-hidden="true">▶</span></button>
-      <button class="secondary" type="button" id="continue-game" hidden>Continuar partida</button><button type="button" class="map-nav" id="reset-from-intro" hidden>Nova partida</button>
-      <p class="hint">APERTE ENTER OU TOQUE PARA COMEÇAR</p>
-      <div class="intro-bottom" aria-hidden="true">★ &nbsp; BOAS HISTÓRIAS &nbsp; ★ &nbsp; BONS AMIGOS &nbsp; ★</div>
+      <h1 id="title">CABARÉ</h1>
+      <div class="intro-menu">
+        <button type="button" id="play" disabled>NOVO JOGO</button>
+        <template id="continue-game-template"><button type="button" id="continue-game">CONTINUAR</button></template>
+      </div>
     </section>
     <section id="selection" class="screen selection" aria-labelledby="selection-title" hidden>
-      <header class="selection-header"><div><p class="eyebrow">PLAYER 01 <span> / </span> SELEÇÃO</p><h2 id="selection-title">Escolha seu personagem</h2><p class="subtitle">Quem vai representar você no cabaré?</p></div><div class="credits">13 <small>PERSONAGENS</small></div></header>
       <div class="selection-layout">
-        <div class="roster-area"><div class="section-label"><span>★ A TURMA</span><span>ESCOLHA UM ROSTO</span></div><div id="roster" class="roster" aria-label="Personagens"></div><p class="controls"> <span>← ↑ ↓ →</span> navegue &nbsp; <span>ENTER</span> selecione</p></div>
-        <article class="profile" aria-labelledby="profile-name"><div class="profile-heading"><span>PLAYER 01</span><span>★ EM DESTAQUE</span></div><div class="portrait-stage"><div class="portrait-rays" aria-hidden="true"></div><img id="profile-image" alt=""><span class="portrait-number" id="profile-number"></span></div><div class="profile-body"><p class="profile-kicker">CONHEÇA O PERSONAGEM</p><h3 id="profile-name"></h3><p id="profile-description"></p><p class="birthday">✦ <span>ANIVERSÁRIO</span> <strong id="profile-birthday"></strong></p></div><button id="confirm" class="primary confirm">Confirmar personagem <span aria-hidden="true">▶</span></button></article>
+        <header class="selection-header">
+          <h2 id="selection-title" tabindex="-1">Escolha seu personagem</h2>
+          <p class="selection-orientation">Para jogar, gire o celular na horizontal.</p>
+        </header>
+        <div class="selection-stage">
+          <div class="selection-avatar" aria-hidden="true"></div>
+          <button type="button" class="selection-arrow" id="selection-prev" aria-label="Personagem anterior" aria-keyshortcuts="ArrowLeft">←</button>
+          <button type="button" class="selection-arrow" id="selection-next" aria-label="Próximo personagem" aria-keyshortcuts="ArrowRight">→</button>
+        </div>
+        <article class="selection-profile" aria-labelledby="profile-name">
+          <h3 id="profile-name"></h3>
+          <p id="profile-description"></p>
+          <p class="selection-birthday">Aniversário <strong id="profile-birthday"></strong></p>
+          <button type="button" id="confirm" class="primary selection-confirm">Confirmar personagem <span aria-hidden="true">▶</span></button>
+        </article>
+        <p id="selection-status" class="sr-only" role="status"></p>
       </div>
-      <aside class="guide"><p>Escolha seu retrato e confirme quando estiver pronto!</p></aside>
     </section>
     <section id="success" class="screen success" aria-labelledby="success-title" hidden><p class="eyebrow">PLAYER 01 · TUDO PRONTO</p><div class="success-star" aria-hidden="true">★</div><h2 id="success-title">Personagem confirmado!</h2><div class="success-card"><img id="success-image" alt=""><div><p>VOCÊ ESCOLHEU</p><strong id="success-name"></strong></div></div><p class="success-copy" role="status" id="success-message"></p><div class="success-actions"><button id="open-map" class="primary">Ir para o mapa ▶</button></div></section>
-    <section id="map" class="screen map-screen" aria-labelledby="map-title" hidden>
-      <header class="map-header"><div><p class="eyebrow">O PERCURSO DA TURMA</p><h2 id="map-title" tabindex="-1">A cidade do cabaré</h2><p class="map-intro">Clique no cenário ou use as setas para andar. No celular, toque no lado para onde quer ir.</p></div><div class="map-player"><img id="map-player-image" alt=""><span>JOGANDO COMO <strong id="map-player-name"></strong></span></div></header>
-      <div class="map-layout"><div class="map-explore"><div class="map-label"><span id="map-chapter"></span><span class="map-settings"><button type="button" class="time-of-day" id="new-game">Nova partida</button><button type="button" class="time-of-day" id="dog-sound" aria-pressed="false" hidden>Latidos: sem som</button><button type="button" class="time-of-day" id="time-of-day" aria-label="Mudar horário do cenário: dia, entardecer ou noite">Dia</button></span></div><div class="map-scene" id="map-scene" data-atmosphere="day"><div class="coast-day" aria-hidden="true"></div><div class="coast-celestial" aria-hidden="true"><span class="coast-sun"></span><span class="coast-moon"></span></div><div class="coast-clouds" aria-hidden="true"></div><div class="coast-waves" aria-hidden="true"></div><div class="scene-horizon" aria-hidden="true"></div><div class="map-street" aria-hidden="true"></div><button type="button" class="map-walkway" id="map-walkway" aria-label="Calçada. Use as setas para andar, Enter para visitar a fachada."></button><div class="street-animals" aria-hidden="true"><span class="bird-route"><span class="animal city-bird"></span></span><span class="animal-route dog-route-one"><span class="animal dog-one"></span></span><span class="animal-route dog-route-two"><span class="animal dog-two"></span></span><span class="animal-route cat-route"><span class="animal cat-one"></span></span></div><div id="map-objects" class="map-objects"></div><div class="character-npcs" id="character-npcs"></div><span class="street-player" id="street-player" aria-hidden="true"><span class="street-player-image"></span></span><button type="button" id="street-guide" class="street-guide" hidden aria-label="Pedir dica ao Aldebaran" aria-controls="map-details" aria-expanded="false"><span class="street-guide-sprite" aria-hidden="true"></span><span class="guide-song" id="guide-song" aria-hidden="true" hidden></span></button><span class="hug-hearts" aria-hidden="true"><i>♥</i><i>♥</i><i>♥</i></span><div class="character-effects" id="character-effects" aria-hidden="true">
+    <section id="map" class="screen map-screen" aria-label="CABARÉ" hidden>
+      <div class="map-viewport" id="map-viewport">
+        <p class="map-arrival" id="map-arrival" aria-hidden="true" hidden></p>
+        <div class="map-scene" id="map-scene" data-atmosphere="day"><div class="coast-day" aria-hidden="true"></div><div class="coast-celestial" aria-hidden="true"><span class="coast-sun"></span><span class="coast-moon"></span></div><div class="coast-clouds" aria-hidden="true"></div><div class="coast-waves" aria-hidden="true"></div><div class="scene-horizon" aria-hidden="true"></div><div class="map-street" aria-hidden="true"></div><button type="button" class="map-walkway" id="map-walkway" aria-label="Calçada. Use as setas ou toque na calçada para andar. Enter visita a fachada."></button><div class="street-animals" aria-hidden="true"><span class="bird-route"><span class="animal city-bird"></span></span><span class="animal-route dog-route-one"><span class="animal dog-one"></span></span><span class="animal-route dog-route-two"><span class="animal dog-two"></span></span><span class="animal-route cat-route"><span class="animal cat-one"></span></span></div><div id="map-objects" class="map-objects"></div><div class="character-npcs" id="character-npcs"></div><span class="street-player" id="street-player" aria-hidden="true"><span class="street-player-image"></span></span><button type="button" id="street-guide" class="street-guide" hidden aria-label="Pedir dica ao Aldebaran" aria-controls="map-details" aria-expanded="false"><span class="street-guide-sprite" aria-hidden="true"></span><span class="guide-song" id="guide-song" aria-hidden="true" hidden></span></button><span class="hug-hearts" aria-hidden="true"><i>♥</i><i>♥</i><i>♥</i></span><div class="character-effects" id="character-effects" aria-hidden="true">
           <span class="character-hearts"><i></i><i></i><i></i><i></i></span>
           <span class="capture-orb"></span>
         </div>
@@ -40,13 +50,42 @@
           <p id="character-line" aria-live="polite"></p>
           <button type="button" id="stop-story" aria-label="Encerrar história" hidden>✕</button>
         </div>
-        <div class="heart-meter" id="heart-meter" role="meter" aria-label="Afeto" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><span></span></div>
-        <span id="map-endpoint" class="map-endpoint" aria-hidden="true"></span></div><span id="orb-status" class="sr-only" role="status"></span><span id="guide-song-status" class="sr-only" role="status"></span><p id="map-progress" class="map-progress" role="status"></p><div class="character-actions" id="character-actions" aria-label="Ações do personagem" hidden>
-        <button type="button" class="map-nav" id="throw-orb" hidden>Lançar orbe</button>
-        <button type="button" class="map-nav" id="vicente-story" hidden>Contar história</button>
-        <button type="button" class="map-nav" id="vicente-glove" hidden>Pegar luva</button>
-      </div>
-      <nav class="map-navigation" aria-label="Trechos do mapa"><button id="map-prev" class="map-nav">← Trecho anterior</button><span id="map-page" aria-live="polite"></span><button id="map-next" class="map-nav">Próximo trecho →</button></nav></div>
+        </div>
+        <p id="map-orientation" class="map-orientation">Para jogar, gire o celular na horizontal.</p>
+        <div class="map-hud">
+          <div class="map-hud-top">
+            <div class="map-player">
+              <img id="map-player-image" alt="">
+              <strong class="sr-only" id="map-player-name"></strong>
+              <div class="heart-meter" id="heart-meter" role="meter" aria-label="Afeto" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><span></span></div>
+            </div>
+            <div class="map-scene-actions" id="map-scene-actions"></div>
+            <details class="map-options" id="map-options">
+              <summary>Opções</summary>
+              <div class="map-settings">
+                <p class="map-input-help">Toque ou clique na calçada para andar. No teclado, use as setas e Enter para visitar.</p>
+                <p id="map-audio" class="map-audio" role="status">Som desligado</p>
+                <button type="button" class="time-of-day" id="dog-sound" aria-pressed="false" hidden>Latidos: sem som</button>
+                <button type="button" class="time-of-day" id="time-of-day" aria-label="Mudar horário do cenário: dia, entardecer ou noite">Dia</button>
+                <button type="button" class="time-of-day" id="new-game" aria-haspopup="dialog">Nova partida</button>
+              </div>
+            </details>
+          </div>
+          <div class="map-hud-bottom">
+            <nav class="map-navigation" id="map-test-navigation" data-navigation="qa" aria-label="Navegação de teste entre trechos">
+              <button type="button" id="map-prev" class="map-nav" aria-label="Trecho anterior"><span aria-hidden="true">←</span><span class="map-nav-caption"> Trecho anterior</span></button>
+              <button type="button" id="map-next" class="map-nav" aria-label="Próximo trecho"><span class="map-nav-caption">Próximo trecho </span><span aria-hidden="true">→</span></button>
+            </nav>
+            <div class="character-actions" id="character-actions" aria-label="Ações do personagem" hidden>
+              <button type="button" class="map-nav" id="throw-orb" hidden>Lançar orbe</button>
+              <button type="button" class="map-nav" id="vicente-story" hidden>Contar história</button>
+              <button type="button" class="map-nav" id="vicente-glove" hidden>Pegar luva</button>
+            </div>
+          </div>
+        </div>
+        <span id="orb-status" class="sr-only" role="status"></span>
+        <span id="guide-song-status" class="sr-only" role="status"></span>
+        <p id="map-progress" class="sr-only" role="status"></p>
       <aside class="map-details" id="map-details" aria-label="Informações da parada" hidden>
         <button type="button" id="close-world" class="close-world" aria-label="Voltar à calçada">✕</button>
         <div class="guide-dialog">
@@ -67,7 +106,18 @@
         </div>
       </aside></div>
     </section>
-    <footer><span>© O CABARÉ</span><span>FEITO COM ♥ PARA A TURMA</span></footer>
+    <footer><span>© CABARÉ</span><span>FEITO COM ♥ PARA A TURMA</span></footer>
   </main>
+  <dialog id="new-game-confirmation" class="arcade-confirm" role="alertdialog" aria-modal="true"
+      aria-labelledby="new-game-heading" aria-describedby="new-game-message">
+    <div class="arcade-confirm-panel">
+      <h2 id="new-game-heading">NOVA PARTIDA?</h2>
+      <p id="new-game-message">Seu progresso atual será apagado. Deseja começar novamente?</p>
+      <div class="arcade-confirm-actions">
+        <button type="button" class="arcade-confirm-cancel" value="cancel">CANCELAR</button>
+        <button type="button" class="arcade-confirm-submit" value="confirm">CONFIRMAR</button>
+      </div>
+    </div>
+  </dialog>
 </body>
 </html>

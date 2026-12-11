@@ -1,4 +1,5 @@
 import { orbStage } from './game/orb.mjs';
+import { worldBounds } from './game/viewport.mjs';
 
 export function createCharacterActions({
   $, mapScene, streetPlayer, progress, playerX, canInteract, stopPlayer, beachBusy
@@ -144,8 +145,8 @@ export function createCharacterActions({
     const direction = Math.random() < .5 ? 1 : -1;
     const entry = direction > 0 ? -5 : 105;
     if (nextIsGroup) {
-      const scene = mapScene.getBoundingClientRect();
-      const facade = mapScene.querySelector('[data-world="alan"]').getBoundingClientRect();
+      const scene = worldBounds(mapScene);
+      const facade = worldBounds(mapScene, mapScene.querySelector('[data-world="alan"]'));
       const spacing = Math.max(5, 4200 / scene.width);
       const facadeCenter = (facade.left + facade.width / 2 - scene.left) / scene.width * 100;
       const center = Math.min(95 - spacing, Math.max(spacing + 5, facadeCenter));
@@ -346,14 +347,14 @@ export function createCharacterActions({
   function detectDogs(now) {
     if ((player !== 'ju' && player !== 'juju') || activity?.kind === 'dog-greeting' || beachBusy() || now < dogCheckAt) return;
     dogCheckAt = now + 190;
-    const scene = mapScene.getBoundingClientRect();
+    const scene = worldBounds(mapScene);
     const selector = player === 'ju'
       ? '.dog-route-one, .dog-route-two, .window-dog, .ju-bulldog'
       : '[data-world="juju"] .window-dog';
     const visibleDogs = new Set();
     let discovered = false;
     for (const dog of mapScene.querySelectorAll(selector)) {
-      const rect = dog.getBoundingClientRect();
+      const rect = worldBounds(mapScene, dog);
       const x = (rect.left + rect.width / 2 - scene.left) / scene.width * 100;
       if (x < 0 || x > 100 || Math.abs(x - playerX()) > 13) continue;
       visibleDogs.add(dog);
