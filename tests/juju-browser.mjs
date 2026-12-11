@@ -7,6 +7,7 @@ import { puppies, puppyOptions } from '../game/juju-challenges.mjs';
 import { characters } from '../game/world.mjs';
 
 const mode = process.argv[2] ?? 'juju';
+const storyOnly = process.env.CABARE_QA_STORY_ONLY === '1';
 const base = process.env.CABARE_URL ?? 'http://127.0.0.1:8093';
 const scenePort = new URL(base).port;
 const evidence = process.env.CABARE_QA_DIR ?? '/tmp/cabare-3a-qa';
@@ -93,7 +94,7 @@ const confirmationTest = Object.hasOwn(confirmationModes, mode);
 const selectionTest = Object.hasOwn(selectionModes, mode);
 const introTest = Object.hasOwn(introModes, mode);
 const modeTouch = introTest ? introModes[mode][2] : selectionTest ? selectionModes[mode][2] : confirmationTest ? confirmationModes[mode][2]
-  : !['logic','common','flight','hug','release','desktop','ux-tv','ux-desktop','ux-tablet','ux-zoom'].includes(mode);
+  : !['logic','common','flight','hug','release','desktop','juju-paused-desktop','ux-tv','ux-desktop','ux-tablet','ux-zoom'].includes(mode);
 async function click(selector, touch = modeTouch) {
   await until(`(() => { const e=${select(selector)}; return e && e.getClientRects().length && !e.disabled })()`, selector);
   const [x,y] = await js(`(() => { const e=${select(selector)}; e.scrollIntoView({block:'center'}); const r=e.getBoundingClientRect(); return [r.x+r.width/2,r.y+r.height/2] })()`);
@@ -170,39 +171,19 @@ async function selectionFlow(home, viewport) {
   async function checkCharacter([id,label,description,birthday]) {
     await until(`${select('#selection')}.dataset.character===${JSON.stringify(id)}`,id);
     assert.deepEqual(await js("['#profile-name','#profile-description','#profile-birthday'].map(selector=>document.querySelector(selector).textContent)"),[label,description,birthday]);
-    const asset = 'assets/jogadores/' + (id==='juju' ? 'juju-caminhada' : id+'-andar') + '.webp';
+    const asset = 'assets/jogadores/' + (id==='juju' ? 'juju-frente' : id+'-andar') + '.webp';
     assert.ok(await js(`getComputedStyle(${select('.selection-avatar')}).backgroundImage.includes(${JSON.stringify(asset)})`));
     const measure = await geometry();
     assert.ok(measure.noScroll && measure.within && measure.touch && measure.apart && measure.count===1,JSON.stringify(measure));
     assert.ok(Math.abs(measure.ratio-(id==='juju'?60:52)/84)<.002,JSON.stringify(measure));
     return measure;
   }
-  const idle = select('.selection-avatar')+'.dataset.bodyState';
-  const pose = select('.selection-avatar')+'.dataset.bodyFrame';
-  const reduced = mode === 'selection-reduced';
-  await checkCharacter(characters[0]);
-  if (reduced) {
-    await delay(2500);
-    assert.equal(await js(idle),'idle');
-    assert.equal(await js(pose),'0');
-    assert.equal(await js(select('.selection-avatar')+'.getAnimations().length'),0);
-  } else {
-    await until(idle+'==="wave" && '+pose+'==="2"','aceno oficial da Juju');
-    const waveGeometry = await geometry();
-    await capture('aceno');
-    if (mode!=='selection-landscape') await until(idle+'==="idle"','retorno ao repouso');
-    else {
-      await click('#selection-next');
-      await until(idle+'==="idle"','interrupção do aceno');
-      await delay(500);
-      assert.equal(await current(),'vicente');
-      assert.equal(await js(pose),'0');
-      await click('#selection-prev');
-    }
-    const restGeometry = await checkCharacter(characters[0]);
-    assert.equal(restGeometry.ground,waveGeometry.ground);
-  }
-  await delay(250);
+  const initialGeometry = await checkCharacter(characters[0]);
+  // Check after the previous lateral wave would have started.
+  await delay(2300);
+  const finalGeometry = await checkCharacter(characters[0]);
+  assert.equal(finalGeometry.ground,initialGeometry.ground);
+  assert.equal(await js(select('.selection-avatar')+'.getAnimations().length'),0);
   await capture('layout');
 
   for (let index = 1; index < characters.length; index++) {
@@ -621,6 +602,32 @@ try {
   if (mode==='logic') {
     const result = await until("document.querySelector('#result')?.dataset.status",'suíte');
     assert.equal(result,'pass',await js("document.querySelector('#result').textContent"));
+  } else if (mode === 'juju-paused' || mode === 'juju-paused-desktop') {
+    await openMap('Juju');
+    assert.equal(await js(select('#map-next') + '.disabled'), false);
+    assert.equal(await js("document.querySelector('.juju-dialog')"), null);
+    assert.ok(await js("[...document.querySelectorAll('.juju-talk-janja, .juju-talk-father, .juju-challenge-status')].every(el => !el.getClientRects().length)"));
+    await capture('calcada');
+    await until(select('.juju-family[data-state="GHOST_QUESTION"]') + '?.isConnected', 'pergunta da fantasma', 32000);
+    await capture('fantasma');
+    assert.equal((await save()).events.includes('juju-fantasma-vista'), true);
+    await click('[data-world="juju"]');
+    await until(select('#world-name') + '.textContent === "Coração de argila"', 'visita à Juju');
+    assert.deepEqual((await save()).visited, ['juju']);
+    assert.deepEqual((await save()).choices, {});
+    assert.ok(!(await save()).events.some(event => event.startsWith('juju-pin-')));
+    await click('#close-world');
+    await click('#map-next');
+    await until(select('.map-scene[data-stop=vicente]') + '?.isConnected', 'entrada no Vicente');
+    await click('#map-prev');
+    await until(select('[data-world="juju"].visited') + '?.isConnected', 'revisita marcada');
+    const partial = { ...(await save()), choices: { 'juju-filhote-1': 'pipoca' } };
+    await js(`localStorage.setItem('cabare-progress', ${JSON.stringify(JSON.stringify(partial))})`);
+    await send('Page.navigate', {url:home});
+    await click('#continue-game');
+    await until(select('[data-world="juju"].visited') + '?.isConnected', 'recuperação da Juju');
+    assert.deepEqual(await save(), partial);
+    assert.equal(await js(select('#map-next') + '.disabled'), false);
   } else if (confirmationTest) {
     await resetFlow(home);
   } else if (selectionTest) {
@@ -632,7 +639,7 @@ try {
     await openMap(avatar);
     assert.equal(await js("document.querySelector('.juju-hud h3').textContent"),'Coração de argila');
     assert.equal(await js("document.documentElement.scrollWidth > document.documentElement.clientWidth"),false);
-    assert.equal(await js(select('#map-next')+'.disabled'),true);
+    assert.equal(await js(select('#map-next')+'.disabled'),!storyOnly);
     assert.equal(await js("document.querySelectorAll('.juju-potter').length"),avatar === 'Juju' ? 0 : 1);
     assert.equal(await js("document.querySelectorAll('.juju-family-dog').length"),6);
     if (viewportTest) {
@@ -810,20 +817,30 @@ try {
         await click('.juju-make-pot');
         await until(select('.juju-potter[data-pose=romance]')+'?.complete','romance na roda');
         assert.ok((await save()).eggs.includes('juju-roda-vicente'));
-        assert.equal(await js(select('#map-next')+'.disabled'),true);
+        assert.equal(await js(select('#map-next')+'.disabled'),!storyOnly);
         await capture('romance');
         await until(select('.juju-potter[data-pose=work]')+'?.complete','controle liberado');
       }
-      await puppyRounds(mode==='common' ? 0 : 6,mode==='juju');
-      assert.equal(await js(select('#map-next')+'.disabled'),true);
-      const wrong = ['common','juju'].includes(mode) ? ['Caixa de ferramentas','Nossa Senhora Aparecida'] : [];
-      await handleSearch(wrong,mode==='juju');
+      if (storyOnly) {
+        assert.equal(await js(select('.juju-dialog')),null);
+        assert.deepEqual((await save()).choices,{});
+      } else {
+        await puppyRounds(mode==='common' ? 0 : 6,mode==='juju');
+        assert.equal(await js(select('#map-next')+'.disabled'),true);
+        const wrong = ['common','juju'].includes(mode) ? ['Caixa de ferramentas','Nossa Senhora Aparecida'] : [];
+        await handleSearch(wrong,mode==='juju');
+        assert.equal(await js(select('.juju-challenge-status')+'.dataset.pin'),mode==='common' ? 'bronze' : 'ouro');
+      }
       assert.equal(await js(select('#map-next')+'.disabled'),false);
-      assert.equal(await js(select('.juju-challenge-status')+'.dataset.pin'),mode==='common' ? 'bronze' : 'ouro');
       await state('FATHER_APPROACH');
+      const fatherOnWalkway = `(() => {
+        const feet = ${select('.juju-father')}.getBoundingClientRect().bottom;
+        const pavement = ${select('#map-walkway')}.getBoundingClientRect();
+        return feet >= pavement.top && feet <= pavement.bottom;
+      })()`;
       if (mode==='juju') {
         await delay(1200);
-        assert.ok(await js(`parseFloat(${select('.juju-father')}.style.getPropertyValue("--lift")) <= 0`));
+        assert.ok(await js(fatherOnWalkway));
         await capture('pai-na-calcada');
       }
       await state('FRIDGE_OPEN');
@@ -851,7 +868,7 @@ try {
       await state('FATHER_RUNS_BACK');
       if (mode==='juju') {
         await delay(650);
-        assert.ok(await js(`parseFloat(${select('.juju-father')}.style.getPropertyValue("--lift")) <= 0`));
+        assert.ok(await js(fatherOnWalkway));
         await capture('corrida');
       }
       await state('HUG');
@@ -893,7 +910,7 @@ try {
           await until(select('.map-scene[data-stop=ph]')+'?.isConnected','recarregar do save');
           const persisted = await save();
           assert.equal(persisted.player,'juju');
-          assert.ok(persisted.events.includes('juju-pin-ouro'));
+          assert.equal(persisted.events.includes('juju-pin-ouro'),!storyOnly);
         }
       }
     }

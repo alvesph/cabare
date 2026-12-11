@@ -75,6 +75,7 @@ assets/jogadores/ju-andar.webp
 assets/jogadores/ju-sono.webp
 assets/jogadores/juju-aceno-v2.webp
 assets/jogadores/juju-caminhada.webp
+assets/jogadores/juju-frente.webp
 assets/jogadores/lucas-andar.webp
 assets/jogadores/manu-andar.webp
 assets/jogadores/ph-andar.webp

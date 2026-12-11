@@ -57,7 +57,7 @@ const janjaLines = [
 const scriptedStates = ['JUJU_APPROACH', 'FAMILY_HUG', 'JUJU_RETURNS'];
 
 const danceLift = -.55;
-const rearLane = -.035;
+const fatherWalkingLane = -.82;
 const maxGhostHoverLift = 1.24;
 const curve = t => t * t * (3 - 2 * t);
 const between = (from, to, progress) => from + (to - from) * progress;
@@ -71,7 +71,6 @@ function locate(element, x, lift, offset = 0) {
 function moveFather(element, [fromX, fromOffset, fromLift], [toX, toOffset, toLift], progress) {
   const lift = between(fromLift, toLift, progress);
   locate(element, between(fromX, toX, progress), lift, between(fromOffset, toOffset, progress));
-  element.toggleAttribute('data-family-rear', lift >= rearLane - .001);
 }
 
 function measureFatherPath(points, sceneWidth, familyWidth) {
@@ -91,9 +90,10 @@ function measureFatherPath(points, sceneWidth, familyWidth) {
   return { legs, distance };
 }
 
-export function createJujuFamily({ avatar, player, progress, onChange, onTalk, onWheel, onSkip, allowSkip }) {
+export function createJujuFamily({ avatar, player, progress, onChange, onTalk, onWheel, onSkip, allowSkip, challengesEnabled }) {
   const isJuju = avatar === 'juju';
-  const timeline = [...mainTimeline, ...(isJuju ? familyHugTimeline : []), ['RESUME_DANCING', Infinity]];
+  const story = challengesEnabled ? mainTimeline : mainTimeline.filter(([state]) => state !== 'HANDLE_SEARCH_DIALOG');
+  const timeline = [...story, ...(isJuju ? familyHugTimeline : []), ['RESUME_DANCING', Infinity]];
   const waitForJuju = timeline.findIndex(([state]) => state === 'WAIT_FOR_JUJU');
   const completed = timeline.length - 1;
   const stage = document.createElement('div');
@@ -153,6 +153,7 @@ export function createJujuFamily({ avatar, player, progress, onChange, onTalk, o
   const wheelButton = stage.querySelector('.juju-make-pot');
   const skipButton = stage.querySelector('.juju-skip');
   const scoreStatus = stage.querySelector('.juju-challenge-status');
+  janjaButton.hidden = fatherButton.hidden = scoreStatus.hidden = !challengesEnabled;
   const handle = stage.querySelector('.juju-fridge-handle');
   const images = new Map();
   const atelier = createJujuAtelier(stage, avatar);
@@ -173,18 +174,21 @@ export function createJujuFamily({ avatar, player, progress, onChange, onTalk, o
   const hasEvent = id => progress.read()?.events.includes(id);
 
   function refresh() {
-    const { dogsDone, dogScore, handleDone, handleScore, pin, total } = result();
-    janjaButton.textContent = dogsDone ? 'Janja · ✓' : 'Janja · nomes';
-    fatherButton.textContent = handleDone ? 'Pai · ✓' : 'Pai · alça';
-    fatherButton.disabled = step < shakeEnd && !handleDone;
-    scoreStatus.dataset.pin = pin ?? '';
-    scoreStatus.textContent = pin ? `Pin de ${pin} · ${total}/9`
-      : `Nomes: ${dogScore}/6${dogsDone ? ' ✓' : ''} · Alça: ${handleScore}/3${handleDone ? ' ✓' : ''}`;
+    if (challengesEnabled) {
+      const { dogsDone, dogScore, handleDone, handleScore, pin, total } = result();
+      janjaButton.textContent = dogsDone ? 'Janja · ✓' : 'Janja · nomes';
+      fatherButton.textContent = handleDone ? 'Pai · ✓' : 'Pai · alça';
+      fatherButton.disabled = step < shakeEnd && !handleDone;
+      scoreStatus.dataset.pin = pin ?? '';
+      scoreStatus.textContent = pin ? `Pin de ${pin} · ${total}/9`
+        : `Nomes: ${dogScore}/6${dogsDone ? ' ✓' : ''} · Alça: ${handleScore}/3${handleDone ? ' ✓' : ''}`;
+    }
     wheelButton.hidden = avatar !== 'vicente' || pendingWheel || wheelElapsed > 0 || progress.read()?.eggs.includes(romance);
     wheelButton.disabled = !['IDLE', 'HANDLE_SEARCH_DIALOG', 'RESUME_DANCING'].includes(timeline[step][0]);
     skipButton.hidden = !allowSkip;
+    hud.hidden = !challengesEnabled && wheelButton.hidden && skipButton.hidden;
   }
-  const dialogue = createJujuDialogue({
+  const dialogue = challengesEnabled ? createJujuDialogue({
     progress,
     onChange() { refresh(); onChange(); },
     onVisibility(kind, open) {
@@ -198,10 +202,10 @@ export function createJujuFamily({ avatar, player, progress, onChange, onTalk, o
         suspend();
       }
     }
-  });
+  }) : null;
 
   function talk(kind, button) {
-    if (dialogue.opened || pendingWheel || wheelElapsed || button.disabled) return;
+    if (!dialogue || dialogue.opened || pendingWheel || wheelElapsed || button.disabled) return;
     onTalk();
     interrupt();
     dialogue.open(kind, button);
@@ -247,13 +251,13 @@ export function createJujuFamily({ avatar, player, progress, onChange, onTalk, o
     startingPoint = [danceX, -.29, danceLift];
     handlePoint = [fridgeX, -.87, -.095];
     recoilPoint = [fridgeX, -1.28, -.19];
-    const danceBack = [danceX, startingPoint[1], rearLane];
-    const returnLeft = [danceX, -.98, rearLane];
-    const returnFront = [danceX, -.98, danceLift];
-    const handleBack = [fridgeX, handlePoint[1], rearLane];
-    const recoilBack = [fridgeX, recoilPoint[1], rearLane];
-    const approach = [startingPoint, danceBack, handleBack, handlePoint];
-    const returning = [recoilPoint, recoilBack, returnLeft, returnFront, startingPoint];
+    const danceExit = [danceX, startingPoint[1], fatherWalkingLane];
+    const returnLeft = [danceX, -.98, fatherWalkingLane];
+    const returnToDance = [danceX, -.98, danceLift];
+    const handleTurn = [fridgeX, handlePoint[1], fatherWalkingLane];
+    const recoilTurn = [fridgeX, recoilPoint[1], fatherWalkingLane];
+    const approach = [startingPoint, danceExit, handleTurn, handlePoint];
+    const returning = [recoilPoint, recoilTurn, returnLeft, returnToDance, startingPoint];
     approachPath = measureFatherPath(approach, area.width, familyWidth);
     returnPath = measureFatherPath(returning, area.width, familyWidth);
     const state = timeline[step][0];
@@ -319,7 +323,7 @@ export function createJujuFamily({ avatar, player, progress, onChange, onTalk, o
   const heart = new Image();
   heart.src = 'assets/interface/coracao.png';
   loading.push(heart.decode());
-  for (const source of jujuChoiceImages) {
+  for (const source of challengesEnabled ? jujuChoiceImages : []) {
     const image = new Image();
     image.src = source;
     loading.push(image.decode());
@@ -666,7 +670,7 @@ export function createJujuFamily({ avatar, player, progress, onChange, onTalk, o
 
   return {
     ready: Promise.allSettled(loading),
-    get opened() { return dialogue.opened; },
+    get opened() { return Boolean(dialogue?.opened); },
     talkToJanja() { talk('janja', janjaButton); },
     enter(mapScene) {
       scene = mapScene;
@@ -688,7 +692,7 @@ export function createJujuFamily({ avatar, player, progress, onChange, onTalk, o
       enterState();
     },
     leave() {
-      dialogue.close(false);
+      dialogue?.close(false);
       observer.disconnect();
       stopWheel();
       restorePlayer();
@@ -700,7 +704,7 @@ export function createJujuFamily({ avatar, player, progress, onChange, onTalk, o
     suspend,
     interrupt,
     update(delta, reduced) {
-      if (!stage.isConnected || dialogue.opened || delta <= 0) return;
+      if (!stage.isConnected || dialogue?.opened || delta <= 0) return;
       if (wheelElapsed) {
         wheelElapsed += delta;
         if (wheelElapsed >= 4000) { stopWheel(); refresh(); }

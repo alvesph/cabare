@@ -1,5 +1,15 @@
 # CABARÉ — QA da seleção de personagens
 
+## Atualização da Juju na seleção
+
+O ImageGen integrado criou `assets/jogadores/juju-frente.webp` como pose frontal estática. O prompt solicitou rosto voltado para a câmera, mãos fora dos bolsos, cabelo longo ondulado, brincos verdes, xale arco-íris, blusa preta, calça cargo verde-oliva e tênis claros, sem pinta, com fundo transparente e silhueta inteira. As referências públicas foram `juju-editado.webp`, `juju-caminhada.webp` e `juju-aceno.webp`. A arte foi enquadrada em uma célula de 60 × 84 px, com as solas na última linha. A conferência visual comparou a orientação, o cabelo, o figurino e o apoio ao chão com as referências públicas. **REFERÊNCIA FOTOGRÁFICA NÃO VERIFICADA.**
+
+`game/character-selection.mjs` carrega a pose frontal na vitrine. O aceno antigo de perfil fica no gameplay, que conserva as folhas de caminhada e aceno. `tools/runtime-assets.txt` inclui o novo WebP e `tests/juju-browser.mjs` verifica que a pose continua frontal após o instante em que o aceno lateral começava. O teste também percorre os 13 perfis e confirma a recuperação de um save.
+
+Seis casos passaram no Chromium, incluindo seleção em desktop, paisagem e retrato, movimento reduzido, viewport no mapa e lógica. O build gerou 186 arquivos. [Captura do seletor em retrato](evidencias/ux-03/juju-frontal-retrato.webp).
+
+Em 11 de dezembro de 2026, o script de entrada e o módulo de seleção receberam a versão `50` nas URLs. No Chromium, o teste carregou primeiro a pose lateral com os módulos em cache por 24 horas. Uma nova navegação no mesmo perfil, após atualizar o HTML servido, buscou o módulo versionado e exibiu a pose frontal. Passaram também `selection-portrait`, `selection-landscape`, `logic` e `python3 tools/build.py dist`.
+
 Validação em 10 de dezembro de 2026 na cópia de trabalho da branch `dev`, sobre `823a6cc`, com UX-01 e UX-04 presentes na base local. O build foi servido por HTTP local e testado no Chromium 131.0.6778.204 com DevTools, Node 24.22.3 e perfis temporários. Toque, TV e celular foram emulados.
 
 ## Auditoria e implementação

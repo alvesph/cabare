@@ -1317,7 +1317,7 @@ span.street-npc { pointer-events: none; }
   filter: brightness(var(--facade-light)) drop-shadow(1px 1px #311f2d75);
   z-index: 2;
 }
-.juju-father[data-family-rear] { z-index: 0; }
+.juju-father { z-index: 3; }
 .juju-family[data-father-facing="right"] .juju-father { transform: translateX(-50%) scaleX(-1); }
 .juju-embrace { width: calc(var(--family-size) * 1.5); aspect-ratio: 96 / 84; }
 .juju-dancers { width: calc(var(--family-size) * 2); aspect-ratio: 128 / 84; }

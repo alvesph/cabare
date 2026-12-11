@@ -1,13 +1,13 @@
 import { attachViewport, stopBeforeObstacle, toWorld, walkwayX, worldBounds } from './game/viewport.mjs';
 import { createConfirmation } from './game/confirmation.mjs';
-import { createCharacterSelection } from './game/character-selection.mjs';
+import { createCharacterSelection } from './game/character-selection.mjs?v=50';
 import { createBodyAnimator, jujuWave } from './game/body-animation.mjs';
 import { characters, mapStops, facadeDoors, windowDogs } from './game/world.mjs';
 import { createProgressStore } from './game/progress.mjs';
 import { createNarrative } from './game/narrative.mjs';
 import { createSceneCache } from './game/scene-cache.mjs';
 import { composeScenery, preloadScenery, usesRebuiltScenery } from './game/scenery.mjs?v=42';
-import { createJujuFamily } from './game/juju-family.mjs?v=45';
+import { createJujuFamily } from './game/juju-family.mjs?v=52';
 import { jujuResult } from './game/juju-challenges.mjs';
 import { createCharacterActions } from './character-actions.js';
 
@@ -69,6 +69,7 @@ const mapOptions = $('map-options');
 const mapArrival = $('map-arrival');
 // Release builds can hide these temporary controls independently of traversal and saves.
 const showTestNavigation = true;
+const jujuChallengesEnabled = false;
 $('map-test-navigation').hidden = !showTestNavigation;
 const fitViewport = attachViewport(mapViewport, mapScene);
 const bounds = element => worldBounds(mapScene, element);
@@ -192,15 +193,17 @@ function walkTo(x, onArrival) {
 }
 
 function updateProgress() {
-  const inJuju = mapStops[mapPage].id === 'juju';
-  const pin = inJuju ? jujuResult(progress.read()?.choices).pin : null;
-  const ready = inJuju ? Boolean(pin) : visited.has(mapStops[mapPage].id);
-  $('map-next').disabled = crossing || mapPage === sectionCount - 1 || (inJuju && !pin);
+  const blocked = jujuChallengesBlockExit();
+  $('map-next').disabled = crossing || mapPage === sectionCount - 1 || blocked;
   $('map-prev').disabled = crossing || beachBusy() || mapPage === 0;
-  $('map-progress').textContent = inJuju && !pin ? 'Conclua os desafios da Janja e do pai para avançar.'
+  $('map-progress').textContent = blocked ? 'Conclua os desafios da Janja e do pai para avançar.'
     : visited.size === mapStops.length
     ? 'Percurso concluído!'
-    : ready ? 'Fachada visitada.' : 'Fachada por visitar.';
+    : visited.has(mapStops[mapPage].id) ? 'Fachada visitada.' : 'Fachada por visitar.';
+}
+
+function jujuChallengesBlockExit() {
+  return jujuChallengesEnabled && mapStops[mapPage].id === 'juju' && !jujuResult(progress.read()?.choices).pin;
 }
 
 function recordJujuPin() {
@@ -229,7 +232,7 @@ function visitWorld(world, button) {
     : (facade.left + facade.width / 2 - scene.left) * 100 / scene.width;
   const visit = () => {
     characterActions.arrived(world.id);
-    if (world.id !== 'juju') {
+    if (world.id !== 'juju' || !jujuChallengesEnabled) {
       visited.add(world.id);
       progress.visit(world.id);
       markVisited(button);
@@ -341,7 +344,8 @@ function prepareSection(page) {
   const facades = [preloadScenery(world.id)];
   if (world.id === 'juju') {
     jujuFamily ??= createJujuFamily({
-      avatar: confirmed?.[0], player: familyPlayer, progress, allowSkip: jujuQA,
+      avatar: confirmed?.[0], player: familyPlayer, progress, allowSkip: jujuQA && jujuChallengesEnabled,
+      challengesEnabled: jujuChallengesEnabled,
       onChange: recordJujuPin,
       onTalk() {
         manualDirection = 0;
@@ -428,7 +432,7 @@ function prepareSection(page) {
     art.append(cat);
   }
   button.addEventListener('click', event => {
-    if (event.target.closest('[data-dog="janja"]')) jujuFamily.talkToJanja();
+    if (jujuChallengesEnabled && event.target.closest('[data-dog="janja"]')) jujuFamily.talkToJanja();
     else visitWorld(world, button);
   });
   if (page === sectionCount - 1) {
@@ -889,7 +893,7 @@ function renderMap(rememberLocation = true) {
   juBulldogs?.classList.remove('gathering');
   const { id } = mapStops[mapPage];
   const { button } = prepareSection(mapPage);
-  if (id !== 'juju' && visited.has(id)) markVisited(button);
+  if (visited.has(id)) markVisited(button);
   $('map-objects').replaceChildren(button);
   composeScenery(mapScene, id);
   if (rememberLocation) progress.move(id);
@@ -897,7 +901,7 @@ function renderMap(rememberLocation = true) {
   mapScene.dataset.facadeSide = mapPage % 2 === 0 ? 'right' : 'left';
   if (id === 'juju') {
     jujuFamily.enter(mapScene);
-    recordJujuPin();
+    if (jujuChallengesEnabled) recordJujuPin();
   }
   clearTimeout(arrivalTimer);
   mapArrival.hidden = id !== 'juju';
@@ -929,7 +933,7 @@ function renderMap(rememberLocation = true) {
 
 async function changeSection(direction, walkToExit = true, debugSkip = false) {
   const atJuju = mapStops[mapPage].id === 'juju';
-  if (debugSkip ? !jujuQA || !atJuju : atJuju && direction > 0 && !jujuResult(progress.read()?.choices).pin) return;
+  if (debugSkip ? !jujuQA || !atJuju || !jujuChallengesEnabled : direction > 0 && jujuChallengesBlockExit()) return;
   if (atJuju && jujuFamily.opened) return;
   const destination = mapPage + direction;
   if (crossing || beachBusy() || destination < 0 || destination >= sectionCount) return;

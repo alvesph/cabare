@@ -1,9 +1,8 @@
-import { createBodyAnimator, jujuWave } from './body-animation.mjs';
 import { fitWorld, worldHeight } from './viewport.mjs';
 
 function restingSprite(id) {
   return id === 'juju'
-    ? { source: 'assets/jogadores/juju-caminhada.webp', cells: 9, cellWidth: 60 }
+    ? { source: 'assets/jogadores/juju-frente.webp', cells: 1, cellWidth: 60 }
     : { source: `assets/jogadores/${id}-andar.webp`, cells: 9, cellWidth: 52 };
 }
 
@@ -19,21 +18,8 @@ export function createCharacterSelection(screen, characters) {
   const sprites = characters.map(([id]) => restingSprite(id));
   const preloaded = new Map();
   let index = 0;
-  let active = false;
   let gesture;
-  let timer;
-  let frameRequest;
   let reveal;
-
-  function drawSprite(state, frame, clip = sprites[index]) {
-    avatar.dataset.bodyState = state;
-    avatar.dataset.bodyFrame = frame;
-    avatar.style.setProperty('--sprite-sheet', `url("${clip.source}")`);
-    avatar.style.setProperty('--sprite-width', clip.cellWidth);
-    avatar.style.setProperty('--sprite-sheet-size', `${clip.cells * 100}%`);
-    avatar.style.setProperty('--sprite-position', `${frame * 100 / (clip.cells - 1)}%`);
-  }
-  const animator = createBodyAnimator(drawSprite, () => reducedMotion.matches);
 
   function resize() {
     const { scale } = fitWorld(screen.clientWidth, screen.clientHeight);
@@ -47,44 +33,25 @@ export function createCharacterSelection(screen, characters) {
     preloaded.set(source, image);
   }
 
-  function stopMotion() {
-    clearTimeout(timer);
-    cancelAnimationFrame(frameRequest);
-    reveal?.cancel();
-    animator.reset();
-  }
-
-  function scheduleWave(delay) {
-    if (!active || document.hidden || reducedMotion.matches || characters[index][0] !== 'juju') return;
-    timer = setTimeout(() => {
-      animator.play('wave', jujuWave, performance.now(), () => scheduleWave(5200));
-      frameRequest = requestAnimationFrame(animate);
-    }, delay);
-  }
-
-  function animate(now) {
-    animator.update(now);
-    if (animator.busy()) frameRequest = requestAnimationFrame(animate);
-  }
-
   function render() {
     const [id, label, bio, date] = characters[index];
+    const sprite = sprites[index];
     screen.dataset.character = id;
     name.textContent = label;
     description.textContent = bio;
     birthday.textContent = date;
     status.textContent = `${label}, personagem ${index + 1} de ${characters.length}.`;
-    preload(sprites[index]);
+    preload(sprite);
     preload(sprites[(index + 1) % sprites.length]);
     preload(sprites[(index - 1 + sprites.length) % sprites.length]);
-    if (id === 'juju') preload(jujuWave);
-    drawSprite('idle', 0);
+    avatar.style.setProperty('--sprite-sheet', `url("${sprite.source}")`);
+    avatar.style.setProperty('--sprite-width', sprite.cellWidth);
+    avatar.style.setProperty('--sprite-sheet-size', `${sprite.cells * 100}%`);
     if (!reducedMotion.matches) reveal = avatar.animate?.([{ opacity: .55 }, { opacity: 1 }], 140);
-    scheduleWave(1550);
   }
 
   function move(direction) {
-    stopMotion();
+    reveal?.cancel();
     index = (index + direction + characters.length) % characters.length;
     render();
   }
@@ -122,29 +89,19 @@ export function createCharacterSelection(screen, characters) {
     });
   }
 
-  function syncMotion() {
-    if (!active) return;
-    stopMotion();
-    scheduleWave(1550);
-  }
-
-  document.addEventListener('visibilitychange', syncMotion);
-  reducedMotion.addEventListener('change', syncMotion);
+  reducedMotion.addEventListener('change', () => reveal?.cancel());
   new ResizeObserver(resize).observe(screen);
 
   return {
     get current() { return characters[index]; },
     enter() {
-      active = true;
       resize();
-      animator.reset();
       render();
       title.focus({ preventScroll: true });
     },
     leave() {
-      active = false;
       gesture = undefined;
-      stopMotion();
+      reveal?.cancel();
     }
   };
 }

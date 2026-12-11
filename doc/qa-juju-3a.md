@@ -2,7 +2,47 @@
 
 Escopo limitado a **Coração de argila**. Vicente participa da visita opcional à Juju. A oficina da parada do Vicente continua como tarefa futura.
 
+## Pausa dos minijogos
+
+O build atual usa `jujuChallengesEnabled = false` em `script.js`. Os desafios dos nomes e da alça, o placar e a concessão de novos pins estão desativados. A sequência da fantasma segue automaticamente após a geladeira vibrar. A fachada registra a visita pelo fluxo normal e a passagem para o Vicente fica disponível desde a chegada. Escolhas e conquistas antigas continuam no save.
+
+No Chromium, `juju-paused` (844 × 390) e `juju-paused-desktop` (1366 × 768) passaram com visita, fala da fantasma, ida e volta ao Vicente e recuperação de um save parcial. Passaram também `ux-landscape`, a suíte `logic` e `python3 tools/build.py dist`. A captura em paisagem foi inspecionada. Em uma cópia temporária com os desafios reativados, o caso `portrait` abriu o desafio da Janja, gravou uma resposta e manteve o diálogo durante a rotação. Aparelhos físicos **NÃO VERIFICADOS**.
+
+## Revisão do 3A com os minijogos em pausa
+
+Em 11 de dezembro de 2026, na `dev`, a inspeção em 844 × 390 mostrou o pai encoberto pela mãe no trajeto da geladeira. A ida e a corrida agora usam uma faixa dianteira da calçada. Na volta, ele toma posição à esquerda antes do abraço. As folhas de caminhada, as poses dos pais e os sprites dos avatares foram reutilizados. `game/juju-family.mjs` e `style.css` ajustam o percurso e a profundidade. `index.html` e `script.js` atualizam as URLs desses recursos. `tests/juju-browser.mjs` mede a posição dos pés em relação à calçada e permite exercitar a narrativa com os desafios pausados.
+
+| Requisito | Resultado | Evidência |
+|---|---|---|
+| Composição da Juju | PASSOU | Inspeção em paisagem da fachada, janela da Janja, seis cães agrupados, varal, cavaletes, geladeira de perfil, dança e avião. |
+| Movimento e profundidade do pai | PASSOU | Pés dentro da calçada nos instantes medidos durante a ida e a volta. [Corrida em paisagem](evidencias/juju-3a/pai-calcada.png) |
+| Fantasma, abraço e retorno à dança | PASSOU | `juju` verificou balão, close, abraço de aproximadamente seis segundos, dança final e rotação durante a fala. `flight` e `hug` verificaram a saída e a limpeza dos efeitos na revisita. [Abraço em paisagem](evidencias/juju-3a/abraco.png) |
+| Vicente visitante | PASSOU | `vicente` verificou o encontro na roda, o registro do easter egg e a reação da Juju NPC. Com Juju jogável, o teste conferiu a ausência da duplicata na roda. |
+| Controles, movimento reduzido e progresso | PASSOU | `reduced`, `ux-landscape` e `juju-paused-desktop` passaram. `juju` percorreu os 13 trechos e recuperou a partida. `logic` passou. |
+| Nomeação, alça e pin em gameplay | ADIADOS | O QA do fluxo ativo valida a cena sem esses desafios. A lógica continua na suíte `logic`. |
+| Revisão fotográfica e aparelhos físicos | NÃO VERIFICADO | A revisão comparou os sprites já existentes com as capturas do jogo. Nenhuma aparência foi redesenhada. Desktop, celular e rotação foram emulados no Chromium. |
+
+Comandos executados após servir o build por HTTP local. A suíte `logic` foi servida a partir da raiz do repositório.
+
+```sh
+python3 tools/build.py dist
+for modo in juju vicente reduced flight hug ux-landscape juju-paused-desktop; do
+  CABARE_QA_STORY_ONLY=1 CABARE_QA_ROTATE=1 node tests/juju-browser.mjs "$modo"
+done
+node tests/juju-browser.mjs logic
+```
+
+### Skills utilizadas
+
+- [pixel-art-scenarios](../.agents/skills/pixel-art-scenarios/SKILL.md), lida no repositório e aplicada à inspeção de camadas, calçada, cenário e oclusão em 844 × 390.
+- [character-animation](../.agents/skills/character-animation/SKILL.md), lida no repositório com a referência técnica da Juju e aplicada à comparação dos sprites existentes com a execução. Foram inspecionados `juju-caminhada.webp`, `juju-aceno-v2.webp`, `vicente-andar.webp` e as poses oficiais da família. Comparação fotográfica **NÃO VERIFICADA**.
+- [game-qa](../.agents/skills/game-qa/SKILL.md), lida no repositório e aplicada aos testes com HTTP local, capturas de navegador, interrupção, revisita, movimento reduzido e recuperação de save. Aparelhos físicos **NÃO VERIFICADOS**.
+
+Resultado para a fila de cenas. **Sim, o escopo narrativo e de navegação da Juju está validado para seguir ao Vicente quando solicitado.** Os minijogos seguem adiados conforme a decisão mais recente.
+
 ## Comportamento entregue
+
+Registro da versão com os minijogos ativos.
 
 - O título e os controles da parada aparecem ao chegar, acima do cenário. A fachada, o varal, a mureta, o céu e o mar aprovados foram preservados. Dois cavaletes reutilizam as obras autorais do coração e das asas. O avião com a faixa “Tupperware” faz uma passagem por ingresso.
 - A Janja mantém o apoio da pata na janela e troca de roupa durante o diálogo. O desafio usa seis pelagens a partir do mesmo sprite-base. Os nomes **Pipoca, Paçoca, Bolota, Amora, Thor e Farofa são fictícios e provisórios**.
