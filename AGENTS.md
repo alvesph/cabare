@@ -9,6 +9,10 @@ Estas instruções valem para todo o repositório. **Nome oficial da marca e tí
 - Consultar `doc/task/ux-03-selecao-personagens.md`: um avatar de corpo inteiro por vez, sem fundo/cartão próprio, integrado ao ambiente e com idle leve usando frames aprovados; nome e breve perfil em uma única caixa, sem scroll no celular.
 - Consultar `doc/task/ux-04-gameplay-hud-modal.md`: cenário ocupa o palco, HUD discreta **dentro do jogo** com **quadradinho do retrato oficial do avatar**. Não mostrar contador “Trecho 01/13” ao jogador; manter setas anterior/próximo apenas por ora para testes, com remoção futura planejada. Confirmar Nova partida com modal acessível dentro do jogo, não `window.confirm()`. Documentos não autorizam implementação/deploy sem solicitação.
 
+## Correção visual prioritária da intro — UX-05 (decisão posterior)
+- **PREVALECE `doc/task/ux-05-intro-boteco-compacto.md`** sobre a antiga orientação de 13 pessoas sentadas. Fundo do boteco ocupa **100%** do viewport **com cenário COMPACTO em escala e perspectiva**, 13 adultos **DE PÉ, próximos, maiores e reconhecíveis**; mesa(s) de bar **proporcionais** e sem cadeiras da turma. **NÃO** tentar corrigir diminuindo apenas a mesa ou recortando/maskando personagens em pé como se sentados. Reenquadrar/recriar a composição inteira, inclusive versão retrato.
+- Preservar logo rosa CABARÉ e comportamento funcional já implementado (NOVO JOGO central, CONTINUAR apenas com save, modal interno). Juju frontal exige asset oficial localizado e validado; se não existir no ambiente, registrar bloqueio, sem inventar sprite. QA real em `doc/qa-ux-05.md`. Não executar código/deploy fora da task solicitada.
+
 ## Evolução do jogo
 
 - Implemente mudanças incrementais em HTML, CSS e JavaScript com módulos ES. Preserve componentes estáveis, controles, sprites e interações existentes.
